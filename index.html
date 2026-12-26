@@ -2,10 +2,13 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-T5ejNWfK6By50/AHxL9ui4IiwBeGBVOb6ZQugWg8aWg='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-sj5gYUykwfUj5Ay35VPZeica9kK3Vg7k+0Yx29hD8t8='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>モルモン書物語</title>
 <meta name="description" content="モルモン書物語。モルモン書のニーファイ第一書からモーサヤ書までの中から選んだ20の話を、切り絵の絵と音声の読み聞かせで遊ぶ子供向けブラウザゲーム。真鍮の版、命の木、リアホナ、折れた弓、船造り、約束の地への航海、神殿、キリストの道、オリーブの木、エノスの祈り、ジェロム、オムナイ、ゼラヘムラの民、モルモンの言葉、ベニヤミン王、アンモン、アビナダイ、モルモンの泉、リムハイの民、アルマの民、息子アルマ。迷路、パズル、山登り、航海、神経衰弱、クイズつき。聖典学習ゲーム、絵本ゲーム。">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-title" content="モルモン書物語">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
 <style>
@@ -43,6 +46,7 @@ small{font-size:13px;font-weight:500}
 .home #panel{overflow-y:auto;gap:8px;flex:none;max-height:72%}@media(max-width:700px){.bk{grid-template-columns:1fr}.bk .card{min-height:72px;font-size:16px}.bk .card img{width:50px;height:50px}.st{grid-template-columns:1fr 1fr}.card{font-size:14px}.home #panel{padding:10px 12px}.home .lv button{flex:1 1 100px}}
 dialog{border:0;border-radius:20px;background:var(--paper);color:var(--ink);max-width:620px;width:calc(100% - 24px);max-height:88%;padding:22px;font-weight:500}
 dialog h2{margin:0 0 8px;font-size:22px}dialog h3{margin:16px 0 4px;font-size:17px}dialog p,dialog ul{margin:0 0 8px}dialog ul{padding-left:1.3em}dialog a{color:#0c5f66}
+.rs{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 10px}.rs[hidden]{display:none}.rs p{flex:1 1 100%;margin:0;font-weight:700}#ask{padding:12px;border-radius:16px;box-shadow:inset 0 0 0 2px var(--red)}#wipe{background:var(--red);color:#fff;font-weight:700}#wiped{font-weight:700;color:#0c5f66}
 dialog::backdrop{background:#2d1b3dbb}
 .pulse{animation:pulse 1.3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
 .wob{animation:wob 1.6s ease-in-out infinite}
@@ -87,13 +91,18 @@ main{flex:1;min-height:0;display:flex;flex-direction:column}
 <p>VOICEVOX:No.7</p>
 <p>曲は、このゲームのために作ったものです。画面の上の「おんがく」で止めたり流したりできます。「おと」は、タップしたときなどの短い音です。</p>
 <p>教会の公式ゲームではありません。</p>
+<h3>データのリセット</h3>
+<p>「できた」の記録を全部消し、難しさと音の設定も最初の状態に戻します。</p>
+<div class="rs"><button class="sub" id="reset">データを リセットする</button></div>
+<div class="rs" id="ask" role="group" aria-labelledby="askt" hidden><p id="askt">本当にリセットしますか？ 消した記録は元に戻せません。</p><button class="sub" id="keepit">やめる</button><button id="wipe">リセットする</button></div>
+<p id="wiped" role="status"></p>
 <button class="go" id="close">とじる</button>
 </dialog>
 <script>
 {
 const $=i=>document.getElementById(i), svg=$('scene');
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-let save={lv:0,done:[],voice:true,music:true,sound:true};
+const fresh=()=>({lv:0,done:[],voice:true,music:true,sound:true});let save=fresh();
 try{const now=localStorage.getItem('bom1'),old=JSON.parse(localStorage.getItem('nephi1')||'null');if(now)Object.assign(save,JSON.parse(now));else if(old)Object.assign(save,old,{done:(old.done||[]).map(i=>i+2)})}catch(e){}
 const keep=()=>{try{localStorage.setItem('bom1',JSON.stringify(save))}catch(e){}};
 let st=-1,bk=-1,idx=0,g={},busy=false,run=0;
@@ -1156,7 +1165,11 @@ const sync=()=>{for(const k of['voice','music','sound'])$(k).setAttribute('aria-
 $('voice').onclick=()=>{save.voice=!save.voice;keep();sync();save.voice&&st>=0?say(last):hush()};
 $('music').onclick=()=>{save.music=!save.music;keep();sync();music()};
 $('sound').onclick=()=>{save.sound=!save.sound;keep();sync();tap()};
-$('info').onclick=()=>{hush();$('dlg').showModal()};$('close').onclick=()=>$('dlg').close();
+const ask=(on,m='')=>{$('ask').hidden=!on;$('reset').parentNode.hidden=on;$('wiped').textContent=m};
+$('info').onclick=()=>{hush();ask(false);$('dlg').showModal();$('dlg').scrollTop=0};
+$('reset').onclick=()=>{ask(true);$('ask').scrollIntoView({block:'nearest'});$('keepit').focus()};$('keepit').onclick=()=>{ask(false);$('reset').focus()};
+$('wipe').onclick=()=>{try{localStorage.removeItem('bom1');localStorage.removeItem('nephi1')}catch(e){}save=fresh();sync();st=bk=-1;show();ask(false,'リセットしました。');$('close').focus()};
+$('close').onclick=()=>$('dlg').close();
 sync();
 const start=d=>{if(d&&d.st>=0&&S.some(s=>s.k==d.st)){st=S.findIndex(s=>s.k==d.st);idx=Math.max(0,Math.min(d.idx|0,steps().length))}else if(d&&BOOK[d.bk])bk=d.bk;show()};
 start();

@@ -200,4 +200,12 @@ async function make(re=/./){let total=0;if(!FONT&&re.test('logo'))await font();c
   const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(i,0,0,w,h);const bl=await new Promise(r=>c.toBlob(r,'image/webp',.88));total+=bl.size;
   const r=await fetch('/save/'+n,{method:'POST',body:bl});if(!r.ok)throw Error(n);const v=new Image();v.src=URL.createObjectURL(bl);document.body.append(v)}
  return{n:names.length,kb:Math.round(total/1024)}}
+// アイコン：夕焼けの荒れ野に、ロゴを そのまま のせる
+async function icon(){const L=async n=>{const i=new Image();i.src='/art/'+n+'.webp';await i.decode();return i},lg=await L('logo');
+ const c=document.createElement('canvas');c.width=c.height=1024;const x=c.getContext('2d'),s=x.createLinearGradient(0,0,0,1024);s.addColorStop(0,'#f0a25c');s.addColorStop(.62,'#ffdf9e');s.addColorStop(1,'#ffe9b8');x.fillStyle=s;x.fillRect(0,0,1024,1024);
+ const hill=(d,f)=>{x.save();x.shadowColor='#3b1c1066';x.shadowBlur=14;x.shadowOffsetY=-4;x.fillStyle=f;x.fill(new Path2D(d));x.restore()};
+ hill('M-20 800Q200 690 430 770T1044 720V1044H-20Z','#dd8a4e');hill('M-20 880Q300 790 600 862T1044 830V1044H-20Z','#c76f3d');
+ const w=990,h=w*lg.height/lg.width;x.drawImage(lg,(1024-w)/2,478-h/2,w,h);
+ for(const n of[512,192,180]){const o=document.createElement('canvas');o.width=o.height=n;const y=o.getContext('2d');y.imageSmoothingQuality='high';y.drawImage(c,0,0,n,n);const b=await new Promise(r=>o.toBlob(r,'image/png'));const r=await fetch('/save/icon-'+n,{method:'POST',body:b});if(!r.ok)throw Error(n)}
+ return'ok'}
 </script></body></html>
