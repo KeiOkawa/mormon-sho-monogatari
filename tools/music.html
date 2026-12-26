@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><title>曲づくり</title></head><body><script>
+/* 楽譜から曲を作り、WAVで tools/wav/ に保存する（tools/serve.js で開き、save(0)〜save(20) を実行。そのあと mp3.ps1 で music/ へ）
+   sc=音階  key=主音  m=1小節の拍  ch=1小節ごとの和音  me=旋律：数字は音階の番号（8から上は1オクターブ上）、_ は1拍のばす、0 は休み */
+const MAJ=[0,2,4,5,7,9,11],MIN=[0,2,3,5,7,8,10];
+const SONG=[
+ {key:62,sc:MAJ,m:3,bpm:84,in:'box',ch:'1415645514156451',me:'3_ 5|6_ 8|5_ 3|2__|3_ 6|8_ 6|5_ 7|2__|3_ 5|6_ 8|5_ 3|5_ 2|1_ 3|4_ 6|5 4 2|1__'},
+ {key:62,sc:MIN,m:4,bpm:70,in:'flute',ch:'1637147163416711',me:'5_ 3 4|3__ 1|5_ 7 5|4_ 2_|3_ 5 3|4_ 6 4|2_ 4 2|1___|8_ 6_|7_ 5_|6 5 4_|5_ 3_|6_ 8 6|7_ 4_|5_ 3 2|1___'},
+ {key:65,sc:MAJ,m:3,bpm:76,in:'box',ch:'1645162543264511',me:'5_ 3|8_ 6|6_ 4|5__|5_ 8|10_ 8|6_ 4|2__|8_ 6|7_ 5|6_ 4|8__|4 6 8|7_ 9|8__|0__'},
+ {key:67,sc:MAJ,m:4,bpm:88,in:'harp',ch:'1141645511412511',me:'1 3 5_|5 6 5 3|4 6 8_|5___|6 8 6_|6 5 4_|5 4 2_|5___|1 3 5_|8 6 5 3|6_ 4_|3___|4 6 4 2|5_ 2_|1___|0___'},
+ {key:57,sc:MIN,m:4,bpm:70,in:'flute',ch:'1763417137634711',me:'8 9 10_|9_ 11_|10_ 8_|7___|8_ 11_|10_ 8_|11 10 9_|8___|10 12 10_|9_ 11_|10_ 8_|7___|8 9 11_|9_ 11_|10_ 8_|8___'},
+ {key:60,sc:MAJ,m:4,bpm:92,in:'harp',ch:'1415145164151451',me:'5 3 5_|6 4 6_|5 3 1 3|2___|5 3 5_|6 8 6 4|5 4 2_|1___|8_ 6_|6 4 6_|5_ 3_|2 3 2_|5 3 5_|6 8 6 4|2 4 2_|1___'},
+ {key:58,sc:MAJ,m:3,bpm:92,in:'flute',ch:'1144551166445511',me:'3_ 1|5__|6_ 4|8__|7_ 5|9__|8_ 5|3__|6_ 8|10__|8_ 6|4__|5_ 4|2__|1__|0__'},
+ {key:63,sc:MAJ,m:4,bpm:74,in:'harp',ch:'1564145145362511',me:'1_ 3_|2_ 5_|3_ 6_|4___|5_ 3_|6_ 4_|5_ 2_|1___|6_ 8_|7_ 5_|5_ 7_|8___|4_ 6_|5_ 2_|1___|0___'},
+ {key:56,sc:MAJ,m:3,bpm:66,in:'box',ch:'1415641563412511',me:'5_ 8|8_ 6|8__|9__|8_ 10|11_ 8|10_ 8|7__|8_ 10|10_ 7|8_ 6|8__|9_ 11|9_ 7|8__|0__'},
+ {key:65,sc:MAJ,m:3,bpm:80,in:'harp',ch:'1451641514625511',me:'1_ 3|4_ 6|5_ 2|1__|6_ 8|6_ 4|3_ 5|2__|5_ 3|6_ 4|8_ 6|4__|5_ 7|9_ 7|8__|0__'},
+ {key:57,sc:MIN,m:4,bpm:66,in:'flute',ch:'1637146517634711',me:'5___|3_ 1_|5_ 3_|2_ 4_|3_ 5_|4_ 6_|8_ 6_|5_ 7_|8___|9_ 7_|8_ 6_|5___|4_ 6_|7_ 9_|8___|0___'},
+ {key:62,sc:MAJ,m:4,bpm:76,in:'box',ch:'1564134514562511',me:'3 5 8_|7_ 5_|6 8 6_|6_ 4_|5_ 3_|5_ 7_|6 4 6_|5___|8_ 5_|6_ 8_|9_ 7_|8_ 6_|6_ 4_|5 4 2_|1___|0___'},
+ {key:58,sc:MAJ,m:4,bpm:84,in:'harp',ch:'1145164511456511',me:'1_ 3 5|5___|6_ 4_|5_ 2_|3_ 5_|6_ 8_|8 6 4_|5___|8_ 5_|3_ 5_|6 8 6 4|7_ 9_|8_ 6_|5 4 2_|1___|0___'},
+ {key:64,sc:MIN,m:3,bpm:88,in:'harp',ch:'1763117616473711',me:'1_ 3|4_ 2|3_ 1|5__|5_ 8|8_ 5|7_ 4|6__|5_ 3|6_ 8|8_ 6|7__|7_ 5|4_ 2|1__|0__'},
+ {key:62,sc:MIN,m:4,bpm:72,in:'flute',ch:'1374163717634711',me:'1_ 5_|5_ 7_|4_ 7_|6___|5_ 3_|6_ 8_|7 5 3_|4___|8_ 5_|7_ 9_|8_ 10_|7_ 5_|6_ 8_|9_ 7_|8___|0___'},
+ {key:67,sc:MAJ,m:3,bpm:72,in:'harp',ch:'1616451616452511',me:'3_ 5|6_ 3|5_ 8|8__|6_ 4|7_ 5|8_ 5|6__|10_ 8|8_ 6|6_ 8|9__|6_ 4|5_ 7|8__|0__'},
+ {key:59,sc:MIN,m:4,bpm:80,in:'box',ch:'1616374717634511',me:'1 3 5_|6 5 3_|5 3 1_|3___|5_ 7_|4 2 4_|6 4 6_|7___|8 7 5_|9 7 4_|8 6 3_|7 5 3_|6 4 6_|5_ 7_|8___|0___'},
+ {key:63,sc:MAJ,m:3,bpm:76,in:'flute',ch:'1451641514561511',me:'5_ 3|4_ 6|7_ 5|5__|8_ 6|6_ 4|5_ 3|2__|3_ 5|6_ 8|9_ 7|8__|8_ 5|4 3 2|1__|0__'},
+ {key:60,sc:MAJ,m:4,bpm:82,in:'harp',ch:'1641556414156511',me:'1 3 5_|6_ 3_|4 6 8_|5___|7_ 5_|9_ 7_|8 6 3_|4___|5 3 1 3|4_ 6_|5_ 8_|7 5 2_|8_ 6_|5_ 7_|8___|0___'},
+ {key:65,sc:MAJ,m:4,bpm:92,in:'box',ch:'1541641514562511',me:'1 1 5 5|7_ 5_|6 4 6 8|5___|6_ 8_|6 4 1_|3 5 3 1|2___|5 5 8 8|6_ 4_|5 7 9 7|8_ 6_|4 6 4 2|5_ 2_|1___|0___'},
+ {key:62,sc:MAJ,m:3,bpm:52,in:'flute',ch:'1625145113641511',me:'3_ 5|8_ 6|6_ 4|5__|3_ 1|4_ 6|5_ 7|5__|8_ 5|7_ 5|8_ 6|6_ 4|5_ 3|2_ 5|1__|0__'}];
+const pitch=(s,d)=>s.key+s.sc[(d-1)%7]+12*Math.floor((d-1)/7);
+const LOUD=.034; // 曲の大きさ（平均）。よみあげより ずっと小さくする
+async function compose(i){
+  const s=SONG[i],R=32000,beat=60/s.bpm,len=s.ch.length*s.m*beat,tail=5,N=Math.round(len*R),c=new OfflineAudioContext(2,N+tail*R,R),dry=c.createGain(),wet=c.createGain(),rev=c.createConvolver(),ir=c.createBuffer(2,R*2.4,R);
+  let sd=7;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
+  for(let k=0;k<2;k++){const d=ir.getChannelData(k);let lp=0;for(let j=0;j<d.length;j++){lp+=((rnd()*2-1)-lp)*.35;d[j]=lp*Math.pow(1-j/d.length,3)}}
+  rev.buffer=ir;wet.gain.value=.55;dry.connect(c.destination);dry.connect(rev);rev.connect(wet).connect(c.destination);
+  const osc=(f,t,d,v,a,rel,type='sine',pan=0,vib=0)=>{const o=c.createOscillator(),g=c.createGain(),p=c.createStereoPanner();o.type=type;o.frequency.value=f;p.pan.value=pan;
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+a);if(rel){g.gain.setValueAtTime(v,Math.max(t+a,t+d-.05));g.gain.linearRampToValueAtTime(0,t+d+rel)}else g.gain.setTargetAtTime(0,t+a,d);
+    if(vib){const l=c.createOscillator(),q=c.createGain();l.frequency.value=4.6;q.gain.setValueAtTime(0,t);q.gain.linearRampToValueAtTime(f*.004,t+.6);l.connect(q).connect(o.frequency);l.start(t);l.stop(t+d+rel+.05)}
+    o.connect(g).connect(p).connect(dry);o.start(t);o.stop(t+(rel?d+rel:d*7)+.05)};
+  const hz=m=>440*2**((m-69)/12);
+  const PLAY={box:(m,t,d)=>{const f=hz(m+12);osc(f,t,.55,.12,.004,0);osc(f*3,t,.12,.018,.002,0)},
+    harp:(m,t,d)=>{const f=hz(m);osc(f,t,.6,.17,.006,0,'triangle');osc(f*2,t,.3,.05,.004,0)},
+    flute:(m,t,d)=>{const f=hz(m+(s.key<60?0:0));osc(f,t,d*.92,.13,.09,.25,'sine',0,1);osc(f*2,t,d*.85,.022,.1,.2)}};
+  [...s.ch].forEach((r,b)=>{r=+r;const t=b*s.m*beat,tri=[r,r+2,r+4].map(d=>pitch(s,d)-12);
+    osc(hz(tri[0]-12+(tri[0]<50?12:0)),t,s.m*beat*.55,.13,.02,0,'sine');
+    tri.forEach((m,j)=>{osc(hz(m)*1.0015,t,s.m*beat,.022,.5,.7,'triangle',-.4+j*.4)});
+    const pat=s.m==3?[0,1,2,3,2,1]:[0,1,2,3,2,1,2,1],up=[...tri,tri[0]+12];pat.forEach((p,j)=>osc(hz(up[p]),t+j*beat/2+(j?rnd()*.012:0),.45,j%2?.035:.05,.008,0,'triangle',.25))});
+  let q=0;for(const bar of s.me.split('|'))for(const w of bar.split(' ')){const n=parseInt(w),d=1+(w.match(/_/g)||[]).length;if(n)PLAY[s.in](pitch(s,n),q*beat+.004,d*beat);q+=d}
+  const a=await c.startRendering(),out=new AudioBuffer({numberOfChannels:2,length:N,sampleRate:R});let e=0,pk=0;
+  for(let k=0;k<2;k++){const x=a.getChannelData(k),y=out.getChannelData(k);for(let j=0;j<N;j++)y[j]=x[j];for(let j=N;j<x.length;j++)y[j-N]+=x[j];for(let j=0;j<N;j++){e+=y[j]*y[j];pk=Math.max(pk,Math.abs(y[j]))}}
+  const g=Math.min(LOUD/Math.sqrt(e/N/2),.5/pk);for(let k=0;k<2;k++){const y=out.getChannelData(k);for(let j=0;j<N;j++)y[j]*=g}
+  return out}
+
+async function save(i){const b=await compose(i),R=b.sampleRate,L=b.length,n=L+Math.round(R*1),d=new DataView(new ArrayBuffer(44+n*4)),w=(o,x)=>[...x].forEach((c,j)=>d.setUint8(o+j,c.charCodeAt(0)));
+ w(0,'RIFF');d.setUint32(4,36+n*4,true);w(8,'WAVEfmt ');d.setUint32(16,16,true);d.setUint16(20,1,true);d.setUint16(22,2,true);d.setUint32(24,R,true);d.setUint32(28,R*4,true);d.setUint16(32,4,true);d.setUint16(34,16,true);w(36,'data');d.setUint32(40,n*4,true);
+ for(let k=0;k<2;k++){const y=b.getChannelData(k);for(let j=0;j<n;j++)d.setInt16(44+(j*2+k)*2,Math.round(y[j%L]*32767),true)}
+ const r=await fetch('/wav/'+i,{method:'POST',body:d.buffer});return[i,r.status,(L/R).toFixed(3)]}
+</script></body></html>
