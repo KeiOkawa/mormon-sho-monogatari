@@ -2,19 +2,21 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-bv72IKCzdg0871I8peDKZ4AuSq+MdqIheuETD8drnos='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-n55/LyZXnfyVAgnIlqicr1xWmnPnWEMcw3DSgN8Irxo='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>モルモン書物語</title>
 <meta name="description" content="モルモン書物語。モルモン書のニーファイ第一書からモーサヤ書までの中から選んだ20の話を、切り絵の絵と音声の読み聞かせで遊ぶ子供向けブラウザゲーム。真鍮の版、命の木、リアホナ、折れた弓、船造り、約束の地への航海、神殿、キリストの道、オリーブの木、エノスの祈り、ジェロム、オムナイ、ゼラヘムラの民、モルモンの言葉、ベニヤミン王、アンモン、アビナダイ、モルモンの泉、リムハイの民、アルマの民、息子アルマ。迷路、パズル、山登り、航海、神経衰弱、クイズつき。聖典学習ゲーム、絵本ゲーム。">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-title" content="モルモン書物語">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
 <style>
 :root{color-scheme:light;--ink:#2d1b3d;--sand:#f4c871;--red:#d9432b;--paper:#fff8e6;--sea:#14787f}
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none;touch-action:none}body{position:fixed;inset:0;width:100%}
+*{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}img,image,a{-webkit-user-drag:none}
+#panel,dialog{overflow-y:auto;overscroll-behavior:none;touch-action:pan-y}
 body{margin:0;background:var(--sand);color:var(--ink);font:700 17px/1.6 "Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic",sans-serif;display:flex;flex-direction:column;overflow:hidden}
 button{font:inherit;color:inherit;border:0;cursor:pointer;min-height:44px;border-radius:22px;padding:0 14px;touch-action:manipulation}
 :focus-visible{outline:4px solid var(--sea);outline-offset:2px}
@@ -1178,6 +1180,10 @@ $('reset').onclick=()=>{ask(true);$('ask').scrollIntoView({block:'nearest'});$('
 $('wipe').onclick=()=>{try{localStorage.removeItem('bom1');localStorage.removeItem('nephi1')}catch(e){}save=fresh();sync();st=bk=-1;show();ask(false,'リセットしました。');$('close').focus()};
 $('close').onclick=()=>$('dlg').close();
 sync();
+// ダブルタップや 引っぱりで、画面が 大きくなったり 動いたり えらばれたり しない
+for(const n of['gesturestart','gesturechange','dblclick','selectstart','dragstart'])document.addEventListener(n,e=>e.preventDefault(),{passive:false});
+document.addEventListener('contextmenu',e=>{if(!e.target.closest('dialog a'))e.preventDefault()});
+document.addEventListener('touchmove',e=>{if(e.cancelable&&(e.touches.length>1||!e.target.closest('#panel,dialog')))e.preventDefault()},{passive:false});
 const start=d=>{if(d&&d.st>=0&&S.some(s=>s.k==d.st)){st=S.findIndex(s=>s.k==d.st);idx=Math.max(0,Math.min(d.idx|0,steps().length))}else if(d&&BOOK[d.bk])bk=d.bk;show()};
 start();
 }
