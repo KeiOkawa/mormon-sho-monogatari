@@ -2,10 +2,10 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-n55/LyZXnfyVAgnIlqicr1xWmnPnWEMcw3DSgN8Irxo='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-nNDzhDq9mZ+hANXxrCLp/ke7olLsNjqCQiKW6AEIr40='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>モルモン書物語</title>
-<meta name="description" content="モルモン書物語。モルモン書のニーファイ第一書からモーサヤ書までの中から選んだ20の話を、切り絵の絵と音声の読み聞かせで遊ぶ子供向けブラウザゲーム。真鍮の版、命の木、リアホナ、折れた弓、船造り、約束の地への航海、神殿、キリストの道、オリーブの木、エノスの祈り、ジェロム、オムナイ、ゼラヘムラの民、モルモンの言葉、ベニヤミン王、アンモン、アビナダイ、モルモンの泉、リムハイの民、アルマの民、息子アルマ。迷路、パズル、山登り、航海、神経衰弱、クイズつき。聖典学習ゲーム、絵本ゲーム。">
+<meta name="description" content="モルモン書物語。モルモン書のニーファイ第一書からアルマ書までの中から選んだ28の話を、切り絵の絵と音声の読み聞かせで遊ぶ子供向けブラウザゲーム。真鍮の版、命の木、リアホナ、折れた弓、船造り、約束の地への航海、神殿、キリストの道、オリーブの木、エノスの祈り、ジェロム、オムナイ、ゼラヘムラの民、モルモンの言葉、ベニヤミン王、アンモン、アビナダイ、モルモンの泉、リムハイの民、アルマの民、息子アルマ、アミュレク、ラモーナイ王、アロン、武器を埋めた民、信仰の種、ヒラマン、自由の旗、若い兵士たち。迷路、パズル、山登り、航海、神経衰弱、クイズつき。聖典学習ゲーム、絵本ゲーム。">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-title" content="モルモン書物語">
@@ -58,6 +58,7 @@ dialog::backdrop{background:#2d1b3dbb}
 @media(max-height:520px) and (orientation:landscape){main{flex-direction:row!important}#panel{width:44%;padding:12px;overflow:auto}.home #panel{max-height:none;padding:8px 12px;gap:6px;align-self:stretch}.home #text{font-size:16px}.bk{grid-template-columns:1fr;gap:7px}.bk .card{min-height:56px;font-size:14px}.bk .card img{width:40px;height:40px}.st{grid-template-columns:1fr 1fr;gap:7px}.card{font-size:13px;min-height:46px}.card img{width:34px;height:34px}}
 @media(prefers-reduced-motion:reduce){.pulse,.wob,.grow{animation:none}#bar b{transition:none}}
 main{flex:1;min-height:0;display:flex;flex-direction:column}
+@media(max-width:350px){.st .card{font-size:13.5px;gap:4px;padding-left:4px;padding-right:4px}.st .card img{width:32px}.lv button{font-size:16px;padding-left:6px;padding-right:6px}}
 </style>
 </head>
 <body>
@@ -75,17 +76,17 @@ main{flex:1;min-height:0;display:flex;flex-direction:column}
 </main>
 <dialog id="dlg" aria-labelledby="dh">
 <h2 id="dh">おうちのかたへ</h2>
-<p>モルモン書から20の話を選び、子供向けにやさしく書き直しました。遊んでいる画面の左下に、もとになった章と節を示しています。</p>
+<p>モルモン書から28の話を選び、子供向けにやさしく書き直しました。遊んでいる画面の左下に、もとになった章と節を示しています。</p>
 <h3>ニーファイの おはなし</h3>
 <ul><li>1. しんちゅうの はん：<a href="https://www.churchofjesuschrist.org/study/scriptures/bofm/1-ne/3?lang=jpn" target="_blank" rel="noopener">ニーファイ第一書2〜5章</a></li><li>2. いのちの き：<a href="https://www.churchofjesuschrist.org/study/scriptures/bofm/1-ne/8?lang=jpn" target="_blank" rel="noopener">ニーファイ第一書8章、11章</a></li><li>3. リアホナの たび：<a href="https://www.churchofjesuschrist.org/study/scriptures/bofm/1-ne/16?lang=jpn" target="_blank" rel="noopener">ニーファイ第一書16章</a></li><li>4. おれた ゆみ：<a href="https://www.churchofjesuschrist.org/study/scriptures/bofm/1-ne/16?lang=jpn" target="_blank" rel="noopener">ニーファイ第一書16章</a></li><li>5. ふねを つくろう：<a href="https://www.churchofjesuschrist.org/study/scriptures/bofm/1-ne/17?lang=jpn" target="_blank" rel="noopener">ニーファイ第一書17〜18章</a></li><li>6. やくそくの ちへ：<a href="https://www.churchofjesuschrist.org/study/scriptures/bofm/1-ne/18?lang=jpn" target="_blank" rel="noopener">ニーファイ第一書18章</a></li><li>7. しんでんを たてよう：<a href="https://www.churchofjesuschrist.org/study/scriptures/bofm/2-ne/5?lang=jpn" target="_blank" rel="noopener">ニーファイ第二書5章</a></li><li>8. キリストの みち：<a href="https://www.churchofjesuschrist.org/study/scriptures/bofm/2-ne/31?lang=jpn" target="_blank" rel="noopener">ニーファイ第二書25章、31〜32章</a></li></ul>
 <h3>ヤコブから モルモンの おはなし</h3>
 <ul><li>1. オリーブの き：<a href="https://www.churchofjesuschrist.org/study/scriptures/bofm/jacob/5?lang=jpn" target="_blank" rel="noopener">ヤコブ書1章、5〜6章</a></li><li>2. エノスの いのり：<a href="https://www.churchofjesuschrist.org/study/scriptures/bofm/enos/1?lang=jpn" target="_blank" rel="noopener">エノス書1章</a></li><li>3. ジェロムの まち：<a href="https://www.churchofjesuschrist.org/study/scriptures/bofm/jarom/1?lang=jpn" target="_blank" rel="noopener">ジェロム書1章</a></li><li>4. オムナイと はん：<a href="https://www.churchofjesuschrist.org/study/scriptures/bofm/omni/1?lang=jpn" target="_blank" rel="noopener">オムナイ書1章</a></li><li>5. モルモンの きろく：<a href="https://www.churchofjesuschrist.org/study/scriptures/bofm/w-of-m/1?lang=jpn" target="_blank" rel="noopener">モルモンの言葉1章</a></li></ul>
-<h3>モーサヤの おはなし</h3>
-<ul><li>1. ベニヤミンおう：<a href="https://www.churchofjesuschrist.org/study/scriptures/bofm/mosiah/2?lang=jpn" target="_blank" rel="noopener">モーサヤ書1〜2章、4〜5章</a></li><li>2. アンモンの たび：<a href="https://www.churchofjesuschrist.org/study/scriptures/bofm/mosiah/7?lang=jpn" target="_blank" rel="noopener">モーサヤ書6〜8章</a></li><li>3. アビナダイ：<a href="https://www.churchofjesuschrist.org/study/scriptures/bofm/mosiah/13?lang=jpn" target="_blank" rel="noopener">モーサヤ書11〜13章、17章</a></li><li>4. モルモンの いずみ：<a href="https://www.churchofjesuschrist.org/study/scriptures/bofm/mosiah/18?lang=jpn" target="_blank" rel="noopener">モーサヤ書17〜18章</a></li><li>5. よるの だっしゅつ：<a href="https://www.churchofjesuschrist.org/study/scriptures/bofm/mosiah/22?lang=jpn" target="_blank" rel="noopener">モーサヤ書7章、22章</a></li><li>6. かるく なった にもつ：<a href="https://www.churchofjesuschrist.org/study/scriptures/bofm/mosiah/24?lang=jpn" target="_blank" rel="noopener">モーサヤ書18章、23〜24章</a></li><li>7. むすこの アルマ：<a href="https://www.churchofjesuschrist.org/study/scriptures/bofm/mosiah/27?lang=jpn" target="_blank" rel="noopener">モーサヤ書25〜27章</a></li></ul>
+<h3>モーサヤと アルマの おはなし</h3>
+<ul><li>1. ベニヤミンおう：<a href="https://www.churchofjesuschrist.org/study/scriptures/bofm/mosiah/2?lang=jpn" target="_blank" rel="noopener">モーサヤ書1〜2章、4〜5章</a></li><li>2. アンモンの たび：<a href="https://www.churchofjesuschrist.org/study/scriptures/bofm/mosiah/7?lang=jpn" target="_blank" rel="noopener">モーサヤ書6〜8章</a></li><li>3. アビナダイ：<a href="https://www.churchofjesuschrist.org/study/scriptures/bofm/mosiah/13?lang=jpn" target="_blank" rel="noopener">モーサヤ書11〜13章、17章</a></li><li>4. モルモンの いずみ：<a href="https://www.churchofjesuschrist.org/study/scriptures/bofm/mosiah/18?lang=jpn" target="_blank" rel="noopener">モーサヤ書17〜18章</a></li><li>5. よるの だっしゅつ：<a href="https://www.churchofjesuschrist.org/study/scriptures/bofm/mosiah/22?lang=jpn" target="_blank" rel="noopener">モーサヤ書7章、22章</a></li><li>6. かるく なった にもつ：<a href="https://www.churchofjesuschrist.org/study/scriptures/bofm/mosiah/24?lang=jpn" target="_blank" rel="noopener">モーサヤ書18章、23〜24章</a></li><li>7. むすこの アルマ：<a href="https://www.churchofjesuschrist.org/study/scriptures/bofm/mosiah/27?lang=jpn" target="_blank" rel="noopener">モーサヤ書25〜27章</a></li><li>8. アルマと アミュレク：<a href="https://www.churchofjesuschrist.org/study/scriptures/bofm/alma/8?lang=jpn" target="_blank" rel="noopener">アルマ書8章、14章</a></li><li>9. アンモンと ひつじ：<a href="https://www.churchofjesuschrist.org/study/scriptures/bofm/alma/17?lang=jpn" target="_blank" rel="noopener">アルマ書17〜19章</a></li><li>10. アロンと おうさま：<a href="https://www.churchofjesuschrist.org/study/scriptures/bofm/alma/22?lang=jpn" target="_blank" rel="noopener">アルマ書20章、22〜23章</a></li><li>11. うめた ぶき：<a href="https://www.churchofjesuschrist.org/study/scriptures/bofm/alma/24?lang=jpn" target="_blank" rel="noopener">アルマ書23〜24章、27章</a></li><li>12. しんこうの たね：<a href="https://www.churchofjesuschrist.org/study/scriptures/bofm/alma/32?lang=jpn" target="_blank" rel="noopener">アルマ書31〜32章、34章</a></li><li>13. ちいさな こと：<a href="https://www.churchofjesuschrist.org/study/scriptures/bofm/alma/37?lang=jpn" target="_blank" rel="noopener">アルマ書36〜37章</a></li><li>14. じゆうの はた：<a href="https://www.churchofjesuschrist.org/study/scriptures/bofm/alma/46?lang=jpn" target="_blank" rel="noopener">アルマ書46章</a></li><li>15. ヒラマンの わかい せんし：<a href="https://www.churchofjesuschrist.org/study/scriptures/bofm/alma/53?lang=jpn" target="_blank" rel="noopener">アルマ書53章、56〜57章</a></li></ul>
 <h3>遊びのために補ったところ</h3>
-<ul><li>「ヤコブから モルモンの おはなし」と「モーサヤの おはなし」では、木の世話の順番、祈りの場面の光の輪、版の印、荒れ野の岩と道、見張りの立つ場所、町と家畜の配置、荷物の傾き、町をつなぐ道、町の壁の石の形、言葉を教える場面で使う単語。リムハイの民の家畜は、羊とやぎで描きました。助けの必要な人への「みず」も補っています</li><li>十の戒めは、子供にわかる短い言葉に言い換えました。7つめの「けっこんした ひとを うらぎらない」は、姦淫を禁じる戒めのことです</li><li>オリーブの木の話は、ゼノスのたとえ（ヤコブ書5章）のごく一部です。異邦人の枝の接ぎ木や、散らされた枝の部分は省いています</li><li>天使は、輪と羽のない白い衣の人として描きました</li><li>都の道順、荒れ野の岩や食べ物、山の岩場、海の風と岩、船の部品の形、家と神殿の見た目と建て方、カード合わせ。まちがえたり落ちたりしても、悪いことは起きません</li><li>人物の顔や服、建物などの見た目。命の木の話の一部には、名前のない人たちを描いています</li><li>御霊の姿。ニーファイ第一書11章11節に「人の形」とあるのをもとに、白い衣の人として描きました。ただし、イエス・キリストのバプテスマの場面だけは、ニーファイ第二書31章8節に「鳩の形で」とあるため、鳩で描いています。「キリストの みち」の聖霊の絵は、光で表しました</li><li>都で御霊が前を歩いて道を示すところ</li></ul>
+<ul><li>「ヤコブから モルモンの おはなし」と「モーサヤと アルマの おはなし」では、木の世話の順番、祈りの場面の光の輪、版の印、荒れ野の岩と道、見張りの立つ場所、町と家畜の配置、荷物の傾き、町をつなぐ道、町の壁の石の形、言葉を教える場面で使う単語。リムハイの民の家畜は、羊とやぎで描きました。助けの必要な人への「みず」も補っています</li><li>アルマ書の話では、町へ入る道の形、羊の逃げる向き、天地の創造やキリストを表した3枚の絵、埋めた武器の数と種類、根が水を集める様子、リアホナの針がさす順番、行進の合図。旗の言葉（アルマ書46章12節）は、子供にわかる短い言葉に言い換えました</li><li>モーサヤ書の「アンモンの たび」のアンモンと、アルマ書のアンモン（モーサヤ王の息子）は、同じ名前の別の人です</li><li>十の戒めは、子供にわかる短い言葉に言い換えました。7つめの「けっこんした ひとを うらぎらない」は、姦淫を禁じる戒めのことです</li><li>オリーブの木の話は、ゼノスのたとえ（ヤコブ書5章）のごく一部です。異邦人の枝の接ぎ木や、散らされた枝の部分は省いています</li><li>天使は、輪と羽のない白い衣の人として描きました</li><li>都の道順、荒れ野の岩や食べ物、山の岩場、海の風と岩、船の部品の形、家と神殿の見た目と建て方、カード合わせ。まちがえたり落ちたりしても、悪いことは起きません</li><li>人物の顔や服、建物などの見た目。命の木の話の一部には、名前のない人たちを描いています</li><li>御霊の姿。ニーファイ第一書11章11節に「人の形」とあるのをもとに、白い衣の人として描きました。ただし、イエス・キリストのバプテスマの場面だけは、ニーファイ第二書31章8節に「鳩の形で」とあるため、鳩で描いています。「キリストの みち」の聖霊の絵は、光で表しました</li><li>都で御霊が前を歩いて道を示すところ</li></ul>
 <h3>描いていないところ</h3>
-<ul><li>オムナイ書にある戦いと、ニーファイ人の中のよこしまな人々が滅ぼされたこと（5〜7節、24節）。大きな石に書かれていたコリアンタマーとその民のこと（21〜22節）</li><li>アビナダイが火で殺されたこと（モーサヤ書17章）。「さいごまで かみさまの ことばを まもりとおしました」とだけ書きました</li><li>ラバンの死（第一書4章）と、狩りの場面。獲物は「たべものの つつみ」で表しました</li><li>兄たちがニーファイを棒で打ったこと（第一書3章）、第二書5章の剣とのろいの節</li><li>イエス・キリストの姿。バプテスマの場面は、川と鳩と光だけで表しました</li><li>旅に加わったイシマエルの家族など、一部の人たち</li></ul>
+<ul><li>アモナイハで信じた人々が火で殺されたことと、牢の壁が崩れたときに中にいた人々が死んだこと（アルマ書14章）。アンモンが羊を守るときに戦ったこと（17章）と、ラモーナイの父がアンモンに斬りかかったこと（20章）。武器を埋めた民がおおぜい殺されたこと（24章）。モロナイの軍や若い兵士たちの戦いの様子（アルマ書43〜62章）</li><li>オムナイ書にある戦いと、ニーファイ人の中のよこしまな人々が滅ぼされたこと（5〜7節、24節）。大きな石に書かれていたコリアンタマーとその民のこと（21〜22節）</li><li>アビナダイが火で殺されたこと（モーサヤ書17章）。「さいごまで かみさまの ことばを まもりとおしました」とだけ書きました</li><li>ラバンの死（第一書4章）と、狩りの場面。獲物は「たべものの つつみ」で表しました</li><li>兄たちがニーファイを棒で打ったこと（第一書3章）、第二書5章の剣とのろいの節</li><li>イエス・キリストの姿。バプテスマの場面は、川と鳩と光だけで表しました</li><li>旅に加わったイシマエルの家族など、一部の人たち</li></ul>
 <p>お子さんから質問があったときは、上の本文を一緒に読んでみてください。「リアホナ」という名前は、アルマ書37章38節に出てきます。</p>
 <h3>あそびかた</h3>
 <p>「ちいさい こ」は選ぶものが少なく、赤い矢印のヒントが出ます。「しょうがくせい」は選ぶものとクイズが増え、それぞれのゲームも長く、少し難しくなります。難しいときは「とばす」で先へ進めます。矢印キーでも遊べます（選んだり決めたりするゲームでは、スペースキーも使います）。どの話からでも始められます。「よみあげ」を押すと、読み上げを止めたり出したりできます。</p>
@@ -135,8 +136,8 @@ function device(t){
     const v=speechSynthesis.getVoices().find(v=>/^ja/i.test(v.lang));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}
 }
 
-/* ---------- おんがく（このゲームのために作った曲 music/0〜20.mp3。楽譜と作り方は tools/music.html） ---------- */
-const LOOP=[34.2857,54.8571,37.8947,43.6364,54.8571,41.7391,31.3043,51.8919,43.6364,36,58.1818,50.5263,45.7143,32.7273,53.3333,40,48,37.8947,46.8293,41.7391,55.3846]; // くり返す 1回ぶんの 秒数（ファイルは すこし長めで、つなぎ目が 聞こえない）
+/* ---------- おんがく（このゲームのために作った曲 music/0〜28.mp3。楽譜と作り方は tools/music.html） ---------- */
+const LOOP=[34.2857,54.8571,37.8947,43.6364,54.8571,41.7391,31.3043,51.8919,43.6364,36,58.1818,50.5263,45.7143,32.7273,53.3333,40,48,37.8947,46.8293,41.7391,55.3846,45.7143,32,54.8571,43.6364,44.6512,38.9189,42.6667,40]; // くり返す 1回ぶんの 秒数（ファイルは すこし長めで、つなぎ目が 聞こえない）
 const tune=async i=>{const r=await fetch('music/'+i+'.mp3');if(!r.ok)throw 0;const d=await r.arrayBuffer();return new Promise((y,n)=>ac.decodeAudioData(d,y,n))};
 const tunes=new Map();let bgm=null,want=0,touched=false;
 const actx=()=>{if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();try{navigator.audioSession.type='playback'}catch(e){}}if(ac.state!='running'&&!document.hidden)ac.resume().catch(()=>{});return ac};
@@ -803,6 +804,178 @@ function words(){
   }};return G;
 }
 
+/* ---------- アルマしょの ゲーム ---------- */
+/* 21. べつの みち：みちの タイルを まわして、まちまで つなげる */
+function roads(){
+  const hard=!!save.lv,PLAN=hard?[[4,4],[5,4],[5,5]]:[[3,3],[3,4],[4,4]],R=seed(),ed=edger();['city','p-almb-ok','p-almb-joy','rock','bush'].forEach(pic);
+  // うえ1 みぎ2 した4 ひだり8
+  const D=[[0,-1,1,4],[1,0,2,8],[0,1,4,1],[-1,0,8,2]],turn=(v,k)=>{for(;k-->0;)v=(v<<1&15)|(v>>3);return v};let n=0,C,W,m,v,an,s0,e0,cur=-1,won=0,lit=[],idle=0,told=0;
+  const trace=()=>{const o=[];let x=s0,y=W-1,from=4;for(let z=0;z<C*W;z++){const i=y*C+x;if(!(v[i]&from))return[o,false];o.push(i);const q=D.find(d=>d[2]==(v[i]&~from));x+=q[0];y+=q[1];from=q[3];if(y<0)return[o,x==e0];if(x<0||x>=C||y>=W)return[o,false]}return[o,false]};
+  const deal=()=>{[C,W]=PLAN[n];const min=Math.floor(C*W*(hard?.62:.5));let p;for(;;){s0=Math.floor(R()*C);e0=C-1-Math.floor(R()*C/2);p=[[s0,W-1]];const has=(x,y)=>p.some(q=>q[0]==x&&q[1]==y);for(;;){const[x,y]=p.at(-1);if(x==e0&&y==0)break;const f=D.map(d=>[x+d[0],y+d[1]]).filter(q=>q[0]>=0&&q[1]>=0&&q[0]<C&&q[1]<W&&!has(...q));if(!f.length)break;p.push(f[Math.floor(R()*f.length)])}const l=p.at(-1);if(l[0]==e0&&l[1]==0&&p.length>=min)break}
+    m=Array(C*W).fill(0);p.forEach(([x,y],i)=>{const a=p[i-1],b=p[i+1],to=q=>D.find(d=>d[0]==q[0]-x&&d[1]==q[1]-y)[2];m[y*C+x]=(a?to(a):4)|(b?to(b):1)});if(hard)m=m.map(q=>q||turn([3,5][Math.floor(R()*2)],Math.floor(R()*4)));
+    do v=m.map(q=>turn(q,q==5||q==10?Math.floor(R()*2):Math.floor(R()*4)));while(trace()[1]||m.filter((q,i)=>q!=v[i]).length<p.length*.5);an=m.map(()=>0);cur=-1;idle=0;lit=trace()[0]};deal();
+  const lay=(w,h)=>{const s=Math.min((w-20)/C,(h-150)/W,118);return{s,x:(w-C*s)/2,y:84+(h-150-W*s)/2}};
+  const spin=i=>{if(!v[i]||won)return;v[i]=turn(v[i],1);an[i]=1;idle=0;tap();const[o,ok]=trace();lit=o;if(ok){won=G.t+2.3;good()}};
+  const G={step(dt,w,h){const o=lay(w,h);an=an.map(a=>Math.max(0,a-dt*6));idle+=dt;const t=ptr.tap;ptr.tap=null;if(won){ptr.key=false;if(G.t>won){won=0;n++;if(n==PLAN.length){G.done=true;return}deal()}return}
+    if(t){const x=Math.floor((t.x-o.x)/o.s),y=Math.floor((t.y-o.y)/o.s);if(x>=0&&y>=0&&x<C&&y<W)spin(y*C+x)}const[ax,ay]=ed();if(ax||ay)cur=cur<0?(W-1)*C+s0:Math.max(0,Math.min(C*W-1,cur+ax+ay*C));if(ptr.key){ptr.key=false;if(cur<0)cur=(W-1)*C+s0;else spin(cur)}
+    if(idle>12&&!told){told=1;note('したの アルマの ところから、みちが つながるように、タイルを まわしてね。')}
+  },draw(w,h){const o=lay(w,h),s=o.s,k=Math.min(w,h)/600;vista(w,h,o.y-6,Math.max(.45,k),'day');const X=i=>o.x+(i%C+.5)*s,Y=i=>o.y+(Math.floor(i/C)+.5)*s;spr('city',X(e0),o.y+2,Math.min(.36,s/300));
+    for(let i=0;i<C*W;i++){const x=X(i),y=Y(i),on=lit.includes(i);slab(x,y,s-5,s-5,s*.13,v[i]?(on?'#ffe9b0':'#dfb56c'):'#d3a45c',i==cur?'#14787f':null);if(!v[i]){spr(i%2?'rock':'bush',x,y+s*.2,s/(i%2?230:150));continue}
+      cx.save();cx.beginPath();cx.roundRect(x-s/2+2,y-s/2+2,s-4,s-4,s*.13);cx.clip();cx.translate(x,y);cx.rotate(-an[i]*Math.PI/2);cx.lineCap='round';cx.lineJoin='round';for(const[c,z]of[['#8a5426',.4],[on?'#e8843c':'#fff6df',.3]]){cx.strokeStyle=c;cx.lineWidth=s*z;cx.beginPath();const q=D.filter(d=>v[i]&d[2]);cx.moveTo(q[0][0]*s*.7,q[0][1]*s*.7);if(q[0][0]+q[1][0]||q[0][1]+q[1][1])cx.quadraticCurveTo(0,0,q[1][0]*s*.7,q[1][1]*s*.7);else cx.lineTo(q[1][0]*s*.7,q[1][1]*s*.7);cx.stroke()}cx.restore()}
+    const bad=m.findIndex((q,i)=>q!=v[i]&&(!hard||true)&&lit.at(-1)==i),fix=bad>=0?bad:(()=>{let x=s0,y=W-1,from=4;for(let z=0;z<C*W;z++){const i=y*C+x;if(m[i]!=v[i])return i;const q=D.find(d=>d[2]==(m[i]&~from));x+=q[0];y+=q[1];from=q[3];if(y<0)break}return-1})();
+    if(!hard&&idle>7&&fix>=0){cx.strokeStyle='#d9432b';cx.lineWidth=5;cx.globalAlpha=calm?.8:.5+.4*Math.sin(G.t*5);cx.beginPath();cx.roundRect(X(fix)-s/2+3,Y(fix)-s/2+3,s-6,s-6,s*.13);cx.stroke();cx.globalAlpha=1}
+    let px=X(s0+(W-1)*C),py=o.y+W*s+Math.min(56,h-o.y-W*s-4);if(won){const q=Math.max(0,Math.min(1,(1.9-(won-G.t))/1.6))*(lit.length+1),a=[[px,py],...lit.map(i=>[X(i),Y(i)+s*.2]),[X(e0),o.y-2]],j=Math.min(a.length-2,Math.floor(q)),f=q-j;px=a[j][0]+(a[j+1][0]-a[j][0])*Math.min(1,f);py=a[j][1]+(a[j+1][1]-a[j][1])*Math.min(1,f)}
+    const z=Math.min(.42,s/210);shade(px,py,26*z);spr(won?'p-almb-joy':'p-almb-ok',px,py-Math.abs(step(G.t,!!won))*4,z);pill(12,10,`みち ${n+(won?1:0)} / ${PLAN.length}`,big(k)*.9);cv.dataset.aim=(fix>=0?[X(fix),Y(fix)]:[0,0]).map(Math.round);cv.dataset.go=won||fix<0?0:1;
+  }};return G;
+}
+
+/* 22. ひつじを まもろう：にげる ひつじの まえに まわって、みずばへ もどす */
+function fold(){
+  const hard=!!save.lv,N=hard?14:8,M=hard?32:12,MAX=hard?5:2,V=hard?112:72,R=seed();['beast-a','p-amsn-ok','p-amsn-joy','bush'].forEach(pic);
+  const an=Array.from({length:N},(_,i)=>{const a=i*2.4,r=100+i%3*26,hx=Math.cos(a)*r*1.1,hy=Math.sin(a)*r*.8;return{hx,hy,x:hx,y:hy,s:0,a:0,f:i%2>0}}),me={x:0,y:150,f:false};let sent=0,back=0,next=1.2,end=0,mv=0,far=0,told=0;
+  const out=()=>an.filter(a=>a.s==1||a.s==2);
+  const G={step(dt,w,h){const k=Math.min(w,h)/600,ex=w/k/2-46,ey=h/k/2-40;const[dx,dy,l]=lead(w/2+me.x*k,h/2+me.y*k,k);mv=l>0;if(l){const q=Math.min(ptr.on?l:1e9,(hard?400:350)*dt);me.x+=dx/l*q;me.y+=dy/l*q;if(Math.abs(dx)>l*.25)me.f=dx<0}const d=Math.hypot(me.x,me.y/.62)||1;if(d<76){me.x*=76/d;me.y*=76/d}me.x=Math.max(-ex,Math.min(ex,me.x));me.y=Math.max(-ey+30,Math.min(ey,me.y));
+    next-=dt;if(next<0&&sent<M&&out().length<MAX){const f=an.filter(a=>a.s==0);if(f.length){const a=f[Math.floor(R()*f.length)];a.s=1;a.a=R()*6.283;sent++;next=hard?.55+R()*.6:1.5+R()}}
+    for(const a of an){if(a.s==1){a.x+=Math.cos(a.a)*V*dt;a.y+=Math.sin(a.a)*V*dt;a.f=Math.cos(a.a)<0;if(Math.abs(a.x)>ex||a.y>ey||a.y<-ey+50){a.x=Math.max(-ex,Math.min(ex,a.x));a.y=Math.max(-ey+50,Math.min(ey,a.y));a.s=2;a.z=R()<.5?1:-1}}
+      else if(a.s==2){if(hard){const side=Math.abs(a.x)>ex-3;if(side)a.y+=a.z*38*dt;else a.x+=a.z*38*dt;if(a.y>ey||a.y<-ey+50||Math.abs(a.x)>ex){a.z*=-1;a.y=Math.max(-ey+50,Math.min(ey,a.y));a.x=Math.max(-ex,Math.min(ex,a.x))}}}
+      else if(a.s==3){const x=a.hx-a.x,y=a.hy-a.y,q=Math.hypot(x,y);if(q<6)a.s=0;else{a.x+=x/q*Math.min(q,230*dt);a.y+=y/q*Math.min(q,230*dt);a.f=x<0}}
+      if((a.s==1||a.s==2)&&Math.hypot(a.x-me.x,a.y-me.y)<(hard?58:70)){a.s=3;back++;far=0;tap();if(back%10==0)good()}}
+    if(out().some(a=>a.s==2))far+=dt;if(far>9&&told<2){told++;far=0;note('とおくへ いった ひつじに ちかづくと、みずばへ もどって くるよ。')}
+    if(back==M&&!end&&an.every(a=>a.s==0)){end=G.t+1.6;yay()}if(end&&G.t>end)G.done=true;
+  },draw(w,h){const k=Math.min(w,h)/600;cx.fillStyle='#e6b964';cx.fillRect(0,0,w,h);cx.save();cx.translate(w/2,h/2);cx.scale(k,k);cx.fillStyle='#cdb566';cx.beginPath();cx.ellipse(0,6,215,168,0,0,7);cx.fill();for(let i=0;i<26;i++){const x=((i*263)%1500)-750,y=((i*181)%1300)-650;if(Math.hypot(x,y)>235){cx.fillStyle=i%2?'#d9a552':'#efc97c';cx.beginPath();cx.ellipse(x,y,34,9,0,0,7);cx.fill()}}
+    cx.fillStyle='#2a8f94';cx.beginPath();cx.ellipse(0,0,66,42,0,0,7);cx.fill();cx.fillStyle='#4fb3b0';cx.beginPath();cx.ellipse(0,-3,50,28,0,0,7);cx.fill();
+    const z=[];for(const a of an){const on=a.s==1||a.s==2;z.push([a.y,()=>{const b=a.s==1||a.s==3?step(G.t,true,a.hx):0;if(on){cx.fillStyle='rgba(217,67,43,.2)';cx.beginPath();cx.ellipse(a.x,a.y-6,44,32,0,0,7);cx.fill()}shade(a.x,a.y+4,28);spr('beast-a',a.x,a.y-Math.abs(b)*5,.72,{flip:a.f,rot:b*.05});if(on)txt('！',a.x,a.y-64,34,'#d9432b')}])}
+    z.push([me.y,()=>{const b=step(G.t,mv);shade(me.x,me.y,26);spr(end?'p-amsn-joy':'p-amsn-ok',me.x,me.y-Math.abs(b)*5,.62,{flip:me.f,rot:b*.04})}]);z.sort((a,b)=>a[0]-b[0]).forEach(q=>q[1]());
+    const f=out().sort((a,b)=>Math.hypot(a.x-me.x,a.y-me.y)-Math.hypot(b.x-me.x,b.y-me.y))[0];if(f&&!hard)arrow(me.x,me.y-60,Math.atan2(f.x-me.x,me.y-f.y),86);cx.restore();
+    pill(12,10,`もどした ひつじ ${back} / ${M}`,big(k)*.86);cv.dataset.aim=(f?[w/2+f.x*k,h/2+f.y*k]:[0,0]).map(Math.round);cv.dataset.go=f?1:0;
+  }};return G;
+}
+
+/* 23. えを そろえよう：ばらばらの えを いれかえて、もとに もどす */
+const PICT=[()=>{vista(600,600,430,1,'day');cx.fillStyle='#fff3c4';cx.beginPath();cx.arc(470,105,52,0,7);cx.fill();cx.fillStyle='#f2fbf4';for(const[x,y,r]of[[90,120,30],[130,105,40],[175,122,28],[290,70,22],[320,60,30],[352,72,20]]){cx.beginPath();cx.arc(x,y,r,0,7);cx.fill()}cx.fillStyle='#2a8f94';cx.beginPath();cx.moveTo(0,520);cx.quadraticCurveTo(180,470,330,540);cx.quadraticCurveTo(470,600,600,560);cx.lineTo(600,600);cx.lineTo(0,600);cx.fill();spr('olive-ok',120,470,1.15);spr('olive-fruit',480,500,1.2);spr('crop',300,480,1);spr('bush',230,500,.9);spr('bush',390,520,.8)},
+  ()=>{vista(600,600,400,1,'dawn');cx.fillStyle='#ffe08a';cx.beginPath();cx.arc(130,110,46,0,7);cx.fill();spr('olive-fruit',300,430,1.5);spr('p-fola-joy',150,560,1.35);spr('p-folb-joy',450,560,1.35);spr('beast-a',270,560,1.15);spr('beast-b',345,585,1);spr('bush',60,470,1);spr('bush',545,470,1.1);spr('card-dove',480,150,.95)},
+  ()=>{vista(600,600,430,1,'dawn');const q=cx.createRadialGradient(300,170,10,300,170,250);q.addColorStop(0,'rgba(255,253,235,1)');q.addColorStop(1,'rgba(255,240,170,0)');cx.fillStyle=q;cx.fillRect(0,0,600,600);spr('card-hope',300,165,2.1);spr('p-fola-joy',85,580,1.15);spr('p-lamo-joy',195,580,1.25);spr('p-aaro-joy',310,585,1.3);spr('p-lamf-joy',420,580,1.25);spr('p-folc-joy',525,580,1.15)}];
+function picture(){
+  const hard=!!save.lv,PLAN=hard?[[3,3],[4,3],[4,4]]:[[2,2],[3,2],[3,3]],R=seed(),ed=edger();['olive-ok','olive-fruit','crop','bush','beast-a','beast-b','card-dove','card-hope','p-fola-joy','p-folb-joy','p-folc-joy','p-lamo-joy','p-aaro-joy','p-lamf-joy'].forEach(pic);let n=0,C,W,p,sel=-1,cur=-1,won=0,idle=0,was=false,fresh1=false;
+  const deal=()=>{[C,W]=PLAN[n];const a=[...Array(C*W).keys()];do p=mixed(a,R);while(p.filter((v,i)=>v==i).length>(C*W>4?1:0));sel=cur=-1;idle=0};deal();
+  const lay=(w,h)=>{const b=Math.min(w-16,h-70);return{b,x:(w-b)/2,y:56+(h-66-b)/2,cw:b/C,ch:b/W}};
+  const swap=(a,b)=>{[p[a],p[b]]=[p[b],p[a]];sel=-1;idle=0;tap();if(p.every((v,i)=>v==i)){good();won=G.t+(save.voice?2.2:1.8);[()=>note('かみさまは、てんと ちを つくられました。'),()=>note('いきものも ひとも、かみさまが つくられました。'),()=>note('かみさまは、あがないぬしを よういして くださいました。')][n]()}};
+  const G={step(dt,w,h){const o=lay(w,h),hit=q=>{const x=Math.floor((q.x-o.x)/o.cw),y=Math.floor((q.y-o.y)/o.ch);return x>=0&&y>=0&&x<C&&y<W?y*C+x:-1};idle+=dt;const t=ptr.tap;ptr.tap=null;
+    if(won){ptr.key=false;was=ptr.on;if(G.t>won&&(!talking()||G.t>won+4)){won=0;n++;if(n==PLAN.length){n--;G.done=true;return}deal()}return}
+    if(t){const i=hit(t);if(i>=0){if(sel<0){sel=i;fresh1=true;tap()}else if(sel!=i){swap(sel,i);fresh1=false}else fresh1=false}}
+    if(was&&!ptr.on&&sel>=0){const i=hit(ptr);if(i>=0&&i!=sel)swap(sel,i);else if(!fresh1)sel=-1;fresh1=false}was=ptr.on;
+    const[ax,ay]=ed();if(ax||ay)cur=cur<0?0:Math.max(0,Math.min(C*W-1,cur+ax+ay*C));if(ptr.key){ptr.key=false;if(cur<0)cur=0;else if(sel<0)sel=cur;else if(sel!=cur)swap(sel,cur);else sel=-1}
+  },draw(w,h){const o=lay(w,h);cx.fillStyle='#4a3a5e';cx.fillRect(0,0,w,h);for(let i=0;i<C*W;i++){const v=p[i],x=o.x+i%C*o.cw,y=o.y+Math.floor(i/C)*o.ch;cx.save();cx.beginPath();cx.rect(x,y,o.cw+.5,o.ch+.5);cx.clip();cx.translate(x-v%C*o.cw,y-Math.floor(v/C)*o.ch);cx.scale(o.b/600,o.b/600);PICT[n]();cx.restore()}
+    if(!won)for(let i=0;i<C*W;i++){const x=o.x+i%C*o.cw,y=o.y+Math.floor(i/C)*o.ch,ok=p[i]==i;cx.strokeStyle='#fff8e6';cx.lineWidth=!hard&&ok?1:4;cx.strokeRect(x,y,o.cw,o.ch);if(i==sel||i==cur){cx.strokeStyle=i==sel?'#d9432b':'#14787f';cx.lineWidth=7;cx.strokeRect(x+4,y+4,o.cw-8,o.ch-8)}}
+    const a=p.findIndex((v,i)=>v!=i),b=a<0?-1:p.indexOf(a);if(!won&&a>=0&&idle>(hard?25:10)){cx.strokeStyle='#ffe08a';cx.lineWidth=8;cx.globalAlpha=calm?.8:.5+.4*Math.sin(G.t*5);for(const i of[a,b])cx.strokeRect(o.x+i%C*o.cw+5,o.y+Math.floor(i/C)*o.ch+5,o.cw-10,o.ch-10);cx.globalAlpha=1}
+    pill(12,8,`え ${n+(won?1:0)} / ${PLAN.length}`,big(Math.min(w,h)/600)*.9);const q=sel>=0&&sel!=a?(p[sel]!=sel?p.indexOf(sel)==sel?a:p[sel]:sel):sel==a?b:a;cv.dataset.aim=(a<0?[0,0]:[o.x+(q%C+.5)*o.cw,o.y+(Math.floor(q/C)+.5)*o.ch]).map(Math.round);cv.dataset.go=won||a<0?0:1;
+  }};return G;
+}
+
+/* 24. ぶきを うめよう：ゆびで こすって あなを ほり、つちを かける */
+function bury(){
+  const hard=!!save.lv,L=hard?['card-sword','bow','card-spear','card-shield','card-sword','card-spear']:['card-sword','bow','card-spear'],SZ={bow:.62},GX=13,GY=8,R=rng(31);[...L,'p-fola-ok','p-folb-ok','p-folc-ok','p-fola-joy','p-folb-joy','p-folc-joy'].forEach(pic);
+  const cell=[];for(let y=0;y<GY;y++)for(let x=0;x<GX;x++){const u=(x+.5)/GX*2-1,v=(y+.5)/GY*2-1;if(u*u+v*v<1.02)cell.push({u:u+(R()-.5)*.05,v:v+(R()-.5)*.07,d:0,r:.9+R()*.3})}
+  let n=0,ph=0,t0=0,last=null,idle=0,key={u:0,v:0,on:false},end=0,told=0;
+  const lay=(w,h)=>{const gy=h*.36,a=Math.min(w*.44,(h-gy)*.8),b=Math.min((h-gy)*.4,a*.72);return{gy,a,b,x:w/2,y:gy+(h-gy)*.52}};
+  const rub=(p,q,dt)=>{const l=Math.hypot(q.u-p.u,q.v-p.v),s=Math.max(1,Math.ceil(l/.12)),amt=(hard?.85:1.5)*l+dt*(hard?1.1:2);let f=0;for(const c of cell){let m=9;for(let i=0;i<=s;i++){const z=i/s;m=Math.min(m,Math.hypot(c.u-p.u-(q.u-p.u)*z,c.v-p.v-(q.v-p.v)*z))}if(m<.34){const o=c.d;c.d=ph?Math.max(0,c.d-amt*1.5):Math.min(1,c.d+amt);if(o!=c.d)f=1}}if(f)idle=0};
+  const G={step(dt,w,h){const o=lay(w,h);idle+=dt;ptr.tap=null;ptr.key=false;if(end){if(G.t>end)G.done=true;return}
+    if(ph==1){last=null;if(G.t>t0+1)ph=2;return}
+    const[ax,ay]=axis();let q=null;if(ax||ay){key.u=Math.max(-1,Math.min(1,key.u+ax*dt*1.7));key.v=Math.max(-1,Math.min(1,key.v+ay*dt*1.9));key.on=true;q={u:key.u,v:key.v}}else if(ptr.on){key.on=false;q={u:(ptr.x-o.x)/o.a,v:(ptr.y-o.y)/o.b}}
+    if(q){rub(last||q,q,dt);last=q}else last=null;const a=cell.reduce((s,c)=>s+c.d,0)/cell.length;
+    if(ph==0&&a>.93){cell.forEach(c=>c.d=1);ph=1;t0=G.t;good();if(n==0)note('あなが ほれました。つぎは、もういちど こすって、つちを かけよう。')}
+    else if(ph==2&&a<.07){cell.forEach(c=>c.d=0);ph=0;n++;last=null;if(n==L.length){end=G.t+1.6;yay()}else good()}
+    if(idle>9&&told<2){told++;idle=0;note('つちの うえを、ゆびで ごしごし こすってね。')}
+  },draw(w,h){const o=lay(w,h),k=Math.min(w/600,o.gy/230);vista(w,h,o.gy,Math.max(.4,k),'dawn');cx.fillStyle='#b97845';cx.fillRect(0,o.gy+9*k,w,h);cx.fillStyle='#a8683a';for(let i=0;i<40;i++){cx.beginPath();cx.ellipse((i*137)%w,o.gy+20+(i*89)%Math.max(1,h-o.gy),12,5,0,0,7);cx.fill()}
+    const z=Math.min(.95*k,.8),m=end?'joy':'ok';[['fola',-.34],['folb',-.17],['folc',.34]].forEach(([p,x])=>{shade(w/2+x*w,o.gy+16*k,30*z);spr(`p-${p}-${m}`,w/2+x*w,o.gy+16*k,z)});L.slice(n+(ph?1:0)).forEach((q,i)=>spr(q,w/2+(i*34-10)*k*1.3,o.gy-20*k,(SZ[q]||1)*.62*k));
+    const a=o.a*1.06,b=o.b*1.1;cx.fillStyle='#8a5230';cx.beginPath();cx.ellipse(o.x,o.y,a+9,b+9,0,0,7);cx.fill();cx.save();cx.beginPath();cx.ellipse(o.x,o.y,a,b,0,0,7);cx.clip();cx.fillStyle=ph?'#4a2c22':'#b97845';cx.fillRect(o.x-a,o.y-b,a*2,b*2);
+    if(ph){const e=ph==1?Math.min(1,(G.t-t0)/.6):1;if(n<L.length)spr(L[n],o.x,o.y-(1-e*e)*o.b*2,(SZ[L[n]]||1)*o.b/52)}
+    const r=o.a/GX*1.75;for(const c of cell){const al=ph?1-c.d:c.d;if(al>.02){cx.globalAlpha=Math.min(1,al*1.15);cx.fillStyle=ph?(c.r>1.05?'#b97845':'#a8683a'):'#4a2c22';cx.beginPath();cx.ellipse(o.x+c.u*o.a,o.y+c.v*o.b,r*c.r,Math.max(r*.8,o.b/GY*1.6)*c.r,0,0,7);cx.fill()}}cx.globalAlpha=1;cx.restore();
+    if(key.on&&ph!=1){cx.strokeStyle='#fff8e6';cx.lineWidth=5;cx.beginPath();cx.arc(o.x+key.u*o.a,o.y+key.v*o.b,20,0,7);cx.stroke()}
+    pill(12,10,ph==2&&!end?'つちを かけよう':`うめた ぶき ${n} / ${L.length}`,big(Math.min(w,h)/600)*.86);const f=cell.slice().sort((p,q)=>ph?q.d-p.d:p.d-q.d)[0];cv.dataset.aim=[o.x+f.u*o.a,o.y+f.v*o.b].map(Math.round);cv.dataset.go=ph==1||end?0:1;
+  }};return G;
+}
+
+/* 25. ねっこを のばそう：いしを よけて、つちの なかの みずを あつめる */
+function roots(){
+  const hard=!!save.lv,N=hard?16:8,X=hard?300:230,GAP=hard?205:215,R=seed();['rock','sprout','olive-ok','life'].forEach(pic);const dr=[],rk=[];let y=90;for(let i=0;i<N;i++){y+=GAP;let x;do x=(R()*2-1)*X;while(i&&Math.abs(x-dr[i-1].x)<(hard?170:110));dr.push({x,y,on:0})}
+  for(let i=0;i<N;i++){const a=i?dr[i-1]:{x:0,y:60},b=dr[i];for(let j=0,z=0;j<(hard?3:1)&&z<60;z++){const s=(hard?.62:.6)+R()*.35,r=80*s,q=j?R():.5,x=j?(R()*2-1)*(X+60):a.x+(b.x-a.x)*.5+(R()-.5)*70,yy=a.y+(b.y-a.y)*q;if(dr.every(d=>Math.hypot(d.x-x,d.y-yy)>r+58)&&rk.every(d=>Math.hypot(d.x-x,d.y-yy)>r+d.r+66)&&yy>a.y+20&&Math.hypot(x,yy-40)>r+60){rk.push({x,y:yy,s,r});j++}else if(!j&&z>25)j++}}
+  const me={x:0,y:44},tr=[[0,0],[0,44]];let got=0,since=0,mv=0,end=0,told=0,cam=60,hair=[];
+  const goal=()=>dr.filter(d=>!d.on).sort((a,b)=>Math.hypot(a.x-me.x,a.y-me.y)-Math.hypot(b.x-me.x,b.y-me.y))[0];
+  const G={step(dt,w,h){ptr.tap=null;ptr.key=false;const k=Math.min(w/680,h/560);since+=dt;cam+=(me.y+40-cam)*Math.min(1,dt*5);if(end){if(G.t>end)G.done=true;return}const[dx,dy,l]=lead(w/2+me.x*k*.0,h*.5+(me.y-cam)*k,k);mv=l>0;
+    if(l){const q=(hard?205:175)*dt;me.x+=dx/l*q;me.y+=dy/l*q;for(const o of rk){const a=me.x-o.x,b=me.y-o.y,d=Math.hypot(a,b)||1,m=o.r+13;if(d<m){me.x=o.x+a/d*m;me.y=o.y+b/d*m;const s=dx*-b+dy*a>=0?1:-1;me.x+=-b/d*s*130*dt;me.y+=a/d*s*130*dt}}me.x=Math.max(-X-95,Math.min(X+95,me.x));me.y=Math.max(26,Math.min(dr.at(-1).y+120,me.y));const p=tr.at(-1);if(Math.hypot(me.x-p[0],me.y-p[1])>9)tr.push([me.x,me.y])}
+    for(const d of dr)if(!d.on&&Math.hypot(d.x-me.x,d.y-me.y)<(hard?42:50)){d.on=1;got++;since=0;hair.push([d.x,d.y]);tap();if(got==N){end=G.t+1.9;yay()}else if(got%4==0)good()}
+    if(since>12&&told<3){told++;since=0;note('のばしたい ほうを ゆびで おさえて、あおい みずの つぶを とってね。')}
+  },draw(w,h){const k=Math.min(w/680,h/560);cx.fillStyle='#8a5a38';cx.fillRect(0,0,w,h);cx.save();cx.translate(w/2-me.x*k,h*.5-cam*k);cx.scale(k,k);const vx=w/k/2+120,vy=h/k/2+120,top=cam-vy,bot=cam+vy;
+    for(let q=Math.floor(top/90)*90;q<bot;q+=90){cx.fillStyle=(q/90)%2?'#83532f':'#906040';cx.fillRect(me.x-vx,q,vx*2,90);for(let i=0;i<9;i++){cx.fillStyle='#a57450';cx.beginPath();cx.ellipse(-520+((i*233+q*7)%1080+1080)%1080,q+20+i*37%60,7,4,0,0,7);cx.fill()}}
+    if(top<0){cx.fillStyle='#82c8c0';cx.fillRect(me.x-vx,top-200,vx*2,200-top);cx.fillStyle='#6fae5c';cx.fillRect(me.x-vx,-12,vx*2,22)}
+    cx.fillStyle='#6b4228';cx.fillRect(-X-130-2000,20,2000,bot);cx.fillRect(X+130,20,2000,bot);
+    cx.lineCap='round';cx.lineJoin='round';const line=(a,q,c)=>{cx.strokeStyle=c;cx.lineWidth=q;cx.beginPath();a.forEach((p,i)=>i?cx.lineTo(...p):cx.moveTo(...p));cx.stroke()},T=[...tr,[me.x,me.y]];line(T,21,'#5a3420');line(T,14,'#f0d9ae');for(const[x,y]of hair)for(const[a,b]of[[-34,16],[32,22],[-22,40],[24,-8]])line([[x,y],[x+a,y+b]],6,'#f0d9ae');
+    for(const o of rk)if(Math.abs(o.y-cam)<vy+60)spr('rock',o.x,o.y+45*o.s,o.s);for(const d of dr)if(!d.on&&Math.abs(d.y-cam)<vy+40){const b=calm?0:Math.sin(G.t*3+d.x)*3;cx.fillStyle='rgba(205,243,234,.35)';cx.beginPath();cx.arc(d.x,d.y,36+b,0,7);cx.fill();cx.fillStyle='#3fb0c4';cx.beginPath();cx.moveTo(d.x,d.y-28);cx.quadraticCurveTo(d.x+24,d.y+4,d.x,d.y+20);cx.quadraticCurveTo(d.x-24,d.y+4,d.x,d.y-28);cx.fill();cx.fillStyle='#e6fbf3';cx.beginPath();cx.ellipse(d.x-6,d.y+4,4,7,.4,0,7);cx.fill()}
+    const f=goal();cx.fillStyle='#fff6df';cx.beginPath();cx.arc(me.x,me.y,12,0,7);cx.fill();if(f&&(!hard||since>5))arrow(me.x,me.y,Math.atan2(f.x-me.x,me.y-f.y),26);cx.restore();
+    const r=Math.min(w,h)*.13,bx=w-r-12,by=r+12,p=got/N;cx.fillStyle='#fff8e6';cx.beginPath();cx.arc(bx,by,r,0,7);cx.fill();cx.save();cx.beginPath();cx.arc(bx,by,r-4,0,7);cx.clip();cx.fillStyle='#b2dcca';cx.fillRect(bx-r,by-r,r*2,r*2);cx.fillStyle='#dfab58';cx.fillRect(bx-r,by+r*.55,r*2,r);if(p<.3)spr('sprout',bx,by+r*.6,r/70*(.8+p*1.6));else if(p<1)spr('olive-ok',bx,by+r*.62,r/190*(.55+p*.85));else spr('life',bx,by+r*.62,r/230);cx.restore();
+    pill(12,10,`みず ${got} / ${N}`,big(Math.min(w,h)/600)*.9);cv.dataset.aim=(()=>{if(!f)return[0,0];let gx=f.x-me.x,gy=f.y-me.y;const l=Math.hypot(gx,gy)||1;return[w/2+gx/l*90*k,h*.5+(me.y-cam)*k+gy/l*90*k]})().map(Math.round);cv.dataset.go=f&&!end?1:0;
+  }};return G;
+}
+
+/* 26. はりの じゅんばん：リアホナの はりが さした じゅんに タップする */
+function needle(){
+  const hard=!!save.lv,K=hard?8:4,LEN=hard?[3,4,4,5,6]:[2,3,3,4],ON=hard?.62:.85,R=seed(),ed=edger();pic('ball');let n=0,i=0,seq=[],ph=0,t0=0,a=0,lit=-1,lt=0,cur=-1,won=0,bad=0,no=-1;
+  const deal=()=>{seq=[];while(seq.length<LEN[n]){const q=Math.floor(R()*K);if(q!=seq.at(-1))seq.push(q)}i=0;ph=0;t0=G.t+.9};
+  const lay=(w,h)=>{const r=Math.min(w/2-14,(h-64)/2-6),b=r*(hard?.21:.27);return{x:w/2,y:58+(h-64)/2,r:r-b,b}},at=(o,j)=>{const q=j*2*Math.PI/K;return[o.x+Math.sin(q)*o.r,o.y-Math.cos(q)*o.r]};
+  const press=j=>{lit=j;lt=G.t+.35;if(j==seq[i]){i++;tap();if(i==seq.length){won=G.t+1.3;good();if(n==LEN.length-1)yay()}}else{no=j;hmm();i=0;ph=2;t0=G.t+1;if(bad++%2==0)note('もういちど、はりを よく みてね。')}};
+  const G={t:0,step(dt,w,h){const o=lay(w,h),want=(j)=>j*360/K;if(lt&&G.t>lt){lit=-1;lt=0}const t=ptr.tap;ptr.tap=null;
+    if(won){ptr.key=false;if(G.t>won){won=0;n++;if(n==LEN.length){n--;G.done=true;return}deal()}}
+    else if(ph==2){if(G.t>t0){ph=0;no=-1;t0=G.t+.5}ptr.key=false}
+    else if(ph==0){ptr.key=false;const z=G.t-t0;if(z>0){const j=Math.floor(z/ON);if(j>=seq.length){ph=1;lit=-1;i=0;cur=-1}else{const s=z-j*ON<ON*.78;if(s&&lit!=seq[j])tone([[523,587,659,698,784,880,988,1047][seq[j]*(hard?1:2)]]);lit=s?seq[j]:-1;lt=0}}}
+    else{if(t){for(let j=0;j<K;j++)if(Math.hypot(t.x-at(o,j)[0],t.y-at(o,j)[1])<o.b*1.25){press(j);break}}const[ax,ay]=ed();if(ax||ay){if(!hard)cur=ay<0?0:ax>0?1:ay>0?2:3;else cur=cur<0?0:(cur+ax+ay+K)%K}if(ptr.key){ptr.key=false;if(cur>=0)press(cur);else cur=0}}
+    if(lit>=0){let d=((want(lit)-a+540)%360)-180;a+=d*(calm?1:Math.min(1,dt*14))}
+  },draw(w,h){const o=lay(w,h);vista(w,h,h*.8,Math.min(w,h)/600,'night');const r=(o.r-o.b)*.86;cx.fillStyle='rgba(255,240,180,.16)';cx.beginPath();cx.arc(o.x,o.y,o.r+o.b*.2,0,7);cx.fill();spr('ball',o.x,o.y,r/72);cx.save();cx.translate(o.x,o.y);cx.scale(r/70,r/70);cx.save();cx.rotate(2.06);cx.fillStyle='#b9a688';cx.beginPath();[[0,-34],[6,0],[0,14],[-6,0]].forEach(p=>cx.lineTo(...p));cx.fill();cx.restore();cx.rotate(a*Math.PI/180);cx.fillStyle='#d9432b';cx.beginPath();[[0,-46],[13,-18],[5,-18],[5,20],[-5,20],[-5,-18],[-13,-18]].forEach(p=>cx.lineTo(...p));cx.fill();cx.fillStyle='#7d4c12';cx.beginPath();cx.arc(0,0,6,0,7);cx.fill();cx.restore();
+    for(let j=0;j<K;j++){const[x,y]=at(o,j),on=lit==j,b=o.b*(on?1.1:1);cx.save();cx.shadowColor='rgba(20,8,30,.4)';cx.shadowBlur=6;cx.fillStyle=no==j?'#cfc3c0':on?'#ffd34f':'#fff8e6';cx.beginPath();cx.arc(x,y,b,0,7);cx.fill();cx.restore();if(j==cur&&ph==1){cx.strokeStyle='#14787f';cx.lineWidth=5;cx.stroke()}cx.save();cx.translate(x,y);cx.rotate(j*2*Math.PI/K);cx.scale(b/40,b/40);cx.fillStyle=on?'#d9432b':'#7a5a86';cx.beginPath();[[0,-24],[20,2],[8,2],[8,22],[-8,22],[-8,2],[-20,2]].forEach(p=>cx.lineTo(...p));cx.fill();cx.restore()}
+    pill(12,10,`${n+(won?1:0)} / ${LEN.length}　${won?'できた！':ph==1?`タップしてね ${i} / ${seq.length}`:'よく みてね'}`,big(Math.min(w,h)/600)*.86);cv.dataset.aim=(seq.length&&i<seq.length?at(o,seq[i]):[0,0]).map(Math.round);cv.dataset.go=ph==1&&!won?1:0;
+  }};deal();return G;
+}
+
+/* 27. はたに ことばを かこう：うすい もじを ゆびで なぞる */
+const FUDE={じ:[[[34,12],[32,40],[33,66],[40,84],[58,88],[80,70]],[[56,18],[63,30]],[[71,12],[78,24]]],ゆ:[[[22,24],[21,46],[26,70],[31,52],[46,34],[66,32],[80,48],[72,66],[54,66]],[[54,10],[57,36],[55,66],[40,92]]],う:[[[38,13],[50,17],[62,22]],[[26,44],[46,35],[66,38],[74,54],[64,76],[44,92]]],へ:[[[10,58],[22,44],[34,34],[50,46],[70,62],[92,74]]],い:[[[20,24],[19,48],[25,72],[35,80],[42,66]],[[70,28],[80,44],[84,66]]],
+  わ:[[[32,10],[32,50],[31,92]],[[13,34],[36,28],[26,52],[12,74],[34,52],[58,38],[80,46],[84,68],[70,86],[54,91]]],か:[[[14,38],[38,33],[60,30],[66,44],[61,72],[50,88],[39,80]],[[41,10],[33,50],[15,88]],[[74,24],[84,38],[91,54]]],み:[[[24,18],[52,16],[44,44],[28,74],[15,78],[14,64],[34,56],[62,62],[92,76]],[[73,42],[70,66],[52,92]]],し:[[[34,12],[32,40],[33,66],[42,86],[60,86],[80,68]]],ん:[[[48,12],[34,46],[14,88],[34,58],[48,54],[52,74],[62,88],[76,78],[86,60]]],こ:[[[26,24],[50,22],[72,24],[64,34]],[[24,64],[32,80],[54,84],[80,78]]]};
+const smooth=p=>{const o=[];for(let i=0;i<p.length-1;i++){const a=p[i-1]||p[i],b=p[i],c=p[i+1],d=p[i+2]||c,n=Math.max(2,Math.ceil(Math.hypot(c[0]-b[0],c[1]-b[1])/3));for(let j=0;j<n;j++){const t=j/n;o.push([0,1].map(k=>.5*(2*b[k]+(c[k]-a[k])*t+(2*a[k]-5*b[k]+4*c[k]-d[k])*t*t+(3*b[k]-a[k]-3*c[k]+d[k])*t*t*t)))}}o.push(p.at(-1));return o};
+function banner(){
+  const hard=!!save.lv,WORD=hard?['かみ','しんこう','じゆう','へいわ']:['じゆう','へいわ'],TOL=hard?11:15;['p-moro-ok','p-moro-joy'].forEach(pic);let n=0,c=0,s=0,p=0,won=0,S=[],stuck=0,ka=0,end=0;const deal=()=>{S=FUDE[WORD[n][c]].map(smooth);s=0;p=0};deal();
+  const lay=(w,h)=>{const wide=w>h*1.2,q=Math.min((wide?w*.62:w)-44,h-(wide?84:132));return{wide,q,x:wide?w*.36+(w*.62-q)/2:(w-q)/2,y:wide?70:h-q-20}};
+  const adv=()=>{if(p>=S[s].length){s++;p=0;tap();if(s==S.length){won=G.t+.9;good()}}};
+  const G={step(dt,w,h){ptr.tap=null;const o=lay(w,h);if(end){ptr.key=false;if(G.t>end)G.done=true;return}if(won){ptr.key=false;if(G.t>won){won=0;c++;if(c==WORD[n].length){c=0;n++;if(n==WORD.length){n--;c=WORD[n].length;end=G.t+1.5;yay();return}}deal()}return}
+    const[ax,ay]=axis();if(ptr.key){ptr.key=false;ka+=6}if(ax||ay)ka+=dt*16;while(ka>=1&&!won){ka--;p++;adv()}if(won){ka=0;return}
+    if(ptr.on){const x=(ptr.x-o.x)/o.q*100,y=(ptr.y-o.y)/o.q*100,a=S[s];let j=-1;for(let i=p;i<Math.min(a.length,p+6);i++)if(Math.hypot(a[i][0]-x,a[i][1]-y)<TOL)j=i;if(j>=0){p=j+1;stuck=0;adv()}else stuck+=dt}if(stuck>2.2){stuck=0;note('みどりの まるに ゆびを おいて、やじるしの ほうへ なぞってね。')}
+  },draw(w,h){const o=lay(w,h),k=o.q/100;vista(w,h,h*.62,Math.min(w,h)/600,'dawn');const z=o.wide?Math.min(1.35,(h-60)/230):Math.min(.52,h/900);if(o.wide){shade(w*.17,h-16,40*z);spr(end?'p-moro-joy':'p-moro-ok',w*.17,h-16,z)}
+    slab(o.x+o.q/2,o.y+o.q/2,o.q+30,o.q+26,10,'#fff0cf');cx.fillStyle='#b8453a';cx.fillRect(o.x-15,o.y-13,o.q+30,7);cx.fillStyle='#8a5426';cx.fillRect(o.x-25,o.y-26,10,o.q+60);
+    const L=(a,q,col)=>{cx.strokeStyle=col;cx.lineWidth=q*k;cx.lineCap='round';cx.lineJoin='round';cx.beginPath();a.forEach((v,i)=>i?cx.lineTo(o.x+v[0]*k,o.y+v[1]*k):cx.moveTo(o.x+v[0]*k,o.y+v[1]*k));cx.stroke()};
+    if(!end){S.forEach(a=>L(a,11,'#e6cfa0'));S.forEach((a,i)=>{const e=won||i<s?a:i==s?a.slice(0,p):[];if(e.length>1)L(e,9,'#344680')});
+      if(!won){const a=S[s],q=a[Math.min(p,a.length-1)],r=a[Math.min(p+5,a.length-1)],x=o.x+q[0]*k,y=o.y+q[1]*k,b=calm?1:1+Math.sin(G.t*6)*.12;cx.fillStyle='#14787f';cx.beginPath();cx.arc(x,y,6.4*k*b,0,7);cx.fill();cx.save();cx.translate(x,y);cx.rotate(Math.atan2(r[1]-q[1],r[0]-q[0]));cx.fillStyle='#fff';cx.beginPath();[[4.2,0],[-1.6,-3.8],[-1.6,3.8]].forEach(v=>cx.lineTo(v[0]*k,v[1]*k));cx.fill();cx.restore();if(!hard&&S.length>1)txt(''+(s+1),x-9*k,y-6*k,8*k,'#d9432b')}}
+    else{const f=Math.min(o.q/6,o.q/5);['かみさま','しんこう','じゆう','へいわ','かぞく'].forEach((t,i)=>txt(t,o.x+o.q/2,o.y+o.q*(.12+i*.19),f*.86,'#344680'))}
+    const a=WORD.join('　'),f=Math.min((w-(o.wide?w*.36:20))/a.length,34),tx=(o.wide?w*.67:w/2)-(a.length-1)/2*f,ty=o.wide?30:h-o.q-20-(h-o.q-20-54)*.48-(h>w?6:0);let idx=0;WORD.forEach((t,i)=>{[...t].forEach((ch,j)=>{const d=end||i<n||i==n&&j<c||i==n&&j==c&&won,x=tx+idx*f;if(i==n&&j==c&&!won&&!end){cx.fillStyle='#ffe08a';cx.beginPath();cx.arc(x,ty,f*.62,0,7);cx.fill()}txt(ch,x,ty,f*.9,d?'#344680':'#a58a70');idx++});idx++});
+    if(!o.wide&&ty>90)0;pill(12,10,`もじ ${WORD.slice(0,n).join('').length+c+(won?1:0)} / ${WORD.join('').length}`,big(Math.min(w,h)/600)*.86);const q=S[s]?.[Math.min(p+2,(S[s]?.length||1)-1)]||[0,0];cv.dataset.aim=[o.x+q[0]*k,o.y+q[1]*k].map(Math.round);cv.dataset.go=won||end?0:1;
+  }};return G;
+}
+
+/* 28. みんなで こうしん：やじるしが まるに かさなったら、おなじ ほうを タップする */
+function parade(){
+  const hard=!!save.lv,M=hard?36:14,GAP=hard?.74:1.2,FALL=hard?1.9:2.7,WIN=hard?.27:.45,R=seed();['p-hela-ok','p-hela-joy','p-yowa-ok','p-yowb-ok','p-yowa-joy','p-yowb-joy'].forEach(pic);let q=[],next=1.4,hit=0,miss=0,pop=[0,0,0],sad=[0,0,0],go=0,sh=0,end=0,made=0,was=[0,0,0];const NAME=['ひだり','まえ','みぎ'];
+  const lay=(w,h)=>{const W=Math.min(w-16,480),y0=h*.36,y1=h-Math.min(46,h*.12);return{W,x:i=>w/2+(i-1)*W/3,y0,y1,r:Math.min(W/6-6,h*.1,42)}};
+  const push=i=>{const a=q.filter(n=>!n.on&&n.i==i).sort((x,y)=>Math.abs(x.t-G.t)-Math.abs(y.t-G.t))[0];if(a&&Math.abs(a.t-G.t)<WIN){a.on=1;if(a.stop){sad[i]=.4;hmm();note('とまれの しるしは、タップしないで まってね。')}else{hit++;pop[i]=.35;go=.9;tap();if(hit==M){end=G.t+2;yay()}else if(hit%10==0)good()}}else sad[i]=.3};
+  const G={step(dt,w,h){const o=lay(w,h);pop=pop.map(v=>Math.max(0,v-dt));sad=sad.map(v=>Math.max(0,v-dt));go=Math.max(0,go-dt);if(go||end)sh+=dt*90;const t=ptr.tap;ptr.tap=null;ptr.key=false;if(end){if(G.t>end)G.done=true;return}
+    if(G.t>next){const i=Math.floor(R()*3);q.push({i,t:G.t+FALL,on:0,stop:hard&&made>5&&made%7==0});made++;next=G.t+GAP}
+    if(t&&t.y>o.y0){const i=Math.max(0,Math.min(2,Math.round((t.x-w/2)/(o.W/3))+1));push(i)}const[ax,ay]=axis(),kk=[ax<0,ay<0,ax>0];kk.forEach((v,i)=>{if(v&&!was[i])push(i)});was=kk;
+    for(const n of q)if(!n.on&&G.t>n.t+WIN){n.on=2;if(!n.stop&&++miss%5==0)note('やじるしが したの まるに かさなったら、その まるを タップしてね。')}q=q.filter(n=>G.t<n.t+.6);
+  },draw(w,h){const o=lay(w,h),k=Math.min(w/600,o.y0/235);vista(w,h,o.y0-12*k,Math.max(.4,k),'day',sh);const on=go>0||end,m=end?'joy':'ok';for(let r=1;r>=0;r--)for(let i=0;i<5;i++){const x=w/2+((i-2)*88+(r?44:0)-60)*k,y=o.y0+(r?-14:4)*k-2,b=step(G.t,on,0);if(x<20||x>w-20)continue;shade(x,y,28*k);spr(`p-yow${(i+r)%2?'a':'b'}-${m}`,x,y-Math.abs(b)*6*k,.72*k,{rot:b*.05})}const hb=step(G.t,on);shade(w/2+218*k,o.y0+4*k,32*k);spr(`p-hela-${m}`,w/2+218*k,o.y0+4*k-Math.abs(hb)*5*k,.92*k,{rot:hb*.04});
+    cx.fillStyle='#fff8e6';cx.fillRect(0,o.y0+10*k,w,h);for(let i=0;i<3;i++){cx.fillStyle=pop[i]?'#ffe9a6':sad[i]?'#e3d6cf':i%2?'#f3e2bd':'#efd9ac';cx.fillRect(o.x(i)-o.W/6+3,o.y0+10*k,o.W/3-6,h)}
+    const ar=(x,y,i,r,c,bg)=>{cx.fillStyle=bg;cx.beginPath();cx.arc(x,y,r,0,7);cx.fill();cx.save();cx.translate(x,y);cx.rotate((i-1)*Math.PI/2);cx.scale(r/40,r/40);cx.fillStyle=c;cx.beginPath();[[0,-26],[22,2],[9,2],[9,24],[-9,24],[-9,2],[-22,2]].forEach(p=>cx.lineTo(...p));cx.fill();cx.restore()};
+    for(let i=0;i<3;i++){ar(o.x(i),o.y1,i,o.r*(1+pop[i]*.3),'#c9b79a','#fff');cx.strokeStyle=pop[i]?'#e8843c':'#2d1b3d';cx.lineWidth=5;cx.beginPath();cx.arc(o.x(i),o.y1,o.r*(1+pop[i]*.3),0,7);cx.stroke()}
+    cx.save();cx.beginPath();cx.rect(0,o.y0+10*k,w,h);cx.clip();for(const n of q){if(n.on==1)continue;const f=1-(n.t-G.t)/FALL,y=o.y0-o.r+(o.y1-o.y0+o.r)*f;cx.globalAlpha=n.on==2?.3:1;if(n.stop){cx.fillStyle='#d8432b';cx.beginPath();cx.arc(o.x(n.i),y,o.r*.9,0,7);cx.fill();txt('とまれ',o.x(n.i),y,o.r*.52,'#fff')}else ar(o.x(n.i),y,n.i,o.r*.88,'#fff',['#d9583a','#3c8f7b','#4b62a5'][n.i])}cx.globalAlpha=1;cx.restore();
+    pill(12,10,`こうしん ${hit} / ${M}`,big(Math.min(w,h)/600)*.86);const n=q.filter(n=>!n.on&&!n.stop).sort((a,b)=>a.t-b.t)[0];cv.dataset.aim=(n?[o.x(n.i),o.y1]:[0,0]).map(Math.round);cv.dataset.go=n&&Math.abs(n.t-G.t)<.1&&!end?1:0;
+  }};return G;
+}
+
 /* ---------- クイズ ---------- */
 const ICON={
  ball:(x,y)=>ball(x,y-6,52,157,false),tent:(x,y)=>tent(x,y+44,.58),bow:(x,y)=>bow(x-10,y-4,.62),
@@ -1107,8 +1280,95 @@ S.splice(10,0,
  {v:'23〜26せつ',t:'アマレカイは としを とったので、ベニヤミンおうに はんを わたしました。そして、「キリストの もとに きなさい。だんじきと いのりを つづけなさい」と すすめました。',draw:()=>land('dawn')+glow(300,180,170,.5)+im('card-hope',300,170,1.5)+person('amal',190,575,1.45,'joy')+im('plates',300,500,.95)+person('benj',410,575,1.45,'joy')},
  quiz('14せつ','ゼラヘムラの たみは、モーサヤたちが なにを もって いたので よろこんだ？',0,[['plates','しんちゅうの はん'],['ship','ふね'],['camp','てんまく']]),
  {...quiz('25せつ','アマレカイは、だれに はんを わたした？',1,[['noah','ノアおう'],['benj','ベニヤミンおう'],['enos','エノス']]),big:1}]});
-const BOOK=[{name:'ニーファイの おはなし',sub:'ニーファイだいいちしょ・だいにしょ',icon:'ball',from:0,n:8},{name:'ヤコブから モルモンの おはなし',sub:'ヤコブしょ・エノスしょ・ジェロムしょ・オムナイしょ・モルモンの ことば',icon:'olive-fruit',from:8,n:5},{name:'モーサヤの おはなし',sub:'モーサヤしょ',icon:'tower',from:13,n:7}],bookOf=i=>BOOK.findIndex(b=>i>=b.from&&i<b.from+b.n);
+const BOOK=[{name:'ニーファイの おはなし',sub:'ニーファイだいいちしょ・だいにしょ',icon:'ball',from:0,n:8},{name:'ヤコブから モルモンの おはなし',sub:'ヤコブしょ・エノスしょ・ジェロムしょ・オムナイしょ・モルモンの ことば',icon:'olive-fruit',from:8,n:5},{name:'モーサヤと アルマの おはなし',sub:'モーサヤしょ・アルマしょ',icon:'tower',from:13,n:15}],bookOf=i=>BOOK.findIndex(b=>i>=b.from&&i<b.from+b.n);
 
+/* ---------- アルマしょ ---------- */
+Object.assign(BOX,{flag:[-30,-200,150,210],jail:[-175,-200,350,220]});
+Object.entries({amuk:'アミュレク',amsn:'アンモン',aaro:'アロン',lamo:'ラモーナイおう',lamf:'おうさま',moro:'モロナイ',hela:'ヒラマン',yowa:'わかい せんし',yowb:'わかい せんし'}).forEach(([k,n])=>P[k]={n});
+Object.assign(ICON,{amuk:man('amuk'),amsn:man('amsn'),aaro:man('aaro'),lamo:man('lamo'),moro:man('moro'),hela:man('hela'),almb:man('almb'),bread:big2('card-bread',1.2),sword:big2('card-sword',1.15),flag:(x,y)=>im('flag',x-24,y+48,.52),sprout:(x,y)=>im('sprout',x,y+34,1.5),sheep:(x,y)=>im('beast-a',x,y+42,1),fola:man('fola'),jail:(x,y)=>im('jail-ok',x,y+44,.5),ruin:(x,y)=>im('jail-broken',x,y+34,.5)});
+const who4=(k,n,x,s=1.4,m='ok',c)=>person(k,x,550,s,m)+label(x,590,n,26,c),NI='#fff8e6';
+const MADE=[['sky','てん',110,(x,y)=>im('card-hope',x,y,1.15)],['land','ち',300,(x,y)=>im('olive-ok',x,y+52,.52)],['man','ひと',490,(x,y)=>person('folb',x,y+52,.56,'joy')]];
+const ARMS=[['sword','けん',110,(x,y)=>im('card-sword',x,y,1.15)],['spear','やり',300,(x,y)=>im('card-spear',x,y,1.15)],['bow','ゆみ',490,(x,y)=>im('bow',x-10,y,.62)]];
+const FRUIT=[110,300,490].map((x,i)=>['f'+i,'み',x,(x,y)=>im('fruit',x,y,1.5)]);
+const PLACE=[['field','はたけで',110,(x,y)=>im('crop',x-18,y+48,.85)+im('crop',x+20,y+52,.85)],['home','いえで',300,(x,y)=>im('hut-all',x,y+42,.6)],['heart','こころの なかで',490,(x,y)=>im('card-love',x,y,1.2)]];
+const DAY=[['sun','あさ',110,(x,y)=>im('card-hope',x,y,1.15)],['all','なにを する ときも',300,(x,y)=>im('card-love',x,y,1.2)],['moon','よる',490,(x,y)=>im('card-moon',x,y,1.15)]];
+const GIFT=[['bread','パン',190,(x,y)=>im('card-bread',x,y,1.2)],['food','たべもの',410,(x,y)=>im('card-food',x,y,1.2)]];
+S.push(
+{k:20,name:'アルマと アミュレク',icon:'p-amuk-ok',ref:'アルマしょ 8しょう',steps:[
+ {v:'1〜8せつ',t:'むすこの アルマは、おとなに なって、きょうかいの しどうしゃに なりました。いま、まちから まちへ たびを して、かみさまの おしえを つたえて います。',draw:()=>land('day')+im('city',330,430,.9)+who4('almb','アルマ',190,1.5,'joy')+person('fola',400,570,1.15,'joy')+person('folb',505,570,1.15,'joy')},
+ {v:'9〜13せつ',t:'アルマは、アモナイハと いう まちに きました。けれども、まちの ひとたちは はなしを きかずに、アルマを まちから おいだしました。',draw:()=>land('dawn')+im('city',400,430,1.1)+label(400,195,'アモナイハ',30)+who4('almb','アルマ',130,1.4,'sad')+person('zora',360,570,1.2)+person('folc',455,570,1.2)+person('gide',550,570,1.2)},
+ {v:'14〜16せつ',t:'かなしんで あるいて いると、てんしが あらわれました。「かおを あげて よろこびなさい。もういちど アモナイハへ もどって、おしえを つたえなさい」。',draw:()=>land('dawn')+glow(400,330,200,.6)+person('spir',400,480,1.5)+label(400,525,'てんし',26)+who4('almb','アルマ',170,1.45)},
+ {v:'18せつ',game:roads,t:'アルマは すぐに もどって、べつの みちから まちに はいりました。みちの タイルを タップして まわし、まちまで つなげよう！',win:'まちに はいれました！ アルマは、てんしの ことばに すぐに したがいました。',draw:()=>land('day')+im('city',320,430,1.1)+who4('almb','アルマ',300,1.45,'joy')},
+ {v:'19〜22せつ',t:'アルマは おなかが ぺこぺこです。であった アミュレクに、「たべものを ください」と たのみました。パンを タップして、わたして あげよう。',win:'アミュレクは、てんしから アルマの ことを きいて いました。それで、いえに むかえて、パンを たべさせて くれました。',
+  draw:()=>land('dawn')+im('hut-all',480,430,1)+who4('almb','アルマ',150,1.45,g.b?'joy':'ok')+who4('amuk','アミュレク',440,1.45,'joy')+(g.b?im('card-bread',220,400,.8):btn('b','パン',im('card-bread',300,270,1.3),300,270,82)),act(a){g[a]=1;good();return true}},
+ {v:'27、30せつ',t:'アルマは、アミュレクの いえに なんにちも とまりました。それから ふたりは、いっしょに まちの ひとたちに かみさまの ことばを つたえました。',draw:()=>land('day')+im('city',300,425,1)+who4('almb','アルマ',210,1.45,'joy')+who4('amuk','アミュレク',385,1.45,'joy')+person('fola',70,570,1.1)+person('folc',530,570,1.1)},
+ {ref:'アルマしょ 14しょう',v:'22〜28せつ',t:'わるい ひとたちが、ふたりを なわで しばって、ろうやに いれました。アルマは、「しゅよ、ちからを ください」と いのりました。いのる アルマを タップして みよう。',win:'なわが きれて、じめんが おおきく ゆれ、ろうやの かべが くずれました。しゅが ちからを くださったので、ふたりは ぶじに でて きました。',
+  draw:()=>g.p?land('dawn')+glow(300,330,210,.5)+im('jail-broken',300,440,1.7)+who4('almb','アルマ',220,1.45,'joy')+who4('amuk','アミュレク',385,1.45,'joy'):wall2('#5d4c5c','#6e5c6a')+`<g data-a="p" role="button" tabindex="0" aria-label="いのる アルマ"><circle class="hit pulse" cx="215" cy="440" r="120" fill="#fff8e6" fill-opacity=".35"/>${im('p-almb-pray',215,550,1.45)}</g>`+label(215,592,'アルマ',26)+who4('amuk','アミュレク',400,1.4),act(a){g[a]=1;good();return true}},
+ quiz('20〜22せつ','アルマに パンを たべさせて くれたのは、だれ？',2,[['noah','ノアおう'],['enos','エノス'],['amuk','アミュレク']]),
+ {...quiz('28せつ','アルマが いのった あと、ろうやは どうなった？',0,[['ruin','かべが くずれた'],['jail','なにも なかった'],['house','いえに なった']]),ref:'アルマしょ 14しょう',big:1}]},
+{k:21,name:'アンモンと ひつじ',icon:'p-amsn-ok',ref:'アルマしょ 17しょう',steps:[
+ {v:'6〜9せつ',t:'モーサヤおうの むすこたちが、たびに でました。アンモン、アロン、オムナー、ヒムナイです。レーマンじんに、かみさまの ことを つたえたいと おもったのです。',draw:()=>land('dawn')+[['amsn','アンモン'],['aaro','アロン'],['folb','オムナー'],['sam','ヒムナイ']].map(([k,n],i)=>who4(k,n,85+i*143,1.3,'joy')).join('')},
+ {v:'21〜25せつ',t:'アンモンは、レーマンじんの ラモーナイおうの ところへ つれて いかれました。そして、「わたしを あなたの しもべに して ください」と いいました。',draw:()=>wall2()+who4('amsn','アンモン',190,1.5,'joy')+who4('lamo','ラモーナイおう',410,1.5)},
+ {v:'26〜28せつ',t:'アンモンは、おうさまの ひつじの せわを する ことに なりました。みずばに くると、ほかの ひとたちが ひつじを ちらして しまいました。しもべたちは、こまって なきだしました。',draw:()=>land('day')+`<ellipse class="pp no" cx="300" cy="455" rx="150" ry="34" fill="#2a8f94"/>`+im('beast-a',60,470,.8)+im('beast-a',540,455,.8)+im('beast-a',470,400,.6)+who4('amsn','アンモン',160,1.4)+person('gide',330,575,1.2,'sad')+person('folb',440,575,1.2,'sad')},
+ {v:'31〜33せつ',game:fold,t:'「げんきを だしなさい。ひつじを あつめて、かこみましょう」。ゆびで アンモンを うごかして、にげる ひつじの ところへ いき、みずばへ もどそう！',win:'ひつじが みんな もどって きました！ アンモンは、おうさまの ひつじを まもりました。',draw:()=>land('day')+`<ellipse class="pp no" cx="300" cy="450" rx="170" ry="34" fill="#2a8f94"/>`+[80,190,410,520].map((x,i)=>im('beast-a',x,470+i%2*30,.85)).join('')+who4('amsn','アンモン',300,1.4,'joy')},
+ {ref:'アルマしょ 18しょう',v:'8〜10せつ',t:'しもべたちの はなしを きいて、おうさまは おどろきました。そのとき アンモンは、もう つぎの しごとを して いました。「これほど ちゅうじつな しもべは、ほかに いない」。',draw:()=>wall2()+who4('lamo','ラモーナイおう',330,1.55)+person('gide',120,565,1.2,'joy')+person('folb',510,565,1.2,'joy')},
+ {ref:'アルマしょ 18しょう',v:'24〜34せつ',t:'アンモンは、かみさまの ことを おうさまに おしえました。かみさまが つくられた ものを、ぜんぶ タップして みよう。',win:'てんも、ちも、ひとも、かみさまが つくられました。おうさまは、アンモンの ことばを しんじました。',draw:()=>land('dawn')+pick(MADE,170,74)+who4('amsn','アンモン',200,1.3,'joy')+who4('lamo','ラモーナイおう',400,1.3,MADE.every(f=>g[f[0]])?'joy':'ok'),act:a=>all(MADE,a)},
+ {ref:'アルマしょ 19しょう',v:'29〜35せつ',t:'おうさまは いのりました。おうさまも おうひさまも、しゅを しんじて、こころが かわりました。おおぜいの ひとが バプテスマを うけて、きょうかいが できました。',draw:()=>land('dawn')+glow(300,250,210,.5)+im('card-hope',300,130,1.2)+who4('lamo','ラモーナイおう',140,1.4,'joy')+who4('fola','おうひさま',330,1.35,'joy')+who4('amsn','アンモン',490,1.4,'joy')},
+ quiz('26せつ','アンモンは、なんの せわを した？',0,[['sheep','ひつじ'],['ship','ふね'],['olive','オリーブ']]),
+ {...quiz('25せつ','アンモンは、おうさまに なにに なりたいと いった？',1,[['noah','おうさま'],['amsn','しもべ'],['sword','せんし']]),big:1}]},
+{k:22,name:'アロンと おうさま',icon:'p-lamf-ok',ref:'アルマしょ 22しょう',steps:[
+ {ref:'アルマしょ 20しょう',v:'2、28〜30せつ',t:'アロンは、アンモンの きょうだいです。レーマンじんに おしえを つたえて いましたが、ろうやに いれられて、おなかを すかせて いました。それでも、よく たえしのびました。',draw:()=>wall2('#5d4c5c','#6e5c6a')+person('aaro',300,550,1.5,'sad')+person('sam',130,570,1.25,'sad')+bars(60,500)+'<rect class="no" x="245" y="562" width="110" height="38" rx="12" fill="#fff8e6"/>'+label(300,590,'アロン',26)},
+ {ref:'アルマしょ 20しょう',v:'1〜7、28せつ',t:'アンモンと ラモーナイおうが、たすけに きて くれました。アロンたちは、ろうやから でる ことが できました。',draw:()=>land('day')+im('jail-ok',470,430,1.1)+who4('amsn','アンモン',110,1.35,'joy')+who4('lamo','ラモーナイおう',290,1.35,'joy')+who4('aaro','アロン',470,1.35,'joy')},
+ {v:'1〜6せつ',t:'アロンは、ラモーナイおうの おとうさんに あいに いきました。レーマンじんの くにを おさめる、おおきな ちからの ある おうさまです。おうさまは、かみさまの ことを しりたいと おもって いました。',draw:()=>wall2()+who4('aaro','アロン',180,1.5,'joy')+who4('lamf','ラモーナイの おとうさん',405,1.5)},
+ {v:'12〜14せつ',game:picture,t:'アロンは せいてんを よんで、てんと ちが つくられた ことや、キリストの ことを おしえました。２まいの えを じゅんばんに タップして いれかえ、えを かんせいさせよう！',win:'ぜんぶの えが できました！ かみさまは、わたしたちを すくう ために、キリストを よういして くださいました。',draw:()=>wall2()+glow(300,170,150,.6)+im('card-hope',300,170,1.6)+who4('aaro','アロン',180,1.45,'joy')+who4('lamf','おうさま',410,1.45,'joy')},
+ {v:'15〜18せつ',t:'「この よろこびを うける ためなら、もって いる ものを みな すてます」。おうさまは ひれふして いのりました。おうさまを タップして みよう。',win:'「かみよ、あなたを しる ために、わたしの つみを みな すてます」。おうさまは、こころから いのりました。',draw:()=>wall2()+(g.p?glow(230,330,220,.6):'')+`<g data-a="p" role="button" tabindex="0" aria-label="おうさま"><circle class="hit ${g.p?'':'pulse'}" cx="230" cy="440" r="125" fill="#fff8e6" fill-opacity=".35"/>${im('p-lamf-pray',230,550,1.5)}</g>`+label(230,592,'おうさま',26)+who4('aaro','アロン',450,1.4,g.p?'joy':'ok'),act(a){g[a]=1;good();return true}},
+ {ref:'アルマしょ 22〜23しょう',v:'23しょう 1〜5せつ',t:'おうさまと いえの ひとたちは、しゅを しんじました。おうさまは、「だれも アロンたちの じゃまを しては ならない」と、くにじゅうに しらせました。おしえは、まちから まちへ ひろがりました。',draw:()=>land('dawn')+im('city',300,425,1)+who4('lamf','おうさま',210,1.45,'joy')+who4('aaro','アロン',385,1.4,'joy')+person('fola',75,570,1.15,'joy')+person('folc',525,570,1.15,'joy')},
+ quiz('17〜18せつ','アロンの はなしを きいた おうさまは、なにを した？',1,[['ship','ふねを つくった'],['pray','いのった'],['sheep','ひつじを かった']]),
+ {...quiz('18せつ','おうさまは、なにを すてると いのった？',2,[['bread','パン'],['plates','はん'],['stone','じぶんの つみ']]),big:1}]},
+{k:23,name:'うめた ぶき',icon:'card-sword',ref:'アルマしょ 24しょう',steps:[
+ {ref:'アルマしょ 23しょう',v:'5〜7、17せつ',t:'アンモンたちの おしえを きいて、おおぜいの レーマンじんが しゅを しんじました。この ひとたちは、アンタイ・ニーファイ・リーハイと いう あたらしい なまえを つけました。',draw:()=>land('dawn')+glow(300,300,210,.45)+who4('amsn','アンモン',300,1.45,'joy')+row(['fola','folb'],570,1.25,'joy',75,105)+row(['folc','gide'],570,1.25,'joy',425,105)},
+ {v:'11〜16せつ',t:'かみさまは、むかしの つみを ゆるして くださいました。だから、もう けっして ひとを きずつけないと きめました。ぶきを ぜんぶ タップして、あつめよう。',win:'ぶきが あつまりました。「これを つちの なかに ふかく うめましょう」と、おうさまが いいました。',draw:()=>land('day')+pick(ARMS,190,74)+row(['fola','folb','folc','gide','jose'],580,1.15,ARMS.every(f=>g[f[0]])?'joy':'ok',75,112),act:a=>all(ARMS,a)},
+ {v:'17〜18せつ',game:bury,t:'みんなは、ぶきを つちの なかに ふかく うめました。つちを ゆびで ごしごし こすって あなを ほり、ぶきを うめよう！',win:'ぶきを ぜんぶ うめました。「もう にどと ぶきを つかいません」と、かみさまに やくそくしたのです。',draw:()=>land('dawn')+glow(300,330,200,.45)+`<ellipse class="pp no" cx="300" cy="520" rx="150" ry="38" fill="#8a5230"/>`+row(['fola','folb'],570,1.25,'joy',75,105)+row(['folc','gide'],570,1.25,'joy',425,105)},
+ {ref:'アルマしょ 27しょう',v:'22〜24せつ',t:'てきに ねらわれても、みんなは やくそくを まもりました。ニーファイじんは、ジェルションと いう とちを あげて、この ひとたちを まもる ことに しました。',draw:()=>land('day')+im('hut-all',100,430,.85)+im('hut-all',500,430,.85)+im('olive-ok',300,440,.9)+label(300,215,'ジェルション',30)+row(['fola','folb','folc','jose'],575,1.25,'joy',95,137)},
+ {ref:'アルマしょ 27しょう',v:'26〜27せつ',t:'この ひとたちは、「アンモンの たみ」と よばれました。なにを する ときも しょうじきで、さいごまで しゅを かたく しんじました。',draw:()=>land('dawn')+glow(300,280,220,.5)+im('card-love',300,140,1.4)+row(['fola','folb','amsn','folc','gide'],575,1.2,'joy',75,112)},
+ quiz('17せつ','つちの なかに ふかく うめた ものは、なに？',0,[['sword','ぶき'],['plates','はん'],['sprout','たね']]),
+ {...quiz('18せつ','みんなは、かみさまに なにを やくそくした？',1,[['ship','ふねを つくる'],['love','ひとを きずつけない'],['tower','とうを たてる']]),big:1}]},
+{k:24,name:'しんこうの たね',icon:'sprout',ref:'アルマしょ 32しょう',steps:[
+ {ref:'アルマしょ 31しょう',v:'8〜23せつ',t:'アルマと アミュレクは、ゾーラムじんの まちに きました。ここの ひとたちは、たかい だいに のぼって おなじ いのりを するだけで、いえに かえると、もう かみさまの ことを はなしませんでした。',draw:()=>land('day')+im('tower',420,450,1.1)+person('zora',420,267,.6)+who4('almb','アルマ',100,1.35)+who4('amuk','アミュレク',240,1.35)+person('gide',530,570,1.15)},
+ {v:'2〜6せつ',t:'まずしい ひとたちは、たてものに いれて もらえませんでした。「わたしたちは、どこで かみさまを れいはいすれば よいのですか」。アルマは、よろこんで はなしを しました。',draw:()=>land('day')+hill+who4('almb','アルマ',130,1.45,'joy')+row(['fola','folb','folc'],570,1.25,'sad',310,112)},
+ {v:'28せつ',t:'「かみさまの ことばは、たねに にて います」と、アルマは はなしました。たねを タップして、こころに うえて みよう。',win:'めが でました！ よい たねは、こころの なかで おおきく なりはじめます。',draw:()=>land('dawn')+glow(300,300,190,.55)+`<path class="pp no" d="M300 510Q120 400 150 270Q170 190 240 200Q285 208 300 250Q315 208 360 200Q430 190 450 270Q480 400 300 510Z" fill="#e8795a"/>`+(g.s?im('sprout',300,420,2.6):btn('s','たね',im('seeds',300,350,.95),300,340,86))+person('fola',75,580,1.2,'joy')+person('folb',525,580,1.2,'joy'),act(a){g[a]=1;good();return true}},
+ {v:'37〜41せつ',game:roots,t:'たねは、たいせつに そだてると ねを はります。のばしたい ほうを ゆびで おさえて、つちの なかの みずを ぜんぶ あつめよう！',win:'ねが しっかり のびて、おおきな きに なりました！',draw:()=>land('day')+im('life',300,480,1.05)+row(['fola','folb'],580,1.2,'joy',85,110)+row(['folc'],580,1.2,'joy',510)},
+ {v:'41〜43せつ',t:'しんじて まちながら、いっしょうけんめいに そだてると、とても あまい みを たべる ことが できます。みを ぜんぶ タップして みよう。',win:'いつか、おなかも こころも いっぱいに なるまで たべる ことが できます。',draw:()=>land('dawn')+im('life',300,470,.85)+pick(FRUIT,120,66)+who4('almb','アルマ',300,1.2,'joy')+row(['fola'],575,1.2,'joy',95)+row(['folc'],575,1.2,'joy',505),act:a=>all(FRUIT,a)},
+ {ref:'アルマしょ 34しょう',v:'17〜27せつ',t:'アミュレクも、「いつも いのりなさい」と おしえました。いのる ことが できる ところを、ぜんぶ タップして みよう。',win:'どこに いても、かみさまは いのりを きいて くださいます。',draw:()=>land('day')+pick(PLACE,130,74).replace(/font-size="28"/g,'font-size="22"')+who4('amuk','アミュレク',300,1.25,'joy')+person('fola',110,575,1.2,'joy')+person('folb',490,575,1.2,'joy'),act:a=>all(PLACE,a)},
+ quiz('28せつ','アルマは、かみさまの ことばを なにに たとえた？',2,[['stone','いし'],['ship','ふね'],['sprout','たね']]),
+ {...quiz('37せつ','たねが ねを はる ために、たいせつな ことは？',0,[['water','たいせつに そだてる'],['stone','ほうって おく'],['moon','わすれる']]),big:1}]},
+{k:25,name:'ちいさな こと',icon:'p-hela-ok',ref:'アルマしょ 37しょう',steps:[
+ {ref:'アルマしょ 36しょう',v:'1〜3せつ',t:'アルマは、むすこの ヒラマンを よんで、たいせつな はなしを しました。「かみさまを しんじる ひとは、くるしい ときに たすけて いただけます」。',draw:()=>land('dawn')+tent(480,430,.9)+who4('almb','アルマ',200,1.5,'joy')+who4('hela','ヒラマン',395,1.5)},
+ {ref:'アルマしょ 36しょう',v:'6〜20せつ',t:'「わかい ころ、わたしは わるい ことを して いた。けれども、イエス・キリストを おもいだして たすけを もとめると、くるしみが おおきな よろこびに かわったのだ」。',draw:()=>land('night')+glow(300,170,170,.55)+im('card-hope',300,170,1.6)+who4('almb','アルマ',200,1.45,'joy',NI)+who4('hela','ヒラマン',395,1.45,'ok',NI)},
+ {v:'1〜7せつ',t:'アルマは、せいなる きろくを ヒラマンに わたします。はんを タップして みよう。',win:'「ちいさくて かんたんな ことから、おおきな ことが おこる」と、アルマは おしえました。',draw:()=>land('dawn')+who4('almb','アルマ',140,1.45,'joy')+who4('hela','ヒラマン',460,1.45,g.p?'joy':'ok')+(g.p?im('plates',460,425,.7):btn('p','はん',im('plates',300,310,.95),300,310,84)),act(a){g[a]=1;good();return true}},
+ {v:'38〜41せつ',game:needle,t:'むかし リーハイの かぞくは、リアホナに みちびかれました。しんじると、はりが いく ほうを さしたのです。はりの さす じゅんばんを おぼえて、おなじ じゅんに タップしよう！',win:'よく おぼえました！ リアホナは、ちいさな ことを まもって しんじる とき、みちを しめして くれました。',draw:()=>land('dawn')+glow(300,240,190,.5)+ball(300,240,75,157)+who4('almb','アルマ',130,1.35,'joy')+who4('hela','ヒラマン',470,1.35,'joy')},
+ {v:'36〜37せつ',t:'「なにを する ときも、しゅに そうだん しなさい」。いつ いのると よいのかな？ ぜんぶ タップして みよう。',win:'よる ねる ときも、あさ おきた ときも、しゅに こころを むけましょう。',draw:()=>land('dawn')+pick(DAY,140,74).replace(/font-size="28"/g,'font-size="20"')+who4('almb','アルマ',200,1.35,'joy')+who4('hela','ヒラマン',400,1.35,DAY.every(f=>g[f[0]])?'joy':'ok'),act:a=>all(DAY,a)},
+ {v:'44〜47せつ',t:'「リアホナが みちを しめしたように、キリストの ことばは、えいえんの いのちへの みちを しめして くれる。かみさまを みて、いきなさい」。',draw:()=>land('dawn')+glow(300,190,200,.6)+im('card-word',215,190,1.35)+im('card-hope',385,190,1.35)+who4('almb','アルマ',200,1.45,'joy')+who4('hela','ヒラマン',400,1.45,'joy')},
+ quiz('38せつ','リーハイの かぞくに みちを しめした ものは、なに？',0,[['ball','リアホナ'],['sheep','ひつじ'],['flag','はた']]),
+ {...quiz('6せつ','ちいさくて かんたんな ことから、なにが おこる？',1,[['stone','なにも おこらない'],['light','おおきな こと'],['moon','わるい こと']]),big:1}]},
+{k:26,name:'じゆうの はた',icon:'flag',ref:'アルマしょ 46しょう',steps:[
+ {v:'1〜10せつ',t:'アマリキヤと いう ひとが、おうさまに なりたがって いました。よくばりで、みんなの じゆうを うばおうと したのです。',draw:()=>land('dawn')+im('city',300,430,1)+who4('gard','アマリキヤ',300,1.5)+person('fola',100,575,1.2,'sad')+person('folc',500,575,1.2,'sad')},
+ {v:'11〜12せつ',t:'ニーファイじんの ぐんを ひきいる モロナイは、とても おこりました。モロナイは、じぶんの うわぎを さいて、はたに しました。モロナイを タップして みよう。',win:'さいた うわぎに、たいせつな ことばを かきます。',draw:()=>land('day')+(g.c?who4('moro','モロナイ',210,1.65,'joy'):`<g data-a="c" role="button" tabindex="0" aria-label="モロナイ"><circle class="hit pulse" cx="300" cy="400" r="135" fill="#fff8e6" fill-opacity=".4"/>${person('moro',300,550,1.65)}</g>`+label(300,590,'モロナイ',26))+(g.c?'<path class="pp no" d="M330 270Q400 250 470 275T560 262L548 330L562 395Q500 415 450 398T332 405L346 340Z" fill="#fff0cf"/><path class="no" d="M330 270Q400 250 470 275T560 262L558 280Q500 294 450 290T334 290Z" fill="#b8453a"/>':''),act(a){g[a]=1;good();return true}},
+ {v:'12せつ',game:banner,t:'かみさま、しんこう、じゆう、へいわ、かぞくを まもる ための はたです。うすい もじを ゆびで なぞって、はたに ことばを かこう！',win:'「じゆうの はた」が できました！',draw:()=>land('day')+im('flag',330,540,2.1)+who4('moro','モロナイ',200,1.5,'joy')},
+ {v:'13〜16せつ',t:'モロナイは はたを さおに つけました。そして、じめんに ひざまずいて、みんなの じゆうが まもられるように、ねっしんに いのりました。',draw:()=>land('dawn')+glow(230,300,210,.5)+im('flag',400,545,1.9)+im('p-moro-pray',220,545,1.6)+label(220,590,'モロナイ',26)},
+ {v:'19〜21せつ',t:'モロナイは はたを ふって、みんなに よびかけました。はたを ３かい タップして、みんなを よぼう！',win:'おおぜいの ひとが、はしって あつまりました。そして、かみさまに したがうと やくそくしました。',draw(){const n=g.n||0;return land('day')+`<g data-a="f" role="button" tabindex="0" aria-label="はた"><circle class="hit ${n<3?'pulse':''}" cx="350" cy="250" r="105" fill="#fff8e6" fill-opacity=".35"/><g transform="rotate(${n%2?7:0} 300 540)">${im('flag',300,520,1.9)}</g></g>`+(n>1?person('gide',122,565,1.15,'joy'):'')+who4('moro','モロナイ',215,1.4,'joy')+(n>0?person('fola',55,580,1.15,'joy')+person('folb',545,580,1.15,'joy'):'')+(n>1?person('folc',455,582,1.15,'joy'):'')+(n>2?person('sam',365,588,1.1,'joy'):'')},act(){g.n=(g.n||0)+1;tap();if(g.n==3){good();return true}}},
+ {v:'36せつ',t:'モロナイは、ニーファイじんの とう ぜんぶに、じゆうの はたを たてさせました。とうを タップして、はたを たてよう。',win:'どの とうにも、じゆうの はたが たちました！',draw:()=>land('dawn')+[['a',105],['b',300],['c',495]].map(([a,x])=>`<g data-a="${a}" role="button" tabindex="0" aria-label="とう"><rect class="hit ${g[a]?'':'pulse'}" x="${x-88}" y="130" width="176" height="330" rx="24" fill="#fff8e6" fill-opacity="${g[a]?0:.4}"/>${im('tower',x,450,.85)}${g[a]?im('flag',x-14,312,.85):''}</g>`).join('')+who4('moro','モロナイ',300,1.05,'joy')+person('fola',120,580,1.05,'joy')+person('folb',480,580,1.05,'joy'),act(a){if(!g[a]){g[a]=1;tap()}if(g.a&&g.b&&g.c){good();return true}}},
+ quiz('12せつ','モロナイは、なにを さいて はたに した？',1,[['camp','てんまく'],['moro','うわぎ'],['ship','ふねの ほ']]),
+ {...quiz('36せつ','モロナイは、はたを どこに たてさせた？',2,[['ship','ふね'],['tree','き'],['tower','とう']]),big:1}]},
+{k:27,name:'ヒラマンの わかい せんし',icon:'p-yowa-ok',ref:'アルマしょ 53しょう',steps:[
+ {v:'10〜15せつ',t:'ぶきを うめた、アンモンの たみです。たすけて くれる ニーファイじんの ちからに なりたいと おもいました。けれども ヒラマンは、「かみさまとの やくそくを まもりなさい」と とめました。',draw:()=>land('dawn')+who4('hela','ヒラマン',130,1.45)+label(430,205,'アンモンの たみ',28)+row(['fola','folb','folc'],570,1.3,'ok',310,115)},
+ {v:'16〜19せつ',t:'やくそくを して いない むすこたちが、２０００にん あつまりました。みんなの じゆうを まもると ちかい、ヒラマンに しどうしゃに なって もらいました。',draw:()=>land('day')+row(['yowb','yowa','yowb','yowa','yowb'],490,1,'ok',250,75)+row(['yowa','yowb','yowa','yowb'],560,1.25,'joy',270,90)+who4('hela','ヒラマン',120,1.5,'joy')},
+ {ref:'アルマしょ 56しょう',v:'47〜48せつ',t:'わかい せんしたちは、しぬ ことを おそれませんでした。おかあさんから たいせつな ことを ならって いたからです。おかあさんを タップして みよう。',win:'「うたがわなければ、かみさまが たすけて くださる」。おかあさんの おしえを、みんな しんじて いました。',draw:()=>land('dawn')+(g.m?glow(200,190,150,.6)+im('card-faith',200,190,1.6):'')+`<g data-a="m" role="button" tabindex="0" aria-label="おかあさん"><circle class="hit ${g.m?'':'pulse'}" cx="200" cy="420" r="125" fill="#fff8e6" fill-opacity="${g.m?0:.4}"/>${person('fola',200,550,1.45,'joy')}</g>`+label(200,590,'おかあさん',26)+person('yowa',380,570,1.35,'joy')+person('yowb',500,570,1.35,'joy'),act(a){g[a]=1;good();return true}},
+ {ref:'アルマしょ 57しょう',v:'21せつ',game:parade,t:'わかい せんしたちは、ヒラマンの ことばに ひとつひとつ きちんと したがいました。やじるしが したの まるに かさなったら、その まるを タップして、いっしょに すすもう！',win:'みんなで そろって すすめました！ ことばに きちんと したがう ことを、わすれませんでした。',draw:()=>land('day')+row(['yowa','yowb','yowa','yowb'],560,1.3,'joy',75,95)+who4('hela','ヒラマン',490,1.5,'joy')},
+ {ref:'アルマしょ 56しょう',v:'27せつ',t:'おとうさんたちは、むすこたちの ために たべものを たくさん はこんで くれました。ぜんぶ タップして、わたそう。',win:'たべものが とどきました！ おとうさんたちは、できる ことで むすこたちを たすけました。',draw:()=>land('dawn')+pick(GIFT,170,76)+person('folb',75,550,1.3,'joy')+label(130,590,'おとうさんたち',26)+person('folc',185,550,1.3,'joy')+row(['yowa','yowb','yowa'],575,1.25,GIFT.every(f=>g[f[0]])?'joy':'ok',340,95),act:a=>all(GIFT,a)},
+ {ref:'アルマしょ 57しょう',v:'25〜27せつ',t:'たたかいで みんな けがを しましたが、ひとりも しにませんでした。かみさまを かたく しんじて、うたがわなかったからです。',draw:()=>land('dawn')+glow(300,280,230,.55)+im('card-hope',300,130,1.3)+row(['yowa','yowb'],570,1.3,'joy',75,105)+who4('hela','ヒラマン',300,1.5,'joy')+row(['yowb','yowa'],570,1.3,'joy',420,105)},
+ {...quiz('47〜48せつ','わかい せんしたちに、しんじる ことを おしえたのは だれ？',0,[['fola','おかあさん'],['noah','ノアおう'],['lama','レーマン']]),ref:'アルマしょ 56しょう'},
+ {...quiz('19せつ','わかい せんしたちの しどうしゃは、だれ？',1,[['benj','ベニヤミンおう'],['hela','ヒラマン'],['enos','エノス']]),big:1}]});
 const steps=()=>S[st].steps.filter(s=>!s.big||save.lv);
 
 /* ---------- しんこう ---------- */
@@ -1131,11 +1391,19 @@ const END=[['しゅが めいじられる ことには、みちが そなえら�
 ['くるしい ときも、しゅは いっしょに いて くださいます。よく がんばったね！','24しょう 13〜14せつ',()=>land('day')+glow(300,300,230,.45)+row(['fola','folb','almo','folc','jose'],585,1.18,'joy',75,112)],
 ['くいあらためれば、しゅは こころを あたらしく して くださいます。よく がんばったね！','24〜26せつ',()=>land('dawn')+im('card-love',300,170,2)+person('almo',205,585,1.45,'joy')+person('almb',385,585,1.45,'joy')+person('mosi',80,580,1.15,'joy')+person('folb',515,580,1.15,'joy')],
 ['かみさまの いましめを まもる ひとを、しゅは たすけて くださいます。よく がんばったね！','9せつ',()=>land('dawn')+im('city',300,430,.95)+wallFront+row(['fola','folb','jaro','folc','jose'],590,1.15,'joy',75,112)],
-['キリストの もとに きて、いのりつづけよう。よく がんばったね！','26せつ',()=>land('dawn')+glow(300,230,200,.55)+im('card-hope',300,170,1.6)+row(['omna','amal','mosk','zara','fola'],585,1.18,'joy',75,112)]];
+['キリストの もとに きて、いのりつづけよう。よく がんばったね！','26せつ',()=>land('dawn')+glow(300,230,200,.55)+im('card-hope',300,170,1.6)+row(['omna','amal','mosk','zara','fola'],585,1.18,'joy',75,112)],
+['かみさまの ことばに、すぐに したがおう。よく がんばったね！','8しょう 18せつ',()=>land('day')+im('city',300,430,1)+row(['fola','almb','amuk','folb'],580,1.3,'joy',95,137)],
+['こころを こめて ひとに つかえよう。よく がんばったね！','17しょう 25せつ',()=>land('dawn')+row(['lamo','amsn','fola'],560,1.4,'joy',150,150)+im('beast-a',90,595,.85)+im('beast-a',510,595,.85)],
+['かみさまを しりたいと こころから いのろう。よく がんばったね！','18せつ',()=>land('dawn')+glow(300,180,190,.55)+im('card-hope',300,160,1.5)+row(['lamo','lamf','aaro','amsn'],580,1.35,'joy',95,137)],
+['やくそくを まもって、へいわに くらそう。よく がんばったね！','18せつ',()=>land('dawn')+im('card-dove',300,190,1.7)+row(['fola','folb','amsn','folc','gide'],580,1.2,'joy',75,112)],
+['かみさまの ことばを、こころの なかで そだてよう。よく がんばったね！','41せつ',()=>land('day')+im('life',300,470,1.05)+row(['fola','almb','amuk','folc'],590,1.2,'joy',95,137)],
+['ちいさな ことを、まいにち つづけよう。よく がんばったね！','6せつ',()=>land('dawn')+glow(300,230,180,.5)+ball(300,230,70,157)+row(['almb','hela'],580,1.5,'joy',200,200)],
+['たいせつな ものを おもいだして、かみさまに いのろう。よく がんばったね！','12〜13せつ',()=>land('dawn')+im('flag',330,520,2)+row(['fola','moro','folb','folc'],590,1.25,'joy',95,137)],
+['うたがわないで、かみさまを しんじよう。よく がんばったね！','57しょう 26せつ',()=>land('dawn')+glow(300,260,220,.5)+row(['fola','yowa','hela','yowb','folb'],580,1.25,'joy',75,112)]];
 function paint(){
   let h;
   if(st<0&&bk==1)h=land('dawn')+im('olive-fruit',80,495,1.2)+im('olive-ok',535,480,1)+row(['jacb','enos','jaro','amal','morm'],580,1.12,'ok',75,112)+im('plates',300,300,.9);
-  else if(st<0&&bk==2)h=land('dawn')+im('tower',300,470,1.05)+person('benj',300,285,.56,'joy')+row(['ammo','abin'],580,1.12,'ok',75,110)+row(['alma','almb'],580,1.12,'ok',415,110)+im('beast-a',300,592,1);
+  else if(st<0&&bk==2)h=land('dawn')+im('tower',300,470,1.05)+person('benj',300,285,.56,'joy')+row(['abin','almb'],580,1.12,'ok',75,110)+row(['amsn','moro'],580,1.12,'ok',415,110)+im('beast-a',300,592,1);
   else if(st<0)h=land('dawn')+tent(480,475,.75)+tent(620,455,.5)+tent(20,455,.45)+row(['sari','lehi','sam'],568,.9,'ok',70,95)+person('neph',395,590,1.2,'ok','bow')+ball(520,552,42);
   else if(idx>=steps().length&&END[S[st].k][2])h=END[S[st].k][2]();
   else if(idx>=steps().length)h=land('day')+tent(300,430,1.1)+row(['lama','lehi','sari','sam','lemu'],520,.9,'joy',70,115)+person('neph',220,585,1.05,'joy')+ball(380,530,48);

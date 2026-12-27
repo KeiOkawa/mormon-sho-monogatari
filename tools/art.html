@@ -32,7 +32,17 @@ Object.assign(P,{
  amal:{robe:'#6f8f7a',trim:'#fff0cf',man:'#4c6b57',cloth:'#f3e6c8',beard:'#efe8da',T:.95},
  moss:{robe:'#3f6f5f',trim:'#ffe08a',man:'#2a5044',cloth:'#fff1d2',beard:'#8b7058',T:1},
  mosk:{robe:'#3f6f5f',trim:'#ffe08a',man:'#2a5044',cloth:'#fff1d2',beard:'#8b7058',crown:1,T:1},
- zara:{robe:'#c98a3a',trim:'#fff0cf',man:'#99621f',cloth:'#a8452f',beard:'#4a2b1c',T:.98}});
+ zara:{robe:'#c98a3a',trim:'#fff0cf',man:'#99621f',cloth:'#a8452f',beard:'#4a2b1c',T:.98},
+ // アルマ書：アミュレク、モーサヤの息子アンモンとアロン、ラモーナイ王とその父、モロナイ、ヒラマン、若者たち
+ amuk:{robe:'#9a6b3f',trim:'#fff0cf',man:'#704a28',cloth:'#cfe0c4',beard:'#53331f',T:.98},
+ amsn:{robe:'#2f8f86',trim:'#ffe0a0',man:'#c0563c',hair:'#3a241b',T:1.04},
+ aaro:{robe:'#d99a3a',trim:'#fff0cf',man:'#8c3a2b',hair:'#5a3823',beard:'#5a3823',T:1},
+ lamo:{robe:'#a5483a',trim:'#ffe08a',man:'#74302a',cloth:'#e3c98a',beard:'#2f2019',crown:1,T:.98},
+ lamf:{robe:'#5a4a86',trim:'#ffe08a',man:'#3f3362',cloth:'#f3e6c8',beard:'#d8d0c4',crown:1,T:.97},
+ moro:{robe:'#b8453a',trim:'#ffe08a',man:'#344680',hair:'#4a2b1c',T:1.05},
+ hela:{robe:'#4b7a5a',trim:'#ffe8b8',man:'#2f5a40',hair:'#53331f',beard:'#53331f',T:1.02},
+ yowa:{robe:'#c98a3a',trim:'#fff0cf',man:'#94442a',hair:'#2f2019',T:.86},
+ yowb:{robe:'#5f8fa0',trim:'#fff0cf',man:'#355c78',hair:'#3a241b',T:.84}});
 const SK='#dfa475',r1=n=>Math.round(n*10)/10;
 const E=(x,y,a,b=a)=>`M${r1(x-a)} ${r1(y)}a${r1(a)} ${r1(b)} 0 1 0 ${r1(2*a)} 0a${r1(a)} ${r1(b)} 0 1 0 ${r1(-2*a)} 0Z`;
 const pp=(d,c,w)=>`<g filter="url(#p)"><path d="${d}" ${w?`fill="none" stroke="${c}" stroke-width="${r1(w)}" stroke-linecap="round"`:`fill="${c}"`}/></g>`;
@@ -73,6 +83,7 @@ function land(sky){
  +hills(300,300,75,c[0])+hills(345,420,60,c[1])+pp('M-1000 418Q-400 392 200 410T1600 400V1300H-1000Z',c[2])+pp('M-1000 505Q-300 470 300 508T1600 480V1300H-1000Z',c[3])}
 const DUNE=(x,y,s=1)=>pp(`M${x-70*s} ${y}q${40*s} ${-48*s} ${76*s} ${-34*s}q${46*s} ${2*s} ${64*s} ${34*s}q${-70*s} ${10*s} ${-140*s} 0Z`,'#e2ab58');
 const ART={
+ flag:{b:[-30,-200,150,210],k:1.9},jail:{b:[-175,-200,350,220],k:1.7},
  olive:{b:[-110,-210,220,225],k:1.9},tower:{b:[-90,-270,180,285],k:1.7},beast:{b:[-60,-74,120,86],k:2},
  land:{b:[-900,-600,2400,1800],k:.7},p:{b:[-75,-225,160,240],k:2.4},
  tent:{b:[-140,-195,290,220],k:1.8},bush:{b:[-60,-62,120,78],k:2},pack:{b:[-55,-76,110,92],k:2.2},seeds:{b:[-55,-88,110,104],k:2.2},
@@ -179,6 +190,16 @@ Object.assign(F,{
   'card-t7':()=>`<g transform="translate(-14 40) scale(.62)">${F.basket()}</g>`+pp('M50-44L18-14','#a5523a',20)+pp('M20-20Q6-22 0-10L-6 4L0 6L6-4L4 10L11 11L15-2L16 8L22 6Q28-8 26-16Z','#dfa475')+NO(-30,-30),
   'card-t8':()=>PP('lemu',-27,48,.34,'ok')+pp('M-16-46H46Q49-46 49-40V-4Q49 2 44 2H4L-14 14L-8 2H-14Q-20 2-20-4V-40Q-20-46-16-46Z','#fff')+word('うそ',15,-15,27)+NO(26,28),
   'card-t9':()=>PP('lama',-32,48,.29,'sad')+pp(E(18,-22,31,25),'#fff')+pp(E(-13,2,5),'#fff')+pp(E(-19,-6+16,3),'#fff')+`<g transform="translate(18 -4) scale(.46)">${F['beast-a']()}</g>`+`<g transform="translate(25 47) scale(.3)">${F['hut-all']()}</g>`+NO(-32,-33)});
+const BRICK=(x0,y0,c,r,w=40,h=24)=>Array.from({length:r},(_,j)=>Array.from({length:c},(_,i)=>pp(`M${x0+i*w+(j%2?w/2:0)} ${y0+j*h}h${w-3}v${h-3}h${3-w}Z`,(i+j)%3?'#a08a80':'#8f7a72')).join('')).join('');
+Object.assign(F,{
+ flag:()=>pp('M0 6V-192','#8a5426',9)+pp(E(0,-194,7),'#d9a030')+pp('M4-184Q34-196 60-184T112-186L104-164L114-146L102-128L112-106Q86-96 60-106T4-104Z','#fff0cf')+pp('M4-184Q34-196 60-184T112-186L110-177Q86-172 60-175T4-174Z','#b8453a')+[-158,-142,-126].map((y,i)=>pp(`M18 ${y}Q50 ${y-6} ${i==2?70:90} ${y-2}`,'#344680',5)).join(''),
+ 'jail-ok':()=>pp('M-164 8V-186H164V8Z','#6d5a58')+BRICK(-162,-184,8,8)+pp('M-170-184V-196H170V-178H-170Z','#5a4a48')+pp('M-52 8V-104Q0-136 52-104V8Z','#33242c')+[-34,-12,12,34].map(x=>pp(`M${x} 6V-116`,'#c9b8a8',5)).join('')+pp('M-50-60H50','#c9b8a8',5)+pp('M-128-120H-92V-88H-128ZM92-120H128V-88H92Z','#33242c'),
+ 'jail-broken':()=>pp('M-164 8V-96L-146-70L-130-84L-112-40L-96-52L-84 8ZM164 8V-66L148-88L134-44L118-58L100-20L86 8Z','#6d5a58')+[[-120,-2,-12],[-86,2,20],[-52,0,-8],[-20,4,14],[16,2,-16],[50,0,8],[84,3,-20],[118,-2,12],[-104,-22,24],[-66,-18,-14],[30,-18,18],[72,-20,-6],[104,-24,30]].map(([x,y,a],i)=>`<g transform="translate(${x} ${y}) rotate(${a})">${pp('M-19-11h38v22h-38Z',i%3?'#a08a80':'#8f7a72')}</g>`).join(''),
+ 'card-sword':()=>`<g transform="rotate(28)">${pp('M-6 18V-36L0-47L6-36V18Z','#b8c6d0')+pp('M0 18V-46L6-36V18Z','#7f93a3')+pp('M-17 16H17V23H-17Z','#8a5426')+pp('M-4 23H4V39H-4Z','#6f4424')+pp(E(0,41,5.5),'#d9a030')}</g>`,
+ 'card-spear':()=>`<g transform="rotate(-24)">${pp('M0 47V-22','#a8682f',6)+pp('M0-49L11-24L0-16L-11-24Z','#8fa2b2')+pp('M0-49V-16L-11-24Z','#b8c6d0')+pp('M-7-14H7','#d8573a',5)}</g>`,
+ 'card-shield':()=>pp('M-34-36Q0-48 34-36Q38 14 0 44Q-38 14-34-36Z','#8a5426')+pp('M-26-29Q0-38 26-29Q29 10 0 33Q-29 10-26-29Z','#c98d47')+pp(E(0,-3,10),'#d9a030'),
+ 'card-bread':()=>pp('M-42 14Q-46-14-14-16H16Q46-14 42 14Q0 24-42 14Z','#d99a55')+pp('M-36 4Q-34-10-10-11H12Q34-10 36 4Q0-4-36 4Z','#f0c07c')+pp('M-16-8L-10 4M2-9L8 3M18-7L23 4','#a86a30',4),
+});
 const NO=(x,y)=>`<g transform="translate(${x} ${y})">${pp(E(0,0,16),'#fff8e6')+pp(E(0,0,13.5),'#d8432b')+pp('M-6-6L6 6M6-6L-6 6','#fff8e6',4.6)}</g>`;
 const HEART=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})">${pp('M0 14Q-17 2-14-8Q-8-16 0-7Q8-16 14-8Q17 2 0 14Z','#d8432b')}</g>`;
 const PP=(k,x,y,s,m)=>`<g transform="translate(${x} ${y}) scale(${s})">${m=='pray'?person(k,'ok','pray'):person(k,m)}</g>`;
@@ -189,7 +210,7 @@ F['p-almb-lie']=()=>{const p=P.almb;return pp('M-13-9H9Q21-9 23 0Q22 4 12 4H-13Z
  +pp('M20-198Q19-207 9-206Q0-205-1-194Q-4-180-10-170Q-24-176-25-194Q-25-220 0-222Q20-222 22-204Z',p.hair)+pp(E(-4,-187,4.4,6),SK)
  +pp('M-4-146Q-9-122 2-104L15-112',p.robe,15)+pp(E(19,-115,7.5),SK)
  +'<path d="M8-190Q12-186.500 16.500-189.500" fill="none" stroke="#40241f" stroke-width="2.400" stroke-linecap="round"/><path d="M9-198Q13-200 17-198" fill="none" stroke="#40241f" stroke-width="1.700" stroke-linecap="round"/><path d="M15-174Q18-175 20-174.500" fill="none" stroke="#8c3a30" stroke-width="2" stroke-linecap="round"/><ellipse cx="9" cy="-180" rx="4" ry="3" fill="#ea6a55" opacity=".35"/>'};
-for(const k of['enos','almo','folb','fola','folc'])F[`p-${k}-pray`]=()=>person(k,'ok','pray');
+for(const k of['enos','almo','folb','fola','folc','lamf','moro','almb'])F[`p-${k}-pray`]=()=>person(k,'ok','pray');
 for(const k in P)for(const m of['ok','sad','joy'])F[`p-${k}-${m}`]=()=>person(k,m);
 SHIP.forEach((p,i)=>F['ship-'+i]=()=>pp(...p));HUT.forEach((f,i)=>F['hut-'+i]=f);TEMPLE.forEach((f,i)=>F['temple-'+i]=f);
 for(const m of['ok','joy'])F[`p-neph-bow${m}`]=()=>person('neph',m,'bow');
