@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-kgB+HWAZ2JYr/JAuqRXNImuQv2ty1Uqn+jiEHzEp4TQ='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-vMrSo1O65lyvd/4f6wtE1ckTaIymdW3p92f9SZBfdKc='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>モルモン書物語</title>
 <meta name="description" content="モルモン書物語。モルモン書のニーファイ第一書からヒラマン書までの中から選んだ35の話を、切り絵の絵と音声の読み聞かせで遊ぶ子供向けブラウザゲーム。真鍮の版、命の木、リアホナ、折れた弓、船造り、約束の地への航海、神殿、キリストの道、オリーブの木、エノスの祈り、ジェロム、オムナイ、ゼラヘムラの民、モルモンの言葉、ベニヤミン王、アンモン、アビナダイ、モルモンの泉、リムハイの民、アルマの民、息子アルマ、アミュレク、ラモーナイ王、アロン、武器を埋めた民、信仰の種、ヒラマン、自由の旗、若い兵士たち、セメントの家、岩の土台、牢の中の光、庭の塔、雨の祈り、新しい星、サムエル。迷路、パズル、山登り、航海、神経衰弱、クイズつき。聖典学習ゲーム、絵本ゲーム。">
@@ -59,6 +59,12 @@ dialog::backdrop{background:#2d1b3dbb}
 @media(prefers-reduced-motion:reduce){.pulse,.wob,.grow{animation:none}#bar b{transition:none}}
 main{flex:1;min-height:0;display:flex;flex-direction:column}
 @media(max-width:350px){.st .card{font-size:13.5px;gap:4px;padding-left:4px;padding-right:4px}.st .card img{width:32px}.lv button{font-size:16px;padding-left:6px;padding-right:6px}}
+body{height:100dvh}
+/* よこむき：文だけが動き、ボタンは いつも下に見える */
+@media(max-height:520px) and (orientation:landscape){header{padding:3px 10px}#bar{height:5px}#panel{width:46%;min-height:0;padding:8px 10px;gap:6px}body:not(.home) #panel{overflow:hidden}body:not(.home) #text{flex:1 1 0;min-height:0;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;font-size:16px;line-height:1.5}body:not(.home) #row{flex:none;gap:6px}body:not(.home) #row button{flex:1 1 auto;min-height:46px;font-size:14px;padding:0 9px;white-space:nowrap}body:not(.home) #row .go{font-size:18px}#ref{flex:1 1 100%;margin:0;font-size:12px;line-height:1.2}.home .lv button{flex:1 1 0;padding:0 6px;font-size:15px;white-space:nowrap}}
+@media(max-height:350px) and (orientation:landscape){body:not(.home) #text{font-size:15px;line-height:1.45}}
+@media(max-height:305px) and (orientation:landscape){#panel{width:50%;padding:5px 8px;gap:4px}body:not(.home) #text{font-size:14px;line-height:1.4}body:not(.home) #row{gap:4px 5px}body:not(.home) #row button{min-height:44px;font-size:13px;padding:0 6px}body:not(.home) #row .go{font-size:16px}}
+button.down{filter:brightness(.86)}header,body:not(.home) #row{touch-action:none}
 </style>
 </head>
 <body>
@@ -1650,7 +1656,7 @@ let last='';
 function note(t){last=t;$('text').textContent=t;say(t)}
 const B=(id,t,c)=>`<button id="${id}" class="${c}">${t}</button>`;
 function buttons(next){
-  $('row').innerHTML=`<span id="ref">${steps()[idx]?.ref||S[st].ref} ${idx<steps().length?steps()[idx].v:END[S[st].k][1]}</span>`+(idx?B('back','もどる','sub'):B('list','おはなしを えらぶ','sub'))+B('again','もういちど きく','sub')+(next?B('next','つぎへ','go'):'');
+  $('text').scrollTop=0;$('row').innerHTML=`<span id="ref">${steps()[idx]?.ref||S[st].ref} ${idx<steps().length?steps()[idx].v:END[S[st].k][1]}</span>`+(idx?B('back','もどる','sub'):B('list','おはなしを えらぶ','sub'))+B('again','もういちど きく','sub')+(next?B('next','つぎへ','go'):'');
 }
 function show(){
   run++;busy=false;g={};if(st>=0)bk=bookOf(st);music(st<0?0:S[st].k+1);document.body.classList.toggle('home',st<0);$('title').hidden=st>=0||bk>=0;$('home').style.visibility=st<0&&bk<0?'hidden':'';
@@ -1685,6 +1691,21 @@ $('wipe').onclick=()=>{try{localStorage.removeItem('bom1');localStorage.removeIt
 $('close').onclick=()=>$('dlg').close();
 sync();
 // ダブルタップや 引っぱりで、画面が 大きくなったり 動いたり えらばれたり しない
+// 画面を 回したあとに、見える 場所と おす 場所が ずれないようにする
+const turned=()=>{ptr.on=false;scrollTo(0,0);document.documentElement.scrollTop=document.body.scrollTop=0};
+for(const n of['resize','orientationchange'])addEventListener(n,()=>{turned();setTimeout(turned,350)});
+// ゆびの タップ。すこし すべっても、ほかの ゆびが さわっていても、ボタンが はたらくようにする
+const TAP='button,#scene [data-a]',tps=new Map();let tapAt=-1e9;
+const scr=()=>['panel','text','dlg'].reduce((s,i)=>s+$(i).scrollTop,0);
+const under=(x,y)=>{const e=document.elementFromPoint(x,y);return e&&e.closest(TAP)};
+document.addEventListener('touchstart',e=>{for(const t of e.changedTouches){const b=t.target.closest?.(TAP)||(t.target==cv?null:under(t.clientX,t.clientY));if(b){tps.set(t.identifier,{b,a:b.dataset.a,x:t.clientX,y:t.clientY,s:scr(),r:run});b.classList.add('down')}}},{passive:true});
+document.addEventListener('touchend',e=>{for(const t of e.changedTouches){const p=tps.get(t.identifier);if(!p)continue;tps.delete(t.identifier);p.b.classList.remove('down');
+  if(Math.hypot(t.clientX-p.x,t.clientY-p.y)>40||Math.abs(scr()-p.s)>6)continue;
+  if(e.cancelable)e.preventDefault();tapAt=performance.now();if(p.r!=run)continue;
+  let b=p.b;if(!b.isConnected)b=p.a?svg.querySelector(`[data-a="${p.a}"]`):b.id&&$(b.id);
+  if(b)b.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true}))}},{passive:false});
+document.addEventListener('touchcancel',e=>{for(const t of e.changedTouches){tps.get(t.identifier)?.b.classList.remove('down');tps.delete(t.identifier)}});
+document.addEventListener('click',e=>{if(e.isTrusted&&e.detail>0&&performance.now()-tapAt<500&&e.target.closest?.(TAP)){e.stopPropagation();e.preventDefault()}},true);
 for(const n of['gesturestart','gesturechange','dblclick','selectstart','dragstart'])document.addEventListener(n,e=>e.preventDefault(),{passive:false});
 document.addEventListener('contextmenu',e=>{if(!e.target.closest('dialog a'))e.preventDefault()});
 document.addEventListener('touchmove',e=>{if(e.cancelable&&(e.touches.length>1||!e.target.closest('#panel,dialog')))e.preventDefault()},{passive:false});
