@@ -10,7 +10,7 @@ module.exports=()=>{
   const [S,END,CARD,TEN,PHASE,KOTOBA]=c.OUT,out=[];
   S.forEach(s=>s.steps.forEach(p=>out.push(p.t,p.win)));END.forEach(e=>out.push(e[0]));CARD.forEach(e=>out.push(e[2]));out.push(...TEN,...PHASE.map(p=>p[1]),...KOTOBA.map(q=>q[0]+"！"));
   for(const k of['しんでんだよ','いえが できた','ニーファイは なんども','あと すこし'])out.push(js.match(new RegExp(`'([^']*${k}[^']*)'`))[1]);
-  for(const m of js.matchAll(/note\((?:right\?)?'([^']+)'(?::'([^']+)')?\)/g))out.push(m[1],m[2]);
+  for(const m of js.matchAll(/note\((?:[^'()]*\?)?'([^']+)'(?::'([^']+)')?\)/g))out.push(m[1],m[2]);
   for(const d of[1,2,3])out.push(`${d}にちめが おわったよ。 つぎは どっちかな？ はりを みてね。`);
   return [...new Set(out.filter(Boolean))];
 };

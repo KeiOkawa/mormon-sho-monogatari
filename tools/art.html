@@ -42,7 +42,13 @@ Object.assign(P,{
  moro:{robe:'#b8453a',trim:'#ffe08a',man:'#344680',hair:'#4a2b1c',T:1.05},
  hela:{robe:'#4b7a5a',trim:'#ffe8b8',man:'#2f5a40',hair:'#53331f',beard:'#53331f',T:1.02},
  yowa:{robe:'#c98a3a',trim:'#fff0cf',man:'#94442a',hair:'#2f2019',T:.86},
- yowb:{robe:'#5f8fa0',trim:'#fff0cf',man:'#355c78',hair:'#3a241b',T:.84}});
+ yowb:{robe:'#5f8fa0',trim:'#fff0cf',man:'#355c78',hair:'#3a241b',T:.84},
+ // ヒラマン書：ヒラマン（ヒラマンの息子）、その息子ニーファイとリーハイ、レーマン人の預言者サムエル、アミナダブ
+ helb:{robe:'#3d6b8c',trim:'#ffe08a',man:'#a5483a',cloth:'#fff1d2',beard:'#6b5140',T:1.01},
+ nepb:{robe:'#d9a441',trim:'#fff4d8',man:'#2f6f74',hair:'#3a241b',beard:'#3a241b',T:1},
+ lehb:{robe:'#7fa05a',trim:'#ffe8b8',man:'#6b3f63',hair:'#6b3f25',T:.98},
+ samu:{robe:'#b8532f',trim:'#ffe0a0',man:'#3f5a4a',cloth:'#e3c98a',beard:'#2f2019',T:1.03},
+ amid:{robe:'#6a7fa8',trim:'#fff0cf',man:'#8a5a32',cloth:'#c0563c',beard:'#53331f',T:.98}});
 const SK='#dfa475',r1=n=>Math.round(n*10)/10;
 const E=(x,y,a,b=a)=>`M${r1(x-a)} ${r1(y)}a${r1(a)} ${r1(b)} 0 1 0 ${r1(2*a)} 0a${r1(a)} ${r1(b)} 0 1 0 ${r1(-2*a)} 0Z`;
 const pp=(d,c,w)=>`<g filter="url(#p)"><path d="${d}" ${w?`fill="none" stroke="${c}" stroke-width="${r1(w)}" stroke-linecap="round"`:`fill="${c}"`}/></g>`;
@@ -83,6 +89,7 @@ function land(sky){
  +hills(300,300,75,c[0])+hills(345,420,60,c[1])+pp('M-1000 418Q-400 392 200 410T1600 400V1300H-1000Z',c[2])+pp('M-1000 505Q-300 470 300 508T1600 480V1300H-1000Z',c[3])}
 const DUNE=(x,y,s=1)=>pp(`M${x-70*s} ${y}q${40*s} ${-48*s} ${76*s} ${-34*s}q${46*s} ${2*s} ${64*s} ${34*s}q${-70*s} ${10*s} ${-140*s} 0Z`,'#e2ab58');
 const ART={
+ cement:{b:[-100,-160,200,170],k:1.9},pot:{b:[-42,-74,84,84],k:2.2},
  flag:{b:[-30,-200,150,210],k:1.9},jail:{b:[-175,-200,350,220],k:1.7},
  olive:{b:[-110,-210,220,225],k:1.9},tower:{b:[-90,-270,180,285],k:1.7},beast:{b:[-60,-74,120,86],k:2},
  land:{b:[-900,-600,2400,1800],k:.7},p:{b:[-75,-225,160,240],k:2.4},
@@ -200,6 +207,14 @@ Object.assign(F,{
  'card-shield':()=>pp('M-34-36Q0-48 34-36Q38 14 0 44Q-38 14-34-36Z','#8a5426')+pp('M-26-29Q0-38 26-29Q29 10 0 33Q-29 10-26-29Z','#c98d47')+pp(E(0,-3,10),'#d9a030'),
  'card-bread':()=>pp('M-42 14Q-46-14-14-16H16Q46-14 42 14Q0 24-42 14Z','#d99a55')+pp('M-36 4Q-34-10-10-11H12Q34-10 36 4Q0-4-36 4Z','#f0c07c')+pp('M-16-8L-10 4M2-9L8 3M18-7L23 4','#a86a30',4),
 });
+Object.assign(F,{
+ cement:()=>pp('M-84 4V-112H84V4Z','#cfc8c0')+pp('M40 4V-112H84V4Z','#aaa29a')+pp('M-96-110V-130H96V-110Z','#8f8780')+pp('M-88-130V-142H88V-130Z','#b8b0a8')+pp('M-20 4V-52Q0-72 20-52V4Z','#6a4530')+win(-54,-58,22,30)+win(56,-58,22,30)+pp('M-78-24H-34M-70-90H-30M34-88H72M30-20H76','#b8b0a8',3),
+ pot:()=>pp('M-20 4Q-42-14-32-36Q-26-48-14-50V-62H14V-50Q26-48 32-36Q42-14 20 4Q0 10-20 4Z','#c9643c')+pp('M8 6Q26-16 14-50Q26-48 32-36Q42-14 20 4Z','#9c4a2a')+pp('M-19-64H19V-55H-19Z','#e2935c')+pp('M-31-30Q0-22 31-30','#ffe0a0',5)+pp('M-30-14L-20-20L-10-13L0-20L10-13L20-20L30-14','#ffe0a0',3),
+ 'crop-dry':()=>[-20,0,20].map((x,i)=>pp(`M${x} 4Q${x*.8} -22 ${x+(i-1)*10-6} -44Q${x+(i-1)*14-16} -58 ${x+(i-1)*14-24} -44`,'#a08050',4)+pp(`M${x-1} -16Q${x+12} -28 ${x+18} -14`,'#8f7040',4)).join(''),
+ 'card-star':()=>pp(Array.from({length:10},(_,i)=>{const r=i%2?17:43,a=i*Math.PI/5-Math.PI/2;return(i?'L':'M')+(Math.cos(a)*r).toFixed(1)+' '+(Math.sin(a)*r+2).toFixed(1)}).join('')+'Z','#ffd34f')+pp(Array.from({length:10},(_,i)=>{const r=i%2?10:26,a=i*Math.PI/5-Math.PI/2;return(i?'L':'M')+(Math.cos(a)*r).toFixed(1)+' '+(Math.sin(a)*r+2).toFixed(1)}).join('')+'Z','#fff3b8'),
+ 'card-fire':()=>pp('M-2-46Q26-22 20-4Q30-10 28-22Q46 8 28 32Q14 46 0 45Q-24 45-32 24Q-40 0-20-18Q-20-6-12-2Q-14-26-2-46Z','#e8693a')+pp('M2-18Q18 0 16 14Q18 38 0 40Q-20 38-18 18Q-16 8-8 2Q-6 12 0 12Q6-2 2-18Z','#ffb63d')+pp('M1 12Q12 24 6 34Q0 40-6 34Q-12 26 1 12Z','#fff3b8'),
+ 'card-rain':()=>pp('M-34 10Q-48 6-44-10Q-40-22-26-20Q-22-42 2-40Q20-38 24-22Q44-24 44-4Q44 10 30 10Z','#7d8ba6')+pp('M-22 0Q-28-14-14-18Q-8-32 6-28Q-2-10 8 0Z','#a9b6ca')+[[-26,18],[-6,24],[14,18],[32,24]].map(([x,y])=>pp(`M${x} ${y}Q${x+8} ${y+12} ${x} ${y+16}Q${x-8} ${y+12} ${x} ${y}Z`,'#3fa0c4')).join(''),
+ 'card-arrow':()=>pp('M-40 0H30','#8a5426',5)+pp('M46 0L26-10L31 0L26 10Z','#8fa2b2')+pp('M-46-10L-34-10L-24 0L-34 10L-46 10L-38 0Z','#d8573a')});
 const NO=(x,y)=>`<g transform="translate(${x} ${y})">${pp(E(0,0,16),'#fff8e6')+pp(E(0,0,13.5),'#d8432b')+pp('M-6-6L6 6M6-6L-6 6','#fff8e6',4.6)}</g>`;
 const HEART=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})">${pp('M0 14Q-17 2-14-8Q-8-16 0-7Q8-16 14-8Q17 2 0 14Z','#d8432b')}</g>`;
 const PP=(k,x,y,s,m)=>`<g transform="translate(${x} ${y}) scale(${s})">${m=='pray'?person(k,'ok','pray'):person(k,m)}</g>`;
@@ -210,7 +225,7 @@ F['p-almb-lie']=()=>{const p=P.almb;return pp('M-13-9H9Q21-9 23 0Q22 4 12 4H-13Z
  +pp('M20-198Q19-207 9-206Q0-205-1-194Q-4-180-10-170Q-24-176-25-194Q-25-220 0-222Q20-222 22-204Z',p.hair)+pp(E(-4,-187,4.4,6),SK)
  +pp('M-4-146Q-9-122 2-104L15-112',p.robe,15)+pp(E(19,-115,7.5),SK)
  +'<path d="M8-190Q12-186.500 16.500-189.500" fill="none" stroke="#40241f" stroke-width="2.400" stroke-linecap="round"/><path d="M9-198Q13-200 17-198" fill="none" stroke="#40241f" stroke-width="1.700" stroke-linecap="round"/><path d="M15-174Q18-175 20-174.500" fill="none" stroke="#8c3a30" stroke-width="2" stroke-linecap="round"/><ellipse cx="9" cy="-180" rx="4" ry="3" fill="#ea6a55" opacity=".35"/>'};
-for(const k of['enos','almo','folb','fola','folc','lamf','moro','almb'])F[`p-${k}-pray`]=()=>person(k,'ok','pray');
+for(const k of['nepb','enos','almo','folb','fola','folc','lamf','moro','almb'])F[`p-${k}-pray`]=()=>person(k,'ok','pray');
 for(const k in P)for(const m of['ok','sad','joy'])F[`p-${k}-${m}`]=()=>person(k,m);
 SHIP.forEach((p,i)=>F['ship-'+i]=()=>pp(...p));HUT.forEach((f,i)=>F['hut-'+i]=f);TEMPLE.forEach((f,i)=>F['temple-'+i]=f);
 for(const m of['ok','joy'])F[`p-neph-bow${m}`]=()=>person('neph',m,'bow');
