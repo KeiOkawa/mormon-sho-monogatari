@@ -48,7 +48,9 @@ Object.assign(P,{
  nepb:{robe:'#d9a441',trim:'#fff4d8',man:'#2f6f74',hair:'#3a241b',beard:'#3a241b',T:1},
  lehb:{robe:'#7fa05a',trim:'#ffe8b8',man:'#6b3f63',hair:'#6b3f25',T:.98},
  samu:{robe:'#b8532f',trim:'#ffe0a0',man:'#3f5a4a',cloth:'#e3c98a',beard:'#2f2019',T:1.03},
- amid:{robe:'#6a7fa8',trim:'#fff0cf',man:'#8a5a32',cloth:'#c0563c',beard:'#53331f',T:.98}});
+ amid:{robe:'#6a7fa8',trim:'#fff0cf',man:'#8a5a32',cloth:'#c0563c',beard:'#53331f',T:.98},
+ // じんぶつの ず：顔だけに使う人たち（イエス・キリストは第三ニーファイ11章8節の「白い衣」）
+ ishm:{robe:'#a8763c',trim:'#fff0cf',man:'#7a4f24',cloth:'#dfe6d0',beard:'#d8d0c4',T:.97},shib:{robe:'#5a8f9a',trim:'#ffe8b8',man:'#3a6670',hair:'#4a2b1c',beard:'#4a2b1c',T:1},cotn:{robe:'#b56a4a',trim:'#fff0cf',man:'#824630',hair:'#6b3f25',T:.96},nepc:{robe:'#4f7fb0',trim:'#fff4d8',man:'#d9a441',hair:'#2f2019',beard:'#2f2019',T:1},timo:{robe:'#6f8f4a',trim:'#fff0cf',man:'#4c6a30',hair:'#5a3823',beard:'#5a3823',T:.98},jesu:{robe:'#fffdf6',trim:'#f3ead6',man:'#f4ecdc',hair:'#6b4326',beard:'#6b4326',T:1.03},kids:{robe:'#e0a04a',trim:'#fff0cf',man:'#4b7a5a',hair:'#4a2b1c',T:.7},mor2:{robe:'#8a4a5a',trim:'#ffe0a0',man:'#5f2f3f',hair:'#5a3823',beard:'#5a3823',T:1},jare:{robe:'#8f7a3c',trim:'#fff0cf',man:'#66551f',cloth:'#e8c890',beard:'#6b5140',T:.98},broj:{robe:'#3f6f8f',trim:'#fff0cf',man:'#284d68',cloth:'#d8c4a0',beard:'#3a241b',T:1.05},orih:{robe:'#7a5a9a',trim:'#ffe08a',man:'#553c72',cloth:'#f3dcae',beard:'#4a2b1c',crown:1,T:.98},ethe:{robe:'#c9b48a',trim:'#fff4d8',man:'#7f8f6a',cloth:'#eee2c6',beard:'#a89a88',T:.99},crtm:{robe:'#7a3a34',trim:'#e8b23c',man:'#4a2420',cloth:'#b08a4a',beard:'#1f1613',crown:1,T:1.04}});
 const SK='#dfa475',r1=n=>Math.round(n*10)/10;
 const E=(x,y,a,b=a)=>`M${r1(x-a)} ${r1(y)}a${r1(a)} ${r1(b)} 0 1 0 ${r1(2*a)} 0a${r1(a)} ${r1(b)} 0 1 0 ${r1(-2*a)} 0Z`;
 const pp=(d,c,w)=>`<g filter="url(#p)"><path d="${d}" ${w?`fill="none" stroke="${c}" stroke-width="${r1(w)}" stroke-linecap="round"`:`fill="${c}"`}/></g>`;
