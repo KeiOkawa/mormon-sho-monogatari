@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-LVzftnj9C7AfaRy37W3D98/JfYuxiAIVwVzhjt9BfxQ='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-sXVENX88tFFCE1JrS50A0U9GZcsaJz0tJ6ogQtWufP8='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>モルモン書物語</title>
 <meta name="description" content="モルモン書物語。モルモン書のニーファイ第一書からヒラマン書までの中から選んだ35の話を、切り絵の絵と音声の読み聞かせで遊ぶ子供向けブラウザゲーム。真鍮の版、命の木、リアホナ、折れた弓、船造り、約束の地への航海、神殿、キリストの道、オリーブの木、エノスの祈り、ジェロム、オムナイ、ゼラヘムラの民、モルモンの言葉、ベニヤミン王、アンモン、アビナダイ、モルモンの泉、リムハイの民、アルマの民、息子アルマ、アミュレク、ラモーナイ王、アロン、武器を埋めた民、信仰の種、ヒラマン、自由の旗、若い兵士たち、セメントの家、岩の土台、牢の中の光、庭の塔、雨の祈り、新しい星、サムエル。迷路、パズル、山登り、航海、神経衰弱、クイズつき。聖典学習ゲーム、絵本ゲーム。">
@@ -39,7 +39,7 @@ header i{flex:1}
 #ref{font-size:14px;font-weight:500;margin-right:auto}
 .go{background:var(--red);color:#fff;font-size:19px;font-weight:900;padding:4px 26px;min-height:52px;border-radius:26px}
 .sub{background:#ecdcb8}
-h1{margin:0;position:absolute;inset:2cqh 0 auto;display:flex;justify-content:center;pointer-events:none}h1 img{width:min(84cqw,460px,98cqh);height:auto}#stage{container-type:size}
+h1{margin:0;position:absolute;inset:6px 0 auto;inset:2cqh 0 auto;display:flex;justify-content:center;pointer-events:none}h1 img{width:min(84%,460px,40vh);width:min(84cqw,460px,98cqh);height:auto}#stage{container-type:size}
 .home #ref{display:none}
 small{font-size:13px;font-weight:500}
 .lv{display:flex;gap:8px;flex-wrap:wrap}.lv button{flex:1 1 130px;background:#ecdcb8}.lv button[aria-pressed=true]{background:var(--sea);color:#fff}
@@ -124,6 +124,8 @@ button.down{filter:brightness(.86)}header,body:not(.home) #row{touch-action:none
 </dialog>
 <script>
 {
+for(const C of[Array,String])if(!C.prototype.at)Object.defineProperty(C.prototype,'at',{configurable:true,writable:true,value(n){n=Math.trunc(n)||0;return this[n<0?this.length+n:n]}});
+const CR=window.CanvasRenderingContext2D;if(CR&&!CR.prototype.roundRect)CR.prototype.roundRect=function(x,y,w,h,r=0){r=Math.max(0,Math.min(r,Math.abs(w)/2,Math.abs(h)/2));this.moveTo(x+r,y);this.arcTo(x+w,y,x+w,y+h,r);this.arcTo(x+w,y+h,x,y+h,r);this.arcTo(x,y+h,x,y,r);this.arcTo(x,y,x+w,y,r);this.closePath()};
 const $=i=>document.getElementById(i), svg=$('scene');
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const fresh=()=>({lv:0,done:[],voice:true,music:true,sound:true});let save=fresh();
@@ -223,7 +225,11 @@ const cv=$('cv'),cx=cv.getContext('2d'),ptr={on:false,x:0,y:0,tap:null,key:false
 const pic=n=>{if(!pics[n]){pics[n]=new Image();pics[n].src=`art/${n}.webp`}return pics[n]};
 function spr(n,x,y,s=1,o={}){const i=pic(n),b=box(n);if(!i.complete||!i.naturalWidth)return;cx.save();cx.translate(x,y);if(o.rot)cx.rotate(o.rot);if(o.alpha!=null)cx.globalAlpha=o.alpha;cx.scale(o.flip?-s:s,s);cx.drawImage(i,b[0],b[1],b[2],b[3]);cx.restore()}
 const at=e=>{const r=cv.getBoundingClientRect();ptr.x=e.clientX-r.left;ptr.y=e.clientY-r.top};
-let pid=null;cv.addEventListener('pointerdown',e=>{pid=e.pointerId;ptr.on=true;at(e);ptr.tap={x:ptr.x,y:ptr.y};try{cv.setPointerCapture(e.pointerId)}catch(_){}});
+let pid=null,seen=-1e9,tid=null;const taps=[],press=e=>{ptr.on=true;at(e);taps.push({x:ptr.x,y:ptr.y,t:performance.now()})};
+cv.addEventListener('touchstart',e=>{const q=e.changedTouches[0];if(performance.now()-seen<400||ptr.on&&tid==null)return;tid=q.identifier;press(q)},{passive:true});
+cv.addEventListener('touchmove',e=>{for(const q of e.changedTouches)if(q.identifier===tid)at(q)},{passive:true});
+for(const k of['touchend','touchcancel'])cv.addEventListener(k,e=>{for(const q of e.changedTouches)if(q.identifier===tid){tid=null;ptr.on=false}});
+cv.addEventListener('pointerdown',e=>{pid=e.pointerId;seen=performance.now();press(e);try{cv.setPointerCapture(e.pointerId)}catch(_){}});
 cv.addEventListener('pointermove',e=>{if(ptr.on&&e.pointerId==pid)at(e)});
 for(const k of['pointerup','pointercancel','lostpointercapture'])cv.addEventListener(k,e=>{if(e.pointerId==pid)ptr.on=false});
 addEventListener('keydown',e=>{if(!cv.hidden&&e.key.startsWith('Arrow')&&!$('dlg').open){held.add(e.key);e.preventDefault()}});
@@ -237,13 +243,15 @@ function compass(w,k,a,t){const r=60*k,x=w-r-20*k,y=r+20*k;cx.fillStyle='#fff8e6
   cx.rotate(a+(calm?0:Math.sin(t*5)*.05));cx.fillStyle='#d9432b';cx.beginPath();[[0,-42],[13,-16],[5,-16],[5,20],[-5,20],[-5,-16],[-13,-16]].forEach(p=>cx.lineTo(...p));cx.fill();cx.fillStyle='#7d4c12';cx.beginPath();cx.arc(0,0,6,0,7);cx.fill();cx.restore()}
 function pill(x,y,t,k){cx.font=`900 ${24*k}px "Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic",sans-serif`;const w=cx.measureText(t).width+32*k;cx.fillStyle='#fff8e6';cx.beginPath();cx.roundRect(x,y,w,44*k,22*k);cx.fill();cx.fillStyle='#2d1b3d';cx.textBaseline='middle';cx.fillText(t,x+16*k,y+23*k)}
 function play(make){
-  const id=run,G=make();let last=0;G.t=0;ptr.on=false;ptr.tap=null;ptr.key=false;delete cv.dataset.to;delete cv.dataset.go;cv.focus({preventScroll:true});held.clear();
-  const f=now=>{if(id!=run||g.fin)return;const dt=Math.min(.1,(now-(last||now))/1000);last=now;
-    const w=cv.clientWidth,h=cv.clientHeight,d=Math.min(2,devicePixelRatio||1);
+  const id=run,G=make();let last=0;G.t=0;ptr.on=false;ptr.tap=null;taps.length=0;ptr.key=false;delete cv.dataset.to;delete cv.dataset.go;cv.focus({preventScroll:true});held.clear();
+  const next=()=>{let used=false,r,q;const go=n=>{if(used)return;used=true;cancelAnimationFrame(r);clearTimeout(q);f(n)};r=requestAnimationFrame(go);if(!document.hidden)q=setTimeout(()=>go(performance.now()),150)};let said=false;
+  const f=now=>{if(id!=run||g.fin)return;const dt=Math.max(0,Math.min(.1,(now-(last||now))/1000));last=now;while(taps.length&&now-taps[0].t>700)taps.shift();if(taps.length)ptr.tap=taps.shift();
+    // 1コマ つまずいても、ゲームを 止めない
+    try{const w=cv.clientWidth,h=cv.clientHeight,d=Math.min(2,devicePixelRatio||1);
     if(w&&h){if(cv.width!=Math.round(w*d)||cv.height!=Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d)}
-      if(!$('dlg').open){const m=Math.ceil(dt/.017)||1;for(let i=0;i<m&&!G.done;i++){G.t+=dt/m;G.step(dt/m,w,h)}}cx.setTransform(d,0,0,d,0,0);G.draw(w,h)}
-    if(G.done){finish();return}requestAnimationFrame(f)};
-  requestAnimationFrame(f);
+      if(!$('dlg').open){const m=Math.ceil(dt/.017)||1;for(let i=0;i<m&&!G.done;i++){G.t+=dt/m;G.step(dt/m,w,h)}}cx.setTransform(d,0,0,d,0,0);G.draw(w,h)}}catch(e){if(!said){said=true;console.error(e)}}
+    if(G.done){finish();return}next()};
+  next();
 }
 const rng=s=>()=>(s=(s*16807)%2147483647)/2147483647;
 
