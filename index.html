@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-sXVENX88tFFCE1JrS50A0U9GZcsaJz0tJ6ogQtWufP8='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-WG/5rl3DA7Glb4JNc7x1Tg2uC55nhoKlPHOsAfIkets='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>モルモン書物語</title>
 <meta name="description" content="モルモン書物語。モルモン書のニーファイ第一書からヒラマン書までの中から選んだ35の話を、切り絵の絵と音声の読み聞かせで遊ぶ子供向けブラウザゲーム。真鍮の版、命の木、リアホナ、折れた弓、船造り、約束の地への航海、神殿、キリストの道、オリーブの木、エノスの祈り、ジェロム、オムナイ、ゼラヘムラの民、モルモンの言葉、ベニヤミン王、アンモン、アビナダイ、モルモンの泉、リムハイの民、アルマの民、息子アルマ、アミュレク、ラモーナイ王、アロン、武器を埋めた民、信仰の種、ヒラマン、自由の旗、若い兵士たち、セメントの家、岩の土台、牢の中の光、庭の塔、雨の祈り、新しい星、サムエル。迷路、パズル、山登り、航海、神経衰弱、クイズつき。聖典学習ゲーム、絵本ゲーム。">
@@ -49,6 +49,7 @@ small{font-size:13px;font-weight:500}
 dialog{border:0;border-radius:20px;background:var(--paper);color:var(--ink);max-width:620px;width:calc(100% - 24px);max-height:88%;padding:22px;font-weight:500}
 dialog h2{margin:0 0 8px;font-size:22px}dialog h3{margin:16px 0 4px;font-size:17px}dialog p,dialog ul{margin:0 0 8px}dialog ul{padding-left:1.3em}dialog a{color:#0c5f66}
 .rs{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 10px}.rs[hidden]{display:none}.rs p{flex:1 1 100%;margin:0;font-weight:700}#ask{padding:12px;border-radius:16px;box-shadow:inset 0 0 0 2px var(--red)}#wipe{background:var(--red);color:#fff;font-weight:700}#wiped{font-weight:700;color:#0c5f66}
+#ver{margin:14px 0 0;text-align:center;font-size:14px}
 dialog::backdrop{background:#2d1b3dbb}
 .pulse{animation:pulse 1.3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
 .wob{animation:wob 1.6s ease-in-out infinite}
@@ -121,6 +122,7 @@ button.down{filter:brightness(.86)}header,body:not(.home) #row{touch-action:none
 <div class="rs" id="ask" role="group" aria-labelledby="askt" hidden><p id="askt">本当にリセットしますか？ 消した記録は元に戻せません。</p><button class="sub" id="keepit">やめる</button><button id="wipe">リセットする</button></div>
 <p id="wiped" role="status"></p>
 <button class="go" id="close">とじる</button>
+<p id="ver">バージョン 1（2026年12月28日）</p>
 </dialog>
 <script>
 {
@@ -1790,8 +1792,8 @@ document.addEventListener('touchmove',e=>{if(e.cancelable&&(e.touches.length>1||
 const start=d=>{if(d&&d.st>=0&&S.some(s=>s.k==d.st)){st=S.findIndex(s=>s.k==d.st);idx=Math.max(0,Math.min(d.idx|0,steps().length))}else if(d&&BOOK[d.bk])bk=d.bk;show()};
 start();
 // ブラウザに 前の版が のこって いたら、最初の画面に いる ときに 新しい版へ 読みなおす
-const csp=t=>t.match(/sha256-[\w+/=]+/)?.[0],mine=csp(document.querySelector('meta[http-equiv]').content);let renewing=false;
-const renew=async()=>{if(renewing||st>=0||zu>=0||$('dlg').open)return;renewing=true;try{const r=await fetch(location.href,{cache:'reload'}),n=r.ok&&csp(await r.text());if(n&&n!=mine&&sessionStorage.getItem('renew')!=n&&st<0&&zu<0&&!$('dlg').open){sessionStorage.setItem('renew',n);location.reload()}}catch(e){}renewing=false};
+const vof=t=>t.match(/<p id="ver">([^<]+)/)?.[1],mine=$('ver').textContent;let renewing=false;
+const renew=async()=>{if(renewing||st>=0||zu>=0||$('dlg').open)return;renewing=true;try{const r=await fetch(location.href,{cache:'reload'}),n=r.ok&&vof(await r.text());if(n&&n!=mine&&sessionStorage.getItem('renew')!=n&&st<0&&zu<0&&!$('dlg').open){sessionStorage.setItem('renew',n);location.reload()}}catch(e){}renewing=false};
 renew();document.addEventListener('visibilitychange',()=>{if(!document.hidden)renew()});
 }
 </script>
