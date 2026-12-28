@@ -50,7 +50,9 @@ Object.assign(P,{
  samu:{robe:'#b8532f',trim:'#ffe0a0',man:'#3f5a4a',cloth:'#e3c98a',beard:'#2f2019',T:1.03},
  amid:{robe:'#6a7fa8',trim:'#fff0cf',man:'#8a5a32',cloth:'#c0563c',beard:'#53331f',T:.98},
  // じんぶつの ず：顔だけに使う人たち（イエス・キリストは第三ニーファイ11章8節の「白い衣」）
- ishm:{robe:'#a8763c',trim:'#fff0cf',man:'#7a4f24',cloth:'#dfe6d0',beard:'#d8d0c4',T:.97},shib:{robe:'#5a8f9a',trim:'#ffe8b8',man:'#3a6670',hair:'#4a2b1c',beard:'#4a2b1c',T:1},cotn:{robe:'#b56a4a',trim:'#fff0cf',man:'#824630',hair:'#6b3f25',T:.96},nepc:{robe:'#4f7fb0',trim:'#fff4d8',man:'#d9a441',hair:'#2f2019',beard:'#2f2019',T:1},timo:{robe:'#6f8f4a',trim:'#fff0cf',man:'#4c6a30',hair:'#5a3823',beard:'#5a3823',T:.98},jesu:{robe:'#fffdf6',trim:'#f3ead6',man:'#f4ecdc',hair:'#6b4326',beard:'#6b4326',T:1.03},kids:{robe:'#e0a04a',trim:'#fff0cf',man:'#4b7a5a',hair:'#4a2b1c',T:.7},mor2:{robe:'#8a4a5a',trim:'#ffe0a0',man:'#5f2f3f',hair:'#5a3823',beard:'#5a3823',T:1},jare:{robe:'#8f7a3c',trim:'#fff0cf',man:'#66551f',cloth:'#e8c890',beard:'#6b5140',T:.98},broj:{robe:'#3f6f8f',trim:'#fff0cf',man:'#284d68',cloth:'#d8c4a0',beard:'#3a241b',T:1.05},orih:{robe:'#7a5a9a',trim:'#ffe08a',man:'#553c72',cloth:'#f3dcae',beard:'#4a2b1c',crown:1,T:.98},ethe:{robe:'#c9b48a',trim:'#fff4d8',man:'#7f8f6a',cloth:'#eee2c6',beard:'#a89a88',T:.99},crtm:{robe:'#7a3a34',trim:'#e8b23c',man:'#4a2420',cloth:'#b08a4a',beard:'#1f1613',crown:1,T:1.04}});
+ ishm:{robe:'#a8763c',trim:'#fff0cf',man:'#7a4f24',cloth:'#dfe6d0',beard:'#d8d0c4',T:.97},shib:{robe:'#5a8f9a',trim:'#ffe8b8',man:'#3a6670',hair:'#4a2b1c',beard:'#4a2b1c',T:1},cotn:{robe:'#b56a4a',trim:'#fff0cf',man:'#824630',hair:'#6b3f25',T:.96},nepc:{robe:'#4f7fb0',trim:'#fff4d8',man:'#d9a441',hair:'#2f2019',beard:'#2f2019',T:1},timo:{robe:'#6f8f4a',trim:'#fff0cf',man:'#4c6a30',hair:'#5a3823',beard:'#5a3823',T:.98},jesu:{robe:'#fffdf6',trim:'#f3ead6',man:'#f4ecdc',hair:'#6b4326',beard:'#6b4326',T:1.03},kids:{robe:'#e0a04a',trim:'#fff0cf',man:'#4b7a5a',hair:'#4a2b1c',T:.7},mor2:{robe:'#8a4a5a',trim:'#ffe0a0',man:'#5f2f3f',hair:'#5a3823',beard:'#5a3823',T:1},jare:{robe:'#8f7a3c',trim:'#fff0cf',man:'#66551f',cloth:'#e8c890',beard:'#6b5140',T:.98},broj:{robe:'#3f6f8f',trim:'#fff0cf',man:'#284d68',cloth:'#d8c4a0',beard:'#3a241b',T:1.05},orih:{robe:'#7a5a9a',trim:'#ffe08a',man:'#553c72',cloth:'#f3dcae',beard:'#4a2b1c',crown:1,T:.98},ethe:{robe:'#c9b48a',trim:'#fff4d8',man:'#7f8f6a',cloth:'#eee2c6',beard:'#a89a88',T:.99},crtm:{robe:'#7a3a34',trim:'#e8b23c',man:'#4a2420',cloth:'#b08a4a',beard:'#1f1613',crown:1,T:1.04},
+ // 第三・第四ニーファイ：子供たちと、記録を隠したアマロン
+ kidb:{robe:'#5f8fb8',trim:'#fff0cf',man:'#c0664a',hair:'#2f2019',T:.66},kidc:{robe:'#c97a94',trim:'#fff0cf',man:'#8f4f6e',cloth:'#f3dcae',T:.62},aama:{robe:'#5a7a6a',trim:'#fff0cf',man:'#3c5648',cloth:'#e3c98a',beard:'#6b5140',T:.98}});
 const SK='#dfa475',r1=n=>Math.round(n*10)/10;
 const E=(x,y,a,b=a)=>`M${r1(x-a)} ${r1(y)}a${r1(a)} ${r1(b)} 0 1 0 ${r1(2*a)} 0a${r1(a)} ${r1(b)} 0 1 0 ${r1(-2*a)} 0Z`;
 const pp=(d,c,w)=>`<g filter="url(#p)"><path d="${d}" ${w?`fill="none" stroke="${c}" stroke-width="${r1(w)}" stroke-linecap="round"`:`fill="${c}"`}/></g>`;
@@ -69,6 +71,7 @@ function person(k,mood,pose){
  if(pose=='ball'){A(E(0,wy-15,15),'#d99a2b');A(E(0,wy-15,9.5),'#fff3cc');A(`M-3 ${wy-19}L4 ${wy-10}`,'#d8432b',3);arm(-1,-sw*1.35,wy-2,-14,wy-5);arm(1,sw*1.35,wy-2,14,wy-5)}
  else if(pose=='bow'){arm(-1,-sw*1.3,wy-8,-sw*1.12,wy+13);arm(1,sw*1.25,wy+14,sw*1.62,wy-6)}
  else if(kn){arm(-1,-sw*1.3,wy-6,-4,s+h*.62);arm(1,sw*1.3,wy-6,4,s+h*.62)}
+ else if(mood=='open'){arm(-1,-sw*1.55,s+h*.62,-sw*2.02,s+h*.98);arm(1,sw*1.55,s+h*.62,sw*2.02,s+h*.98)}
  else if(mood=='joy'){arm(-1,-sw*1.7,s+h*.7,-sw*1.62,s-h*.05);arm(1,sw*1.7,s+h*.7,sw*1.62,s-h*.05)}
  else{arm(-1,-sw*1.3,wy-8,-sw*1.12,wy+13);arm(1,sw*1.3,wy-8,sw*1.12,wy+13)}
  A(E(0,cy,h*.42,h*.48),SK);
@@ -91,7 +94,7 @@ function land(sky){
  +hills(300,300,75,c[0])+hills(345,420,60,c[1])+pp('M-1000 418Q-400 392 200 410T1600 400V1300H-1000Z',c[2])+pp('M-1000 505Q-300 470 300 508T1600 480V1300H-1000Z',c[3])}
 const DUNE=(x,y,s=1)=>pp(`M${x-70*s} ${y}q${40*s} ${-48*s} ${76*s} ${-34*s}q${46*s} ${2*s} ${64*s} ${34*s}q${-70*s} ${10*s} ${-140*s} 0Z`,'#e2ab58');
 const ART={
- bedrock:{b:[-190,-20,380,200],k:1.7},cement:{b:[-100,-160,200,170],k:1.9},pot:{b:[-42,-74,84,84],k:2.2},
+ bedrock:{b:[-190,-20,380,200],k:1.7},hen:{b:[-110,-150,220,165],k:2},chick:{b:[-30,-46,60,54],k:2.4},cement:{b:[-100,-160,200,170],k:1.9},pot:{b:[-42,-74,84,84],k:2.2},
  flag:{b:[-30,-200,150,210],k:1.9},jail:{b:[-175,-200,350,220],k:1.7},
  olive:{b:[-110,-210,220,225],k:1.9},tower:{b:[-90,-270,180,285],k:1.7},beast:{b:[-60,-74,120,86],k:2},
  land:{b:[-900,-600,2400,1800],k:.7},p:{b:[-75,-225,160,240],k:2.4},
@@ -218,6 +221,10 @@ Object.assign(F,{
  'card-fire':()=>pp('M-2-46Q26-22 20-4Q30-10 28-22Q46 8 28 32Q14 46 0 45Q-24 45-32 24Q-40 0-20-18Q-20-6-12-2Q-14-26-2-46Z','#e8693a')+pp('M2-18Q18 0 16 14Q18 38 0 40Q-20 38-18 18Q-16 8-8 2Q-6 12 0 12Q6-2 2-18Z','#ffb63d')+pp('M1 12Q12 24 6 34Q0 40-6 34Q-12 26 1 12Z','#fff3b8'),
  'card-rain':()=>pp('M-34 10Q-48 6-44-10Q-40-22-26-20Q-22-42 2-40Q20-38 24-22Q44-24 44-4Q44 10 30 10Z','#7d8ba6')+pp('M-22 0Q-28-14-14-18Q-8-32 6-28Q-2-10 8 0Z','#a9b6ca')+[[-26,18],[-6,24],[14,18],[32,24]].map(([x,y])=>pp(`M${x} ${y}Q${x+8} ${y+12} ${x} ${y+16}Q${x-8} ${y+12} ${x} ${y}Z`,'#3fa0c4')).join(''),
  'card-arrow':()=>pp('M-40 0H30','#8a5426',5)+pp('M46 0L26-10L31 0L26 10Z','#8fa2b2')+pp('M-46-10L-34-10L-24 0L-34 10L-46 10L-38 0Z','#d8573a')});
+Object.assign(F,{
+ 'hen-ok':()=>pp('M-16 6V-6M16 6V-6','#d9902b',8)+pp('M-70-52Q-104-70-100-104Q-84-98-78-84Q-78-108-62-116Q-56-92-46-74Z','#8f4a28')+pp('M-86-40Q-84-92-36-88Q-6-86 4-108Q8-140 38-140Q66-138 64-108Q66-84 78-62Q88-20 46-4Q0 8-46-2Q-82-10-86-40Z','#c9743c')+pp('M-64-44Q-40-74 6-60Q30-50 26-28Q12-10-24-14Q-60-18-64-44Z','#a3552a')+pp('M-46-38Q-24-28 2-34M-40-26Q-20-18 8-24','#e2a06a',4)+pp('M26-136Q22-152 33-148Q38-158 45-148Q56-154 56-138Q42-132 26-136Z','#d8432b')+pp('M63-118L82-110L63-103Z','#f0a03c')+pp('M58-102Q68-98 64-86Q54-86 55-98Z','#d8432b')+pp(E(50,-118,4),'#40241f')+pp(E(51,-119.500,1.3),'#fff'),
+ 'hen-wing':()=>pp('M-18 6V-22M18 6V-22','#d9902b',8)+pp('M-40-74Q-92-104-106-66Q-108-30-92-12Q-84-26-76-30Q-72-14-62-6Q-54-20-46-26Z','#a3552a')+pp('M40-74Q92-104 106-66Q108-30 92-12Q84-26 76-30Q72-14 62-6Q54-20 46-26Z','#a3552a')+pp('M-88-58Q-70-62-52-52M-88-42Q-70-46-52-38M88-58Q70-62 52-52M88-42Q70-46 52-38','#e2a06a',4)+pp('M-50-40Q-54-86-28-96Q-28-140 0-140Q28-140 28-96Q54-86 50-40Q36-20 0-20Q-36-20-50-40Z','#c9743c')+pp('M-26-42Q0-30 26-42M-22-56Q0-46 22-56','#e2a06a',4)+pp('M-14-136Q-16-150-6-146Q0-156 6-146Q16-150 14-136Q0-130-14-136Z','#d8432b')+pp('M-8-110L0-98L8-110Q0-114-8-110Z','#f0a03c')+pp('M-5-98Q0-84 5-98Z','#d8432b')+pp(E(-12,-116,4),'#40241f')+pp(E(12,-116,4),'#40241f')+pp(E(-11,-117.500,1.3),'#fff')+pp(E(13,-117.500,1.3),'#fff'),
+ chick:()=>pp('M-6 5V-4M6 5V-4','#e08a2b',4)+pp('M-22-14Q-26-24-20-30Q-12-26-8-30Q-10-44 6-44Q22-42 19-26Q24-6 2-3Q-18-2-22-14Z','#ffd34f')+pp('M-13-16Q-2-22 5-14Q0-7-9-9Z','#f0b23a')+pp('M19-32L28-28L19-24Z','#e8752b')+pp(E(11,-32,2.6),'#40241f')});
 const NO=(x,y)=>`<g transform="translate(${x} ${y})">${pp(E(0,0,16),'#fff8e6')+pp(E(0,0,13.5),'#d8432b')+pp('M-6-6L6 6M6-6L-6 6','#fff8e6',4.6)}</g>`;
 const HEART=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})">${pp('M0 14Q-17 2-14-8Q-8-16 0-7Q8-16 14-8Q17 2 0 14Z','#d8432b')}</g>`;
 const PP=(k,x,y,s,m)=>`<g transform="translate(${x} ${y}) scale(${s})">${m=='pray'?person(k,'ok','pray'):person(k,m)}</g>`;
@@ -228,7 +235,7 @@ F['p-almb-lie']=()=>{const p=P.almb;return pp('M-13-9H9Q21-9 23 0Q22 4 12 4H-13Z
  +pp('M20-198Q19-207 9-206Q0-205-1-194Q-4-180-10-170Q-24-176-25-194Q-25-220 0-222Q20-222 22-204Z',p.hair)+pp(E(-4,-187,4.4,6),SK)
  +pp('M-4-146Q-9-122 2-104L15-112',p.robe,15)+pp(E(19,-115,7.5),SK)
  +'<path d="M8-190Q12-186.500 16.500-189.500" fill="none" stroke="#40241f" stroke-width="2.400" stroke-linecap="round"/><path d="M9-198Q13-200 17-198" fill="none" stroke="#40241f" stroke-width="1.700" stroke-linecap="round"/><path d="M15-174Q18-175 20-174.500" fill="none" stroke="#8c3a30" stroke-width="2" stroke-linecap="round"/><ellipse cx="9" cy="-180" rx="4" ry="3" fill="#ea6a55" opacity=".35"/>'};
-for(const k of['nepb','enos','almo','folb','fola','folc','lamf','moro','almb'])F[`p-${k}-pray`]=()=>person(k,'ok','pray');
+F['p-jesu-open']=()=>person('jesu','open');for(const k of['jesu','nepc','nepb','enos','almo','folb','fola','folc','lamf','moro','almb'])F[`p-${k}-pray`]=()=>person(k,'ok','pray');
 for(const k in P)for(const m of['ok','sad','joy'])F[`p-${k}-${m}`]=()=>person(k,m);
 SHIP.forEach((p,i)=>F['ship-'+i]=()=>pp(...p));HUT.forEach((f,i)=>F['hut-'+i]=f);TEMPLE.forEach((f,i)=>F['temple-'+i]=f);
 for(const m of['ok','joy'])F[`p-neph-bow${m}`]=()=>person('neph',m,'bow');
