@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-rESViDmlOPaOPfmYEvVFp+a+UY2w+T+u6gxCkAiw3FM='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-LVzftnj9C7AfaRy37W3D98/JfYuxiAIVwVzhjt9BfxQ='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>モルモン書物語</title>
 <meta name="description" content="モルモン書物語。モルモン書のニーファイ第一書からヒラマン書までの中から選んだ35の話を、切り絵の絵と音声の読み聞かせで遊ぶ子供向けブラウザゲーム。真鍮の版、命の木、リアホナ、折れた弓、船造り、約束の地への航海、神殿、キリストの道、オリーブの木、エノスの祈り、ジェロム、オムナイ、ゼラヘムラの民、モルモンの言葉、ベニヤミン王、アンモン、アビナダイ、モルモンの泉、リムハイの民、アルマの民、息子アルマ、アミュレク、ラモーナイ王、アロン、武器を埋めた民、信仰の種、ヒラマン、自由の旗、若い兵士たち、セメントの家、岩の土台、牢の中の光、庭の塔、雨の祈り、新しい星、サムエル。迷路、パズル、山登り、航海、神経衰弱、クイズつき。聖典学習ゲーム、絵本ゲーム。">
@@ -223,9 +223,9 @@ const cv=$('cv'),cx=cv.getContext('2d'),ptr={on:false,x:0,y:0,tap:null,key:false
 const pic=n=>{if(!pics[n]){pics[n]=new Image();pics[n].src=`art/${n}.webp`}return pics[n]};
 function spr(n,x,y,s=1,o={}){const i=pic(n),b=box(n);if(!i.complete||!i.naturalWidth)return;cx.save();cx.translate(x,y);if(o.rot)cx.rotate(o.rot);if(o.alpha!=null)cx.globalAlpha=o.alpha;cx.scale(o.flip?-s:s,s);cx.drawImage(i,b[0],b[1],b[2],b[3]);cx.restore()}
 const at=e=>{const r=cv.getBoundingClientRect();ptr.x=e.clientX-r.left;ptr.y=e.clientY-r.top};
-cv.addEventListener('pointerdown',e=>{ptr.on=true;at(e);ptr.tap={x:ptr.x,y:ptr.y};try{cv.setPointerCapture(e.pointerId)}catch(_){}});
-cv.addEventListener('pointermove',e=>{if(ptr.on)at(e)});
-for(const k of['pointerup','pointercancel','lostpointercapture'])cv.addEventListener(k,()=>{ptr.on=false});
+let pid=null;cv.addEventListener('pointerdown',e=>{pid=e.pointerId;ptr.on=true;at(e);ptr.tap={x:ptr.x,y:ptr.y};try{cv.setPointerCapture(e.pointerId)}catch(_){}});
+cv.addEventListener('pointermove',e=>{if(ptr.on&&e.pointerId==pid)at(e)});
+for(const k of['pointerup','pointercancel','lostpointercapture'])cv.addEventListener(k,e=>{if(e.pointerId==pid)ptr.on=false});
 addEventListener('keydown',e=>{if(!cv.hidden&&e.key.startsWith('Arrow')&&!$('dlg').open){held.add(e.key);e.preventDefault()}});
 cv.addEventListener('keydown',e=>{if(e.key==' '||e.key=='Enter'){e.preventDefault();if(!e.repeat)ptr.key=true}});
 addEventListener('keyup',e=>held.delete(e.key));addEventListener('blur',()=>{held.clear();ptr.on=false});
@@ -1765,11 +1765,12 @@ const turned=()=>{ptr.on=false;scrollTo(0,0);document.documentElement.scrollTop=
 for(const n of['resize','orientationchange'])addEventListener(n,()=>{turned();setTimeout(turned,350)});
 // ゆびの タップ。すこし すべっても、ほかの ゆびが さわっていても、ボタンが はたらくようにする
 const TAP='button,#scene [data-a],#zs [data-z]',tps=new Map();let tapAt=-1e9;
-const scr=()=>['panel','text','dlg','zs','zi'].reduce((s,i)=>s+$(i).scrollTop,0);
+const scr=b=>['panel','text','dlg','zs','zi'].reduce((s,i)=>s+($(i).contains(b)?$(i).scrollTop:0),0);
 const under=(x,y)=>{const e=document.elementFromPoint(x,y);return e&&e.closest(TAP)};
-document.addEventListener('touchstart',e=>{for(const t of e.changedTouches){const b=t.target.closest?.(TAP)||(t.target==cv?null:under(t.clientX,t.clientY));if(b){tps.set(t.identifier,{b,a:b.dataset.a,x:t.clientX,y:t.clientY,s:scr(),r:run});b.classList.add('down')}}},{passive:true});
+document.addEventListener('touchstart',e=>{for(const t of e.changedTouches){const b=t.target.closest?.(TAP)||(t.target==cv?null:under(t.clientX,t.clientY));if(b){tps.set(t.identifier,{b,a:b.dataset.a,x:t.clientX,y:t.clientY,s:scr(b),r:run});b.classList.add('down')}}},{passive:true});
 document.addEventListener('touchend',e=>{for(const t of e.changedTouches){const p=tps.get(t.identifier);if(!p)continue;tps.delete(t.identifier);p.b.classList.remove('down');
-  if(Math.hypot(t.clientX-p.x,t.clientY-p.y)>40||Math.abs(scr()-p.s)>6)continue;
+  const q=(p.b.isConnected?p.b:p.a?svg.querySelector(`[data-a="${p.a}"]`)||p.b:p.b.id&&$(p.b.id)||p.b).getBoundingClientRect(),over=t.clientX>q.left-14&&t.clientX<q.right+14&&t.clientY>q.top-14&&t.clientY<q.bottom+14;
+  if(Math.hypot(t.clientX-p.x,t.clientY-p.y)>40&&!over||Math.abs(scr(p.b)-p.s)>6)continue;
   if(e.cancelable)e.preventDefault();tapAt=performance.now();if(p.r!=run)continue;
   let b=p.b;if(!b.isConnected)b=p.a?svg.querySelector(`[data-a="${p.a}"]`):b.id&&$(b.id);
   if(b)b.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true}))}},{passive:false});
