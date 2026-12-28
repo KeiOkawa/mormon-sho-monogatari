@@ -69,7 +69,7 @@ button.down{filter:brightness(.86)}header,body:not(.home) #row{touch-action:none
 /* じんぶつの ず */
 .zc{background:#e4e8f6}#zv{flex:1;min-height:0;display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr)}#zt{display:flex;gap:8px;padding:8px max(10px,calc(50vw - 370px));background:var(--sand)}#zt button{flex:1 1 0;padding:0 6px;white-space:nowrap}
 #zs,#zi{overflow-y:auto;overscroll-behavior:none;touch-action:pan-y}#zs{background:var(--paper);padding:8px max(4px,calc(50vw - 340px)) 14px}#zs h2{margin:0 10px;font-size:22px;line-height:1.35}#zs svg{display:block;width:100%;height:auto}#zs text{font-weight:900;text-anchor:middle;fill:#2d1b3d}#zs .lb text{fill:inherit}#zs .nm{stroke:var(--paper);stroke-width:5;paint-order:stroke}
-#zs [data-z]{cursor:pointer}#zs [data-z]:focus{outline:none}.ln{fill:none;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}.ln.on{stroke-width:11}.hit{fill:none}#zs .hit{stroke:transparent;stroke-width:38}#zs .hit:focus-visible{stroke:#d9432b55}.lb rect{fill:var(--paper);stroke-width:2.5}.lb.on rect{fill:#ffe08a}.zn.on .ring,.zn:focus-visible .ring{stroke:#d9432b;stroke-width:8}#zs .down{filter:none}
+#zs [data-z]{cursor:pointer}#zs [data-z]:focus{outline:none}#zs .ln{fill:none;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}#zs .ln.on{stroke-width:11}#zs .hit{fill:none;stroke:transparent;stroke-width:38}#zs .hit:focus-visible{stroke:#d9432b55}#zs .lb rect{fill:var(--paper);stroke-width:2.5}#zs .lb.on rect{fill:#ffe08a}#zs .zn.on .ring,#zs .zn:focus-visible .ring{stroke:#d9432b;stroke-width:8}#zs .down{filter:none}
 .key{display:flex;flex-wrap:wrap;gap:2px 16px;margin:6px 10px 0;font-size:14px}.key span{display:flex;align-items:center;gap:6px}.key i{width:30px;border-top:5px solid}
 #zi{background:#fffdf6;border-top:4px solid var(--sea);padding:10px max(14px,calc(50vw - 366px)) 12px;min-height:128px;max-height:46vh;display:flex;gap:6px 14px;align-items:center;flex-wrap:wrap}#zi .av{width:84px;height:84px;border-radius:50%;background:#ffe3a6;flex:none}#zi .tx{flex:1 1 200px}#zi b{font-size:20px;line-height:1.35;display:block}#zi p{margin:0;font-size:17px;line-height:1.5}#zi small{display:block}.zb{display:flex;gap:8px;flex-wrap:wrap}
 @media(max-width:700px){#zi{padding:8px 12px 10px;min-height:176px;gap:6px 10px}#zi .av{width:58px;height:58px}#zi b{font-size:17px}#zi p{font-size:15.5px;line-height:1.45}#zi .tx{flex:1 1 180px}.zb{flex:1 1 100%}.zb button{flex:1 1 0;padding:0 8px;min-height:46px;font-size:16px;white-space:nowrap}}
@@ -122,7 +122,7 @@ button.down{filter:brightness(.86)}header,body:not(.home) #row{touch-action:none
 <div class="rs" id="ask" role="group" aria-labelledby="askt" hidden><p id="askt">本当にリセットしますか？ 消した記録は元に戻せません。</p><button class="sub" id="keepit">やめる</button><button id="wipe">リセットする</button></div>
 <p id="wiped" role="status"></p>
 <button class="go" id="close">とじる</button>
-<p id="ver">バージョン 1（2026年12月28日）</p>
+<p id="ver">バージョン 2（2026年12月28日）</p>
 </dialog>
 <script>
 {
