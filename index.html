@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-GR81FTYBKKwWE1xM8SdYXXDLfjslyHWFeidiOZTRP9k='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-HwxD3OYMxMe8xkwRj9pTypg+4L02hetmATlvgTCHa78='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>モルモン書物語</title>
 <meta name="description" content="モルモン書物語。モルモン書のニーファイ第一書から第四ニーファイまでの中から選んだ43の話を、切り絵の絵と音声の読み聞かせで遊ぶ子供向けブラウザゲーム。真鍮の版、命の木、リアホナ、折れた弓、船造り、約束の地への航海、神殿、キリストの道、オリーブの木、エノスの祈り、ジェロム、オムナイ、ゼラヘムラの民、モルモンの言葉、ベニヤミン王、アンモン、アビナダイ、モルモンの泉、リムハイの民、アルマの民、息子アルマ、アミュレク、ラモーナイ王、アロン、武器を埋めた民、信仰の種、ヒラマン、自由の旗、若い兵士たち、セメントの家、岩の土台、牢の中の光、庭の塔、雨の祈り、新しい星、サムエル、暗くならない夜、暗やみの中の声、イエス・キリストの訪れ、山上の説教と同じ教え、子供たちの祝福、パンとぶどう酒、書いていない言葉、分け合う人々。迷路、パズル、山登り、航海、神経衰弱、クイズつき。聖典学習ゲーム、絵本ゲーム。">
@@ -128,7 +128,7 @@ button.down{filter:brightness(.86)}header,body:not(.home) #row{touch-action:none
 <div class="rs" id="ask" role="group" aria-labelledby="askt" hidden><p id="askt">本当にリセットしますか？ 消した記録は元に戻せません。</p><button class="sub" id="keepit">やめる</button><button id="wipe">リセットする</button></div>
 <p id="wiped" role="status"></p>
 <button class="go" id="close">とじる</button>
-<p id="ver">バージョン 12（2026年12月31日）</p>
+<p id="ver">バージョン 13（2027年1月1日）</p>
 </dialog>
 <script>
 {
@@ -1347,11 +1347,11 @@ function pan(){
 function kakitasu(){
   const hard=!!save.lv,R=seed(),ed=edger(),ALL={yoru:['あかるい よる',['よるに なっても','くらく なりません']],hoshi:['あたらしい ほし',['あたらしい ほしが','ひとつ でます']],kami:['かみなり',['かみなりが なり、','いなずまが ひかります']],yami:['くらやみ',['みっかの あいだ、','ひかりが ありません']],iki:['いきかえった ひと',['おおくの ひとが','いきかえって あらわれます']]};
   ['hut-all','p-samu-ok','p-samu-joy','p-jesu-open','p-nepc-ok','p-nepc-joy','p-folc-joy','p-zora-joy','p-gide-joy','plates'].forEach(pic);
-  const SG=hard?['yoru','hoshi','kami','yami']:['yoru','yami'],Q=[...mixed(SG,R),'iki'],F=[...mixed(SG,R),'iki'],NX=10,NY=8,cell=Array(NX*NY).fill(0);let i=0,on={},wait=0,no=-1,nt=0,bad=0,idle=0,cur=-1,ph=0,zt=0,end=0,lx=null,told=0,key=0;
+  const SG=hard?['yoru','hoshi','kami','yami']:['yoru','yami'],Q=[...mixed(SG,R),'iki'],F=[...mixed(SG,R),'iki'],NX=14,NY=11,cell=Array(NX*NY).fill(0);let i=0,on={},wait=0,no=-1,nt=0,bad=0,idle=0,cur=-1,ph=0,zt=0,end=0,lx=null,told=0,key=0;
   // ばしょ：きろくの わく と、ことばの カード
   const lay=(w,h)=>{const land=w>h*1.15,P=land?{x:8,y:46,w:w*.62-8,h:h-54}:{x:8,y:50,w:w-16,h:h*.64-50},C=land?{x:w*.64,y:46,w:w*.36-8,h:h-54}:{x:8,y:h*.66,w:w-16,h:h*.34-8},n=F.length,gap=10,sz=c=>{const r=Math.ceil(n/c);return Math.min((P.w-24-(c-1)*gap)/c,((P.h-20-(r-1)*gap)/r)/.94,190)},cs=[2,3,4,5].filter(c=>c<=n).reduce((a,b)=>sz(b)>sz(a)+2?b:a),fw=sz(cs),fh=fw*.94,rows=Math.ceil(n/cs);
     const at=j=>{const r=Math.floor(j/cs),m=Math.min(cs,n-r*cs);return[P.x+P.w/2+(j%cs-(m-1)/2)*(fw+gap),P.y+P.h/2+(r-(rows-1)/2)*(fh+gap)]},bw=Math.min(P.w-20,(P.h-16)/.8),B={w:bw,h:bw*.8,x:P.x+P.w/2,y:P.y+P.h/2};return{land,P,C,fw,fh,at,B}};
-  const cen=(o,c)=>[o.B.x+((c%NX+.5)/NX-.5)*o.B.w,o.B.y+((Math.floor(c/NX)+.5)/NY-.5)*o.B.h],rad=()=>hard?.1:.15,NEED=hard?.8:.6,part=()=>cell.reduce((a,b)=>a+b,0)/cell.length;
+  const cen=(o,c)=>[o.B.x+((c%NX+.5)/NX-.5)*o.B.w,o.B.y+((Math.floor(c/NX)+.5)/NY-.5)*o.B.h],rad=()=>hard?.062:.095,NEED=hard?.9:.8,part=()=>cell.reduce((a,b)=>a+b,0)/cell.length;
   const rub=(o,x,y)=>{let hit=0;for(let c=0;c<cell.length;c++)if(!cell[c]){const[a,b]=cen(o,c);if(Math.hypot(a-x,b-y)<rad()*o.B.w){cell[c]=1;hit=1}}if(hit){idle=0;if(key++%6==0)tap()}};
   const put=j=>{if(wait||on[F[j]])return;idle=0;cur=-1;
     if(F[j]==Q[i]){if(F[j]=='iki'){ph=1;zt=G.t;lx=null;good();note('ここに、まだ かいて いなかったね。ゆびで こすって、きろくに かこう！')}else{on[F[j]]=1;wait=G.t+1.1;good()}}
@@ -1371,7 +1371,7 @@ function kakitasu(){
       if(t)for(let j=0;j<F.length;j++){const[x,y]=o.at(j);if(Math.abs(t.x-x)<o.fw/2+5&&Math.abs(t.y-y)<o.fh/2+5){put(j);break}}
       const[ax,ay]=ed();if(ax||ay)cur=cur<0?0:(cur+(ax+ay>0?1:-1)+F.length)%F.length;if(ptr.key){ptr.key=false;cur<0?cur=0:put(cur)}return}
     if(G.t-zt<.5){ptr.key=false;return}
-    if(ptr.key){ptr.key=false;for(let q=0;q<4;q++){const c=cell.indexOf(0);if(c>=0)rub(o,...cen(o,c))}}
+    if(ptr.key){ptr.key=false;for(let q=0;q<6;q++){const c=cell.indexOf(0);if(c>=0)rub(o,...cen(o,c))}}
     if(t){lx=[t.x,t.y];rub(o,...lx)}if(ptr.on){const a=lx||[ptr.x,ptr.y],d=Math.hypot(ptr.x-a[0],ptr.y-a[1]),n=Math.ceil(d/12);for(let q=1;q<=n;q++)rub(o,a[0]+(ptr.x-a[0])*q/n,a[1]+(ptr.y-a[1])*q/n);lx=[ptr.x,ptr.y]}else lx=null;
     if(part()>=NEED){cell.fill(1);end=G.t+3;yay()}else if(idle>9&&told<3){told++;idle=0;note('きいろい はんの うえを、ゆびで たくさん こすってね。えが でて くるよ。')}
   },draw(w,h){const o=lay(w,h),k=Math.min(w,h)/600,{P,C,B}=o,hint=!ph&&!wait&&idle>(hard?12:5);vista(w,h,h*.4,Math.max(.4,k),'dawn');
