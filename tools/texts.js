@@ -3,7 +3,7 @@ const fs=require('fs'),path=require('path'),vm=require('vm');
 module.exports=()=>{
   const html=fs.readFileSync(path.join(__dirname,'..','index.html'),'utf8');
   let js=html.slice(html.lastIndexOf('<script>')+8,html.lastIndexOf('</script>'));
-  js=js.slice(0,js.lastIndexOf('}'))+';globalThis.OUT=[S,END,CARD,TEN,PHASE,KOTOBA,zuTexts(),YOMU]}';
+  js=js.slice(0,js.lastIndexOf('}'))+';globalThis.OUT=[S,END,CARD,TEN,PHASE,KOTOBA,zuTexts(),[...YOMU,...Object.values(HTX),HOUT]]}';
   const any=new Proxy(function(){},{get:(t,k)=>k===Symbol.toPrimitive?()=>'':any,set:()=>true,apply:()=>any,construct:()=>any});
   const c={document:any,window:{},matchMedia:()=>({matches:true}),localStorage:{getItem:()=>null,setItem(){}},performance,requestAnimationFrame(){},speechSynthesis:any,Audio:any,Image:any,addEventListener(){},console};
   vm.createContext(c);vm.runInContext(js,c);

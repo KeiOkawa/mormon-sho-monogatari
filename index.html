@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-tcfebXEh88ExoTIjAkGyzYYx7B//VSDTYA9WSwmMgkc='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-gMa64cn+Mb79lUQlhdAr7n+eAKbEfTOjO2+GKNUB1IM='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>モルモン書物語</title>
 <meta name="description" content="モルモン書物語。モルモン書のニーファイ第一書からモロナイ書までの中から選んだ53の話を、切り絵の絵と音声の読み聞かせで遊ぶ子供向けブラウザゲーム。真鍮の版、命の木、リアホナ、折れた弓、船造り、約束の地への航海、神殿、キリストの道、オリーブの木、エノスの祈り、ジェロム、オムナイ、ゼラヘムラの民、モルモンの言葉、ベニヤミン王、アンモン、アビナダイ、モルモンの泉、リムハイの民、アルマの民、息子アルマ、アミュレク、ラモーナイ王、アロン、武器を埋めた民、信仰の種、ヒラマン、自由の旗、若い兵士たち、セメントの家、岩の土台、牢の中の光、庭の塔、雨の祈り、新しい星、サムエル、暗くならない夜、暗やみの中の声、イエス・キリストの訪れ、山上の説教と同じ教え、子供たちの祝福、パンとぶどう酒、書いていない言葉、分け合う人々、少年モルモン、モルモンの祈り、独りになったモロナイ、ヤレドの兄弟、光る石、海を渡る船、エテルと信仰、名前を覚える教会、良いことの見分け方、モロナイの約束。迷路、パズル、山登り、航海、神経衰弱、クイズつき。聖典学習ゲーム、絵本ゲーム。">
@@ -59,6 +59,7 @@ dialog h2{margin:0 0 8px;font-size:22px}dialog h3{margin:16px 0 4px;font-size:17
 .kr{display:flex;gap:10px;align-items:flex-start;background:#fff;border-left:10px solid var(--c);border-radius:12px;padding:10px;margin:8px 0;box-shadow:0 1px 0 #e0cb98}.kr img{width:50px;height:62px;object-fit:contain;flex:none}.kf{width:46px;height:46px;border-radius:50%;background:var(--c);color:#fff;font-style:normal;font-weight:900;font-size:21px;display:flex;align-items:center;justify-content:center;flex:none}.kr>div{flex:1;min-width:0}.kr b{font-size:20px;margin-right:8px}.ka{display:block;font-weight:900;font-size:17px;color:#5b4a68}.kk{display:inline-block;font-size:14px;font-weight:700;background:#fde6b0;border-radius:9px;padding:0 9px;line-height:1.8}.kk.m{background:#dfe4f5}.kr ul{margin:8px 0 2px;padding-left:1.2em;font-size:15.5px;line-height:1.7}
 .kq{padding:8px;text-align:center;border-top:2px solid #f3dfb4;display:flex;gap:10px;justify-content:center}.kq button{background:#2d1b3d;color:#fff8e6;min-width:130px;min-height:48px;border-radius:24px;font-size:17px;font-weight:700}#kr{background:#ffe08a;color:#2d1b3d}#kr[hidden]{display:none}
 #od button{background:#14787f;color:#fff}#od .sub{background:#ecdcb8;color:#2d1b3d}#unof{flex:1 1 100%;margin:4px 0 -6px}
+.hb{background:#ffe08a;font-weight:900;box-shadow:inset 0 0 0 2px #d99a2b}#hl{display:block;color:#a3301c;font-size:14px;line-height:1.5}@media(max-width:560px) and (orientation:portrait){#row.gm{gap:6px}#row.gm #ref{flex:1 1 100%;line-height:1.3}#row.gm button{flex:1 1 auto;padding-left:6px;padding-right:6px;font-size:15px;white-space:nowrap}}@media(max-height:520px) and (orientation:landscape){body:not(.home) #row.gm button{flex:1 1 40%}}@media(max-width:350px) and (orientation:portrait){#row.gm{gap:4px}#row.gm button{font-size:13px;padding-left:3px;padding-right:3px}}
 #opill{position:absolute;left:6px;top:6px;margin:0;background:#fff8e6e6;color:#2d1b3d;border-radius:12px;padding:1px 9px;font-size:12px;line-height:1.6;pointer-events:none}body:not(.home) #opill{display:none}#opill[hidden]{display:none}
 #ver{margin:14px 0 0;text-align:center;font-size:14px}
 dialog::backdrop{background:#2d1b3dbb}
@@ -199,7 +200,7 @@ from{opacity:0}}
 <p>「さがす」では、名前の一部から人を探せます。何も入れないと、名前の一覧が出ます。一覧には、図にかいていない昔の預言者なども載せています。</p>
 <p>「もっと くわしく」を押すと、その人がどんな人で、何をしたのかをまとめた、大人向けの紹介が開きます（読み上げはありません）。モルモン書の本文に書かれていることだけを短くまとめ、もとになった章と節を付けました。推測や、モルモン書の外の知識は入れていません。アビナダイの最期や戦いなど、お話では省いた出来事に触れている所もあります。記録の少ない人は、名前と立場だけのことがあります。名前の書かれていない人は「ラモーナイの妻」のように表しました。</p>
 <h3>あそびかた</h3>
-<p>「ちいさい こ」は選ぶものが少なく、赤い矢印のヒントが出ます。「しょうがくせい」は選ぶものとクイズが増え、それぞれのゲームも長く、少し難しくなります。難しいときは「とばす」で先へ進めます。矢印キーでも遊べます（選んだり決めたりするゲームでは、スペースキーも使います）。どの話からでも始められます。「よみあげ」を押すと、読み上げを止めたり出したりできます。</p>
+<p>「ちいさい こ」は選ぶものが少なく、赤い矢印のヒントが出ます。「しょうがくせい」は選ぶものとクイズが増え、それぞれのゲームも長く、少し難しくなります。難しいときは「ヒント」を押すと、次にさわる所を指の絵で示します。タイミングを合わせるゲームでは、しばらく動きがゆっくりになり、クイズでは違う答えが1つ消えます。ヒントは何度でも使えます。それでも難しいときは「とばす」で先へ進めます。矢印キーでも遊べます（選んだり決めたりするゲームでは、スペースキーも使います）。どの話からでも始められます。「よみあげ」を押すと、読み上げを止めたり出したりできます。</p>
 <h3>音声</h3>
 <p>VOICEVOX:No.7</p>
 <p>曲は、このゲームのために作ったものです。画面の上の「おんがく」で止めたり流したりできます。「おと」は、タップしたときなどの短い音です。</p>
@@ -211,7 +212,7 @@ from{opacity:0}}
 <div class="rs" id="ask" role="group" aria-labelledby="askt" hidden><p id="askt">本当にリセットしますか？ 消した記録は元に戻せません。</p><button class="sub" id="keepit">やめる</button><button id="wipe">リセットする</button></div>
 <p id="wiped" role="status"></p>
 <button class="go" id="close">とじる</button>
-<p id="ver">バージョン 23（2027年1月1日）</p>
+<p id="ver">バージョン 24（2027年1月1日）</p>
 </dialog>
 <script>
 {
@@ -338,7 +339,34 @@ let hold=0,wts='',holdAt=0,intro=0,poked=false,timed=false;
 const TIMED=new Set([parade,dash,needle,watari,oboeru,stars,hiyoko,carry]),HOLDS=new Set([parade,dash,needle,watari,oboeru,carry]);
 const readDone=()=>save.voice?!reading():performance.now()-holdAt>last.length*140;
 function waits(){const s=!hold?'':save.voice?'きいてね':'よんでね';if(s==wts)return;wts=s;$('wt').hidden=!s;$('wm').textContent=s}
+/* ---------- ヒント：ゲームが もって いる「つぎに さわる ところ」を、ゆびの えで しめす ---------- */
+const HKIND={walk:'go',climb:'go',maze:'go',rod:'go',sail:'go',flock:'go',carry:'go',roots:'go',fold:'go',gloom:'go',shower:'go',yoake:'go',banner:'go',stack:'time',prayer:'time',parade:'time',dash:'time',hide:'hold',ishi:'hold',watari:'hold',yard:'drag',fort:'drag',sagasu:'drag',wakeau:'drag',oboeru:'drag',junban:'drag',miwake:'drag',lanes:'drag',kakitasu:'drag',michi:'to',pan:'to',hachi:'path',tamamono:'path',bury:'rub'};
+const HTAP='ゆびの えの ところを、タップして みよう。',HDRAG='ゆびの えの とおりに、うごかして みよう。',HOUT='ちがう こたえを、ひとつ けしたよ。 のこった なかから えらんでね。',HTX={tap:HTAP,to:HTAP,drag:HDRAG,path:HDRAG,rub:HDRAG,go:'ゆびの えの ところを、おさえて みよう。',time:'ゆっくり うごくよ。 ひかった ときに、タップしてね。',hold:'ひかって いる あいだ、ゆびで おしてね。'};
+const HAND='M-8 8A8 8 0 0 1 8 8V30Q8 27 13 27Q19 27 19 32Q20 29 25 30Q30 31 30 36Q32 34 36 36Q39 38 39 43V58Q39 80 18 80H8Q-3 80-10 68L-22 50Q-25 44-20 41Q-15 39-8 47Z';
+let hk='',hT=0,hc=0,hn=0,hs=null,hlab='',hintV=1,handP=null;
+function hintOff(){hk='';hT=0;hs=null;hintV=1;delete cv.dataset.bot}
+function hintSay(t){$('hl')?.remove();$('text').insertAdjacentHTML('beforeend','<b id="hl">ヒント：'+t+'</b>');$('text').scrollTop=9999;say(t)}
+function hintOn(){const s=st>=0&&idx<steps().length&&steps()[idx];if(!s||g.fin||busy)return;
+  if(s.game){const n=s.game.name;hintOff();hk=HKIND[n]||'tap';hT=/time|hold|go/.test(hk)?10:7;hc=0;hn=n=='pairs'?1:n=='needle'?99:0;if(/time|hold/.test(hk)||n=='carry')hintV=.5;if(n=='lanes')cv.dataset.bot=1;tap();hintSay(hk=='drag'&&n=='kakitasu'&&cv.dataset.aim==cv.dataset.to?HTAP:HTX[hk]);cv.focus({preventScroll:true});return}
+  if(!s.act)return;tap();const els=[...svg.querySelectorAll('[data-a]')].filter(e=>!g.out?.[e.dataset.a]);let l;
+  if(s.quiz){const bad=els.filter(e=>+e.dataset.a[1]!=s.ok);if(bad.length>1){g.out={...g.out,[bad[Math.floor(Math.random()*bad.length)].dataset.a]:1};paint();hintSay(HOUT);return}l=els.filter(e=>+e.dataset.a[1]==s.ok)}
+  else l=els.filter(e=>s.key?s.key(e.dataset.a):!g[e.dataset.a]);
+  hintSay(HTAP);svg.querySelector('#hm')?.remove();const M=svg.getScreenCTM().inverse();svg.insertAdjacentHTML('beforeend','<g id="hm" class="no">'+l.map((e,i)=>{const r=(e.querySelector('.hit')||e).getBoundingClientRect(),x=(r.left+r.width/2)*M.a+M.e,y=(r.top+r.height/2)*M.d+M.f,R=Math.min(70,Math.max(26,r.width*M.a*.42));return '<g transform="translate('+x+' '+y+')"><circle class="pulse" r="'+R+'" fill="#ffe86b" fill-opacity=".35" stroke="#d9432b" stroke-width="7"/>'+(i?'':'<path d="'+HAND+'" transform="translate(6 8) rotate(-22)" fill="#ffe3c2" stroke="#2d1b3d" stroke-width="3.5"/>')+'</g>'}).join('')+'</g>')}
+function hand(x,y,w,h,s,up=0){handP||=new Path2D(HAND);cx.save();cx.translate(x,y);const a=y+84*s>h?(x<w/2?-2.5:2.5):x+52*s>w?.45:-.38;cx.rotate(a);cx.translate(0,up*s);cx.scale(s,s);cx.lineWidth=4;cx.lineJoin='round';cx.strokeStyle='#2d1b3d';cx.fillStyle='#ffe3c2';cx.stroke(handP);cx.fill(handP);cx.restore()}
+function hintDraw(w,h,dt){if(!hk)return;const D=cv.dataset,F=s=>{const p=(s||'').split(',').map(Number);return p.length==2&&p.every(Number.isFinite)&&(p[0]||p[1])?p:null},go=D.go!='0'||hk=='path'&&!ptr.on&&!!D.path,hot=go&&(hk!='hold'||D.hold==null||D.hold=='1'),one=/tap|drag|to|path/.test(hk);
+  hc+=dt;if(!hold&&!$('dlg').open&&(!one||go))hT-=dt;if(hT<=0||hc>45)return hintOff();
+  const a=F(D.aim),b=F(D.to),p=hk=='path'&&D.path?D.path.split(';').map(F).filter(Boolean):null;
+  if(one){if(go){const now=p?{p}:hk=='to'?{a:b}:hk=='drag'?{a,b:b||a}:{a},end=p?p.at(-1):now.a&&(now.b||now.a);if(!end)return;if(hs&&Math.hypot(end[0]-hs.end[0],end[1]-hs.end[1])>Math.min(w,h)*.06&&hs.w==w&&hs.h==h&&--hn<0)return hintOff();hs={...now,end,w,h}}else if(!ptr.on||!hs||!hs.b&&!hs.p)return}
+  const m=Math.min(w,h),R=Math.max(22,Math.min(46,m*.08)),z=Math.max(.72,Math.min(1.15,m/420)),u=calm?0:Math.sin(hc*6);cx.save();cx.globalAlpha=1;cx.setLineDash([]);cx.lineCap='round';cx.lineJoin='round';
+  const ring=(x,y,r,on)=>{cx.beginPath();cx.arc(x,y,r,0,7);if(on){cx.fillStyle='rgba(255,232,107,.4)';cx.fill()}cx.strokeStyle='#fff8e6';cx.lineWidth=9*z;cx.stroke();cx.strokeStyle=on?'#d9432b':'#8b7f95';cx.lineWidth=5*z;cx.stroke()},line=q=>{for(const[c,l]of[['#fff8e6',9],['#d9432b',5]]){cx.strokeStyle=c;cx.lineWidth=l*z;cx.setLineDash([2,13*z]);cx.beginPath();q.forEach(v=>cx.lineTo(...v));cx.stroke()}cx.setLineDash([])},run1=q=>{const L=q.slice(1).map((v,i)=>Math.hypot(v[0]-q[i][0],v[1]-q[i][1])),T=L.reduce((s,v)=>s+v,0)||1;let d=(calm?.5:Math.min(1,hc%2.2/1.7))*T,i=0;while(i<L.length-1&&d>L[i])d-=L[i++];const k=L[i]?d/L[i]:0;return[q[i][0]+(q[i+1][0]-q[i][0])*k,q[i][1]+(q[i+1][1]-q[i][1])*k]};
+  if(one){const q=hs.p||(hs.b&&Math.hypot(hs.a[0]-hs.b[0],hs.a[1]-hs.b[1])>8?[hs.a,hs.b]:null);if(q&&q.length>1){line(q);ring(...q.at(-1),R*.8,true);if(!ptr.on)hand(...run1(q),w,h,z)}else{ring(...hs.end,R+u*3,true);hand(...hs.end,w,h,z,8+u*6)}}
+  else if(a){const x=Math.max(R+4,Math.min(w-R-4,a[0])),y=Math.max(R+4,Math.min(h-R-4,a[1]));
+    if(hk=='go'){if(go){ring(x,y,R+u*3,true);if(!ptr.on)hand(x,y,w,h,z)}}
+    else if(hk=='rub'){if(go||D.ph=='2')hand(x+(calm?0:Math.sin(hc*7)*R*1.3),y,w,h,z)}
+    else{ring(x,y,R*(hot?1.15:1),hot);hand(x,y,w,h,z,hot?0:26);const t=hot?(hk=='time'?'いま！':'おして！'):hk=='hold'&&go&&ptr.on?'はなして':'';if(t){const f=Math.max(24,Math.min(40,m*.075)),W=t.length*f+24,ty=Math.max(f,y-R-f);slab(x,ty,W,f+14,14,hot?'#ffe08a':'#fff8e6','#d9432b');txt(t,x,ty+1,f,'#8c2f1f')}}}
+  cx.restore()}
 function play(make){
+  hintOff();for(const k of["aim","path","hold","ph"])delete cv.dataset[k];
   hold=TIMED.has(make)?1:0;timed=HOLDS.has(make);intro=2;poked=false;holdAt=performance.now();
   const id=run,G=make();let last=0;G.t=0;ptr.on=false;ptr.tap=null;taps.length=0;ptr.key=false;delete cv.dataset.to;delete cv.dataset.go;cv.focus({preventScroll:true});held.clear();
   const next=()=>{let used=false,r,q;const go=n=>{if(used)return;used=true;cancelAnimationFrame(r);clearTimeout(q);f(n)};r=requestAnimationFrame(go);if(!document.hidden)q=setTimeout(()=>go(performance.now()),150)};let said=false;
@@ -346,7 +374,7 @@ function play(make){
     // 1コマ つまずいても、ゲームを 止めない
     try{const w=cv.clientWidth,h=cv.clientHeight,d=Math.min(2,devicePixelRatio||1);
     if(w&&h){if(cv.width!=Math.round(w*d)||cv.height!=Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d)}
-      if(ptr.tap||ptr.on||ptr.key||held.size)poked=true;if($('dlg').open);else if(hold){const q=ptr.tap||ptr.key||held.size;if(!G.pre){const a=ptr.tap,b=ptr.key;ptr.tap=null;ptr.key=false;G.pre=1;G.step(0,w,h);ptr.tap=a;ptr.key=b}if(q||(hold==2?!reading():readDone()))hold=0;waits()}else{const m=Math.ceil(dt/.017)||1;for(let i=0;i<m&&!G.done&&!hold;i++){G.t+=dt/m;G.step(dt/m,w,h)}}cx.setTransform(d,0,0,d,0,0);G.draw(w,h)}}catch(e){if(!said){said=true;console.error(e)}}
+      if(ptr.tap||ptr.on||ptr.key||held.size)poked=true;if($('dlg').open);else if(hold){const q=ptr.tap||ptr.key||held.size;if(!G.pre){const a=ptr.tap,b=ptr.key;ptr.tap=null;ptr.key=false;G.pre=1;G.step(0,w,h);ptr.tap=a;ptr.key=b}if(q||(hold==2?!reading():readDone()))hold=0;waits()}else{const m=Math.ceil(dt/.017)||1;for(let i=0;i<m&&!G.done&&!hold;i++){G.t+=dt*hintV/m;G.step(dt*hintV/m,w,h)}}cx.setTransform(d,0,0,d,0,0);G.draw(w,h);hintDraw(w,h,dt)}}catch(e){if(!said){said=true;console.error(e)}}
     if(G.done){finish();return}next()};
   next();
 }
@@ -1753,7 +1781,7 @@ const ICON={
  pray:(x,y)=>`<circle cx="${x}" cy="${y-6}" r="60" fill="#ffe9a6"/>`+person('neph',x,y+52,.6),temple:(x,y)=>im('temple-all',x,y+44,.38),ship:(x,y)=>im('ship-all',x,y+36,.36),city:(x,y)=>im('city',x,y+44,.26),broken:(x,y)=>broken(x,y,.6)};
 const dot=(x,y,c)=>`<path d="M${x} ${y-24}V${y-44}" stroke="#7a4a2c" stroke-width="6"/><circle cx="${x}" cy="${y+4}" r="35" fill="${c}"/><path d="M${x+2} ${y-36}q14-18 32-8q-12 16-32 8Z" fill="#5fa667"/>`;
 function pins(x,y,n){return Array.from({length:n},(_,i)=>`<path transform="translate(${x+(i-(n-1)/2)*42} ${y})" d="M0-46L14-16H5V40H-5V-16H-14Z" fill="${i?'#8f7a60':'#d9432b'}"/>`).join('')}
-const quiz=(v,q,ok,opts)=>({v,t:q+' '+opts.map(o=>o[1]).join('、')+'。 どれかな？',win:'せいかい！ よく おぼえて いたね。',quiz:1,
+const quiz=(v,q,ok,opts)=>({v,t:q+' '+opts.map(o=>o[1]).join('、')+'。 どれかな？',win:'せいかい！ よく おぼえて いたね。',quiz:1,ok,
  draw(){return land('day')+opts.map((o,i)=>{const x=108+i*192;return `<g data-a="q${i}" role="button" tabindex="0" aria-label="${o[1]}"><rect class="hit" x="${x-88}" y="180" width="176" height="236" rx="26" fill="${g.ok&&i==ok?'#ffe08a':'#fff8e6'}" stroke="#2d1b3d" stroke-width="5"/><g class="no">${ICON[o[0]](x,278)}</g>${label(x,390,o[1],o[1].length>9?16:o[1].length>7?19:o[1].length>6?23:28)}${g.ok&&i==ok?tick(x+72,190):''}</g>`}).join('')},
  act(a){if(+a[1]==ok){g.ok=1;good();return true}hmm();note('おしい！ もういちど かんがえて みよう。')}});
 
@@ -1788,7 +1816,7 @@ const OLD=[
   act(a){if(!g[a]){g[a]=1;tap()}if(ITEMS.every(i=>g[i[0]])){good();return true}}},
  {v:'12せつ',t:'かぞくは レーマンがわを わたり、あれのへ しゅっぱつ しました。',draw:()=>land('day')+`<path d="M-2200 545Q-600 500 300 535T2800 520V640Q900 600 300 640T-2200 640Z" fill="#2a8f94" class="pp"/><path d="M-60 575q30-12 60 0t60 0M330 600q30-12 60 0t60 0" fill="none" stroke="#cdf3ea" stroke-width="6" stroke-linecap="round"/>`+row(['lehi','sari','neph','sam','lama','lemu'],500,.85,'ok',55,98)+pack(300,500,.5)},
  {v:'13、16せつ',t:'リアホナの あかい はりを みてね。はりと おなじ ほうこうの まるを タップしよう。',win:'4にち たびを して、また てんまくを はりました。ここを シェザーと なづけました。',draw:drawMap,
-  act(a){const d=g.day||0;if(a[2]!='1'){hmm();note('あかい はりを もういちど みてみよう。 どっちを さして いるかな？');return}
+  key:a=>a.startsWith('go1'),act(a){const d=g.day||0;if(a[2]!='1'){hmm();note('あかい はりを もういちど みてみよう。 どっちを さして いるかな？');return}
    tap();glide(SPOT[d],SPOT[d+1],()=>{g.pos=null;g.day=d+1;good();if(g.day==4)finish();else{note(`${g.day}にちめが おわったよ。 つぎは どっちかな？ はりを みてね。`);paint()}})}},
  {v:'14〜16せつ',game:walk,t:'かぞくは また おなじ ほうがくへ たびを つづけました。リアホナの はりを たよりに、みどりの ゆたかな ところを たどろう！ いきたい ほうを ゆびで おさえてね。',win:'リアホナは、あれのの なかでも ゆたかな ところへ、みんなを みちびいて くれました。',
   draw:()=>land('day')+bush(80,480,1.3)+bush(520,470,1.4)+bush(300,440,1)+row(['lehi','neph','sari','sam','lama','lemu'],555,.9,'joy',55,98)+bush(20,580,1.1)+bush(590,585,1.2)},
@@ -1804,7 +1832,7 @@ const OLD=[
   act(){g.n=(g.n||0)+1;tap();if(g.n>=5){good();return true}}},
  {v:'23せつ',t:'つぎは やを つくります。まっすぐな えだは どれかな？',win:'まっすぐな えだで、やが 1ぽん できました。いしなげと いしも もちました。',
   draw(){const o=ORDER[save.lv],w=600/o.length;return land('day')+o.map((k,i)=>{const x=w*(i+.5);return `<g data-a="s${k}" role="button" tabindex="0" aria-label="${k==2?'まっすぐな えだ':'まがった えだ'}"><rect class="hit" x="${x-w/2+6}" y="130" width="${w-12}" height="350" rx="24" fill="${g.ok&&k==2?'#ffe08a':'#fff8e6'}" stroke="#2d1b3d" stroke-width="5"/><path d="M${x} 445${STICKS[k]}" fill="none" stroke="#8a5426" stroke-width="15" stroke-linecap="round"/>${g.ok&&k==2?`<path d="M${x} 146L${x+17} 180H${x-17}Z" fill="#66616e"/>`+tick(x+w/2-24,140):''}</g>`}).join('')},
-  act(a){if(a=='s2'){g.ok=1;good();return true}hmm();note('まがって いるね。 まっすぐな えだを さがそう。')}},
+  key:a=>a=='s2',act(a){if(a=='s2'){g.ok=1;good();return true}hmm();note('まがって いるね。 まっすぐな えだを さがそう。')}},
  {v:'23〜25せつ',t:'ニーファイは リーハイに たずねました。「どこへ いったら よいですか。」みんなは へりくだった こころに なり、リーハイは しゅに たずねました。',draw:()=>land('dawn')+tent(300,455,.9)+person('neph',165,555,1.35,'ok','bow')+person('lehi',430,555,1.35)},
  {v:'26〜29せつ',t:'しゅは「たまを みなさい」と いわれました。リアホナの はりは、しんこうと、ねっしんさと、よく きを つける こころに おうじて はたらきました。',draw:()=>land('dawn')+`<circle cx="300" cy="235" r="185" fill="#fff8e6"/>`+ball(300,225,150,20)+person('lehi',80,575,.85)+person('neph',520,575,.85)},
  {v:'30せつ',game:climb,t:'リアホナの はりを みながら、やまの いただきまで のぼろう！ ニーファイを ゆびで みぎや ひだりへ うごかして、いわから いわへ のぼってね。',win:'やまの いただきに つきました！',
@@ -1848,7 +1876,7 @@ OLD[0],OLD[1],
  {v:'17しょう 4〜5せつ',t:'かぞくは はちねんも あれのを たびして、うみの そばの ゆたかな ところに つきました。くだものと はちみつが たくさん あったので、バウンティフルと なづけました。',draw:()=>ocean()+`<path class="pp no" d="M-2200 505Q-300 480 300 512T2800 495V1800H-2200Z" fill="#8fbf72"/>`+bush(60,520,1.4)+bush(560,515,1.5)+row(['sari','lehi','neph','sam'],575,.95,'joy',150,95)+im('basket',500,580,.75)+im('honey',90,590,.7)},
  {v:'17しょう 8〜16せつ',t:'しゅは ニーファイに、ふねを つくるように めいじられました。まず、どうぐが いります。1、2、3の じゅんばんに タップしてね。',win:'ふいごで かぜを おくり、いしで ひを おこし、あらがねを とかして、どうぐが できました。',
   draw:()=>land('day')+hill+TOOL.map((n,i)=>{const x=110+i*190,on=(g.n||0)>i;return btn('t'+i,(i+1)+' '+TOOLN[i],im('tool-'+n,x,220,.95),x,220,80,(g.n||0)==i?'pulse':'')+label(x,334,TOOLN[i],26)+(on?tick(x+58,160):`<circle class="no" cx="${x-58}" cy="160" r="22" fill="#d9432b"/>`+label(x-58,170,i+1,28,'#fff'))}).join('')+person('neph',200,570,1.1,g.n>2?'joy':'ok')+(g.n>2?`<circle class="no" cx="380" cy="480" r="92" fill="#fff8e6"/>`+im('tool-kit',380,480,1.2):''),
-  act(a){if(+a[1]!=(g.n||0)){if(+a[1]>(g.n||0)){hmm();note('すうじの じゅんばんに タップしてね。')}return}g.n=(g.n||0)+1;tap();if(g.n==3){good();return true}}},
+  key:a=>+a[1]==(g.n||0),act(a){if(+a[1]!=(g.n||0)){if(+a[1]>(g.n||0)){hmm();note('すうじの じゅんばんに タップしてね。')}return}g.n=(g.n||0)+1;tap();if(g.n==3){good();return true}}},
  {v:'17しょう 17〜50せつ',t:'にいさんたちは「ふねなんて つくれない」と いって、てつだおうと しませんでした。ニーファイは「かみさまが めいじられる ことは、なんでも できます」と いいました。',draw:()=>ocean()+`<path class="pp no" d="M-2200 505Q-300 480 300 512T2800 495V1800H-2200Z" fill="#f4cb7c"/>`+person('neph',430,580,1.45)+row(['lama','lemu'],575,1.2,'sad',110,130)},
  {v:'18しょう 1〜4せつ',game:yard,t:'にいさんたちも いっしょに はたらく ことに なりました。しゅが しめして くださった とおりに、ふねを つくろう！ きの ぶひんを、おなじ かたちの ところへ ゆびで はこんでね。',win:'りっぱな ふねが できました！ にいさんたちも、しゅの まえに へりくだりました。',
   draw:()=>ocean()+im('ship-all',300,410,1.35)+`<path class="pp no" d="M-2200 530Q-300 505 300 535T2800 520V1800H-2200Z" fill="#f4cb7c"/>`+row(['lama','lemu','neph','sam','lehi','sari'],590,.8,'joy',60,96)},
@@ -1883,7 +1911,7 @@ OLD[0],OLD[1],
  {v:'31しょう 5〜10せつ',t:'イエス・キリストは みずで バプテスマを うけ、せいれいが はとの かたちで くだりました。イエスさまは おてほんを しめして、「わたしに したがいなさい」と いわれました。',draw:()=>land('dawn')+`<path class="pp no" d="M-2200 440Q-600 410 300 436T2800 425V1800H-2200Z" fill="#2a8f94"/><path class="no" d="M-60 500q30-12 60 0t60 0M330 520q30-12 60 0t60 0M120 565q30-12 60 0t60 0" fill="none" stroke="#cdf3ea" stroke-width="6" stroke-linecap="round"/><path class="no" d="M230 -40L370 -40L470 520H130Z" fill="#fff6d0" opacity=".45"/><ellipse class="no" cx="300" cy="510" rx="170" ry="30" fill="#fff6d0" opacity=".55"/>`+im('card-dove',300,240,2.4)},
  {v:'31しょう 13〜19せつ',t:'しんこう、くいあらため、バプテスマ、せいれい。この じゅんばんに タップして、せまい もんから みちに はいろう！',win:'せまい もんを とおって、えいえんの いのちへ つづく みちに はいりました。',
   draw:()=>land('dawn')+`<path class="no" d="M${GX.map(p=>p.join(' ')).join('L')}" fill="none" stroke="#fff0cf" stroke-width="26" stroke-linejoin="round" stroke-linecap="round"/>`+im('card-gate',520,120,1.5)+GATE.map(i=>{const[x,y]=GX[SPREAD[i]],on=(g.n||0)>i;return btn('s'+i,CARD[i][1],im('card-'+CARD[i][0],x,y-4,1.05),x,y,66,on||save.lv||(g.n||0)!=i?'':'pulse')+label(x,y+94,CARD[i][1],24)+(on?tick(x+48,y-48):'')}).join('')+person('folb',215,590,.8,(g.n||0)>3?'joy':'ok'),
-  act(a){const i=+a[1],n=g.n||0;if(i<n)return;if(i>n){hmm();note('じゅんばんは、しんこう、くいあらため、バプテスマ、せいれい だよ。');return}g.n=n+1;tap();if(g.n==4){good();return true}}},
+  key:a=>+a[1]==(g.n||0),act(a){const i=+a[1],n=g.n||0;if(i<n)return;if(i>n){hmm();note('じゅんばんは、しんこう、くいあらため、バプテスマ、せいれい だよ。');return}g.n=n+1;tap();if(g.n==4){good();return true}}},
  {v:'31しょう 19〜20せつ',game:pairs,t:'みちに はいったら、さいごまで つよく すすみます。おなじ えの カードを にまい みつけて、みちを すすもう！',win:'さいごまで すすみました！ かみさまは、えいえんの いのちを やくそくして くださって います。',
   draw:()=>land('dawn')+`<path class="pp no" d="M210 1200L286 330H314L390 1200Z" fill="#fff0cf"/><circle class="no" cx="300" cy="230" r="150" fill="#fff6d0" opacity=".6"/>`+im('card-hope',300,230,2.2)+row(['fola','folb','jose','jaco','folc'],575,1.05,'joy',75,112)},
  quiz('32しょう 3せつ','なにを すれば よいか、おしえて くれる ものは？',2,[['bow','ゆみ'],['tent','てんまく'],['plates','キリストの ことば']]),
@@ -2006,7 +2034,7 @@ S.push(
  {v:'11〜17せつ',t:'すると、しゅの てんしが あらわれました。こえは かみなりのようで、じめんが ゆれました。おとうさんや みんなの いのりが、かみさまに とどいたのです。',draw:()=>land('dawn')+glow(300,280,300,.75)+im('p-spir-ok',300,385,1.45)+`<path class="pp no" d="M150 400q-30-46 26-50q16-44 62-22q30-34 66-4q52-24 66 20q56 2 38 48q-128 26-258 8Z" fill="#fffaf0"/>`+`<path class="no" d="M-300 520L40 520L70 545L110 505L150 530M900 520L560 520L530 545L490 505L450 530" fill="none" stroke="#7a4a2c" stroke-width="8"/>`+row(['almb','folb'],592,1.05,'sad',110,100)+row(['zora','sam'],592,1.05,'sad',400,100)},
  {v:'19〜24せつ',t:'アルマは、はなす ことも、うごく ことも できなく なりました。おとうさんたちは だんじきして いのります。つきと たいようを、ひだりから じゅんばんに タップしよう。',win:'ふつか ふたばんの あと、アルマは たちあがりました。「わたしは くいあらためて、しゅに あがなわれました。」',
   draw(){const n=g.n||0;return land(n%2||n>3?'dawn':'night')+DAYS4.map((c,i)=>btn('d'+i,i%2?'たいよう':'つき',im(c,105+i*130,130,.92),105+i*130,130,56,n==i?'pulse':'')+(n>i?tick(145+i*130,88):'')).join('')+(n>3?glow(300,420,180,.6)+person('almb',300,585,1.5,'joy'):`<rect class="pp no" x="164" y="522" width="272" height="30" rx="14" fill="#a5527c"/><g class="no" transform="translate(424 502) rotate(-90)">${im('p-almb-lie',0,0,1.12)}</g>`)+person('almo',90,585,1.35,'ok',n>3?'':'pray').replace(/<ellipse[^>]*>/,'')+person('folb',510,585,1.3,'ok',n>3?'':'pray').replace(/<ellipse[^>]*>/,'')},
-  act(a){const i=+a[1],n=g.n||0;if(i<n)return;if(i>n){hmm();note('ひだりから じゅんばんに タップしてね。');return}g.n=n+1;tap();if(g.n==4){good();return true}}},
+  key:a=>+a[1]==(g.n||0),act(a){const i=+a[1],n=g.n||0;if(i<n)return;if(i>n){hmm();note('ひだりから じゅんばんに タップしてね。');return}g.n=n+1;tap();if(g.n==4){good();return true}}},
  {v:'32〜36せつ',game:tour,t:'アルマと なかまたちは、いままでの つぐないを する ために、くにじゅうを まわりました。みちを たどって、ぜんぶの まちを いっかいずつ まわろう！',win:'アルマたちは、たくさんの ひとに あがないぬしの ことを つたえました。',draw:()=>land('dawn')+im('hut-all',100,430,.85)+im('hut-all',300,415,.7)+im('hut-all',500,430,.85)+person('almb',300,575,1.45,'joy')+row(['folb','zora'],585,1.15,'joy',95,95)+row(['sam','fola'],585,1.15,'joy',415,95)},
  quiz('11せつ','むすこの アルマの まえに あらわれたのは？',1,[['noah','ノアおう'],['spir','しゅの てんし'],['sheep','ひつじ']]),
  {...quiz('34せつ','モーサヤおうの むすこたちは、なんにん いた？',0,[['q4','よにん'],['q10','じゅうにん'],['q40','よんじゅうにん']]),big:1}]});
@@ -2031,7 +2059,7 @@ S.splice(10,0,
 {k:19,name:'オムナイと はん',icon:'p-moss-ok',ref:'オムナイしょ 1しょう',steps:[
  {v:'1〜12せつ',t:'はんは、オムナイから つぎの ひとへ、また つぎの ひとへと うけつがれました。ひだりから じゅんばんに タップして、はんを わたそう。',win:'オムナイ、アメーロン、ケミシ、アビナドム、そして アマレカイ。はんは、たいせつに うけつがれました。',
   draw(){const n=g.n||0;return land('day')+PASS.map((k,i)=>{const x=68+i*116,on=n>i;return `<g data-a="p${i}" role="button" tabindex="0" aria-label="${['オムナイ','アメーロン','ケミシ','アビナドム','アマレカイ'][i]}"><rect class="hit" x="${x-54}" y="285" width="108" height="300" rx="24" fill="#fff8e6" fill-opacity="${on?0:n==i?.6:.22}" ${n==i?'stroke="#d9432b" stroke-width="5"':''}/>${person(k,x,560,1.08,on?'joy':'ok')}</g>`+label(x,612-24,['オムナイ','アメーロン','ケミシ','アビナドム','アマレカイ'][i],19)}).join('')+(n?im('plates',68+(n-1)*116,250,.72):im('plates',68,190,.72))+[0,1,2,3].map(i=>`<path class="no" d="M${100+i*116} 250h48m-14-11l14 11l-14 11" fill="none" stroke="#d9432b" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" opacity="${n==i+1?1:.25}"/>`).join('')},
-  act(a){const i=+a[1],n=g.n||0;if(i<n)return;if(i>n){hmm();note('ひだりから じゅんばんに タップしてね。');return}g.n=n+1;tap();if(g.n==5){good();return true}}},
+  key:a=>+a[1]==(g.n||0),act(a){const i=+a[1],n=g.n||0;if(i<n)return;if(i>n){hmm();note('ひだりから じゅんばんに タップしてね。');return}g.n=n+1;tap();if(g.n==5){good();return true}}},
  {v:'12〜13せつ',t:'アマレカイは、モーサヤと いう ひとの ことを かきました。しゅは モーサヤに、ニーファイの ちを でるように いわれました。しゅの こえに したがう ひとたちも、いっしょに あれのへ でかけました。',draw:()=>land('night')+im('hut-all',90,430,.85)+tent(520,430,.6)+row(['fola','folc'],590,1.15,'ok',95,110)+person('moss',330,580,1.45)+person('folb',470,588,1.15)+pack(545,592,.9)},
  {v:'13〜14せつ',t:'かみさまの ちからに みちびかれて、ゼラヘムラの ちに つきました。そこに すむ ひとたちは、おおよろこび！ モーサヤたちが、しんちゅうの はんを もって いたからです。',draw:()=>land('dawn')+im('hut-all',480,430,.95)+im('hut-all',350,415,.65)+person('moss',185,580,1.45,'joy')+person('fola',70,588,1.1,'joy')+glow(300,500,90,.5)+im('plates',300,505,1)+person('zara',415,580,1.4,'joy')+person('folc',525,588,1.15,'joy')},
  {v:'17〜18せつ',game:words,t:'ゼラヘムラの たみは、ことばが かわって いて、はなしが わかりませんでした。えを みて、もじを じゅんばんに えらんで、ことばを おしえよう！',win:'おたがいの ことばが、わかるように なりました。ゼラヘムラは、おぼえて いた せんぞの ことを はなして くれました。',draw:()=>land('day')+im('hut-all',100,430,.85)+im('hut-all',500,430,.85)+person('moss',200,580,1.45,'joy')+person('zara',400,580,1.45,'joy')+bub(300,190,84,im('card-note',300,192,1.25))+row(['fola'],592,1.05,'joy',70)+row(['folb'],592,1.05,'joy',530)},
@@ -2477,7 +2505,7 @@ function paint(){
   else if(idx>=steps().length&&END[S[st].k][2])h=END[S[st].k][2]();
   else if(idx>=steps().length)h=land('day')+tent(300,430,1.1)+row(['lama','lehi','sari','sam','lemu'],520,.9,'joy',70,115)+person('neph',220,585,1.05,'joy')+ball(380,530,48);
   else h=steps()[idx].draw();
-  svg.innerHTML=DEFS+h;
+  svg.innerHTML=DEFS+h;if(st>=0&&g.out&&!g.fin)for(const a in g.out)svg.querySelector('[data-a="'+a+'"]')?.setAttribute('visibility','hidden');
 }
 let last='';
 const B=(id,t,c)=>`<button id="${id}" class="${c}">${t}</button>`;
@@ -2556,7 +2584,7 @@ function zdraw(){const l=zu==ZF.length;ZU.load(l?0:zu);if(l){last='';ZU.find(1)}
 
 function note(t){if(intro==2)intro=1;else if(intro==1&&!cv.hidden&&!poked&&reading())return;last=t;$('text').textContent=t;say(t);if(timed&&!hold&&!quiet&&!cv.hidden&&!t.startsWith('しゅが つよくして'))hold=2}
 function buttons(next){
-  $('text').scrollTop=0;$('row').innerHTML=`<span id="ref">${steps()[idx]?.ref||idx>=steps().length&&END[S[st].k][3]||S[st].ref} ${idx<steps().length?steps()[idx].v:END[S[st].k][1]}</span>`+(idx?B('back','もどる','sub'):B('list','おはなしを えらぶ','sub'))+B('again','もういちど きく','sub')+(next?B('next','つぎへ','go'):'');
+  $('text').scrollTop=0;$('row').classList.remove('gm');$('row').innerHTML=`<span id="ref">${steps()[idx]?.ref||idx>=steps().length&&END[S[st].k][3]||S[st].ref} ${idx<steps().length?steps()[idx].v:END[S[st].k][1]}</span>`+(idx?B('back','もどる','sub'):B('list','おはなしを えらぶ','sub'))+B('again','もういちど きく','sub')+(next?B('next','つぎへ','go'):'');
 }
 function show(){
   run++;busy=false;g={};if(st>=0||bk!=9)zu=-1;$('zv').hidden=zu<0;for(const e of document.querySelectorAll('main,header,#bar'))e.hidden=zu>=0;if(st>=0)bk=bookOf(st);music(st<0?0:S[st].k+1);document.body.classList.toggle('home',st<0);$('title').hidden=st>=0||bk>=0;$('home').style.visibility=st<0&&bk<0?'hidden':'';
@@ -2564,21 +2592,21 @@ function show(){
   if(zu>=0){$('title').hidden=true;$('home').style.visibility='';hush();zdraw();return}
   const gm=st>=0&&steps()[idx]?.game;cv.hidden=!gm;svg.style.display=gm?'none':'';
   hold=0;intro=0;waits();if(gm)play(gm);else paint();
-  if(st<0){hush();const lv=`<div class="lv" style="width:100%">${['ちいさい こ','しょうがくせい'].map((n,i)=>`<button id="lv${i}" aria-pressed="${save.lv==i}">${n}</button>`).join('')}</div>`,ok='<b role="img" aria-label="できた！"></b>',got=b=>S.slice(b.from,b.from+b.n).filter(s=>save.done.includes(s.k)).length;
+  if(st<0){hush();$('row').classList.remove('gm');const lv=`<div class="lv" style="width:100%">${['ちいさい こ','しょうがくせい'].map((n,i)=>`<button id="lv${i}" aria-pressed="${save.lv==i}">${n}</button>`).join('')}</div>`,ok='<b role="img" aria-label="できた！"></b>',got=b=>S.slice(b.from,b.from+b.n).filter(s=>save.done.includes(s.k)).length;
     if(bk<0){$('text').textContent='どの ほんを ひらこうかな？';$('row').innerHTML=lv+`<div class="bk">${BOOK.map((b,i)=>`<button id="bk${i}" class="card${got(b)==b.n?' ok':''}"><img src="art/${b.icon}.webp" alt=""><span>${b.name}<small>${b.sub}</small><i>できた おはなし ${got(b)} / ${b.n}</i></span>${got(b)==b.n?ok:''}</button>`).join('')}<button id="zu" class="card zc"><img src="art/p-almb-ok.webp" alt=""><span>じんぶつの ず<small>だれと だれが つながって いるかな</small><i>8まいの ずと、なまえの いちらん</i></span></button><button id="kw" class="card zc"><img src="art/plates.webp" alt=""><span>だれが かいたの？<small>どの しょうを だれが かいたかな</small><i>モルモンしょの 15の しょ</i></span></button></div><small id="unof">このアプリは、教会の公式のアプリではありません。</small><small>こえ　VOICEVOX:No.7</small>`;return}
     if(bk==9){$('text').textContent='どの ずを みようかな？';$('row').innerHTML=`<div class="st">${ZF.map((f,i)=>`<button id="zf${i}" class="card"><img src="art/${f.icon}.webp" alt=""><span>${i+1}. ${f.s}</span></button>`).join('')}<button id="zf${ZF.length}" class="card"><img src="art/plates.webp" alt=""><span>${ZF.length+1}. なまえの いちらん</span></button></div>`+B('home2','ほんを えらぶ','sub');return}
     const b=BOOK[bk];$('text').textContent=b.name+'を えらんでね。';$('row').innerHTML=lv+`<div class="st${b.n%5==0?' st5':''}">${S.slice(b.from,b.from+b.n).map((s,j)=>{const i=b.from+j,d=save.done.includes(s.k);return`<button id="st${i}" class="card${d?' ok':''}"><img src="art/${s.icon}.webp" alt=""><span>${j+1}. ${s.name}</span>${d?ok:''}</button>`}).join('')}</div>`+B('home2','ほかの ほんを えらぶ','sub');return}
   if(idx>=steps().length){if(!save.done.includes(S[st].k)){save.done.push(S[st].k);keep()}yay();note(END[S[st].k][0]);buttons(false);
     $('row').insertAdjacentHTML('beforeend',B('list','おはなしを えらぶ','sub')+(st+1<S.length?B('st'+(st+1),'つぎの おはなし','go'):B('home2','ホームへ','go')));return}
-  const s=steps()[idx];note(s.t);buttons(!s.act&&!s.game);if(s.game)$('row').insertAdjacentHTML('beforeend',B('skip','とばす','sub'));
+  const s=steps()[idx];note(s.t);buttons(!s.act&&!s.game);if(s.game||s.act&&svg.querySelectorAll('[data-a]').length>1)$('row').insertAdjacentHTML('beforeend',B('hint','ヒント','hb')+(s.game?B('skip','とばす','sub'):''));$('row').classList.toggle('gm',!!$('hint'));
 }
-function finish(){const s=steps()[idx];g.fin=1;cv.hidden=true;hold=0;waits();svg.style.display='';paint();note(s.win);if(s.game)yay();buttons(true)}
+function finish(){hintOff();const s=steps()[idx];g.fin=1;cv.hidden=true;hold=0;waits();svg.style.display='';paint();note(s.win);if(s.game)yay();buttons(true)}
 function act(el){const s=st>=0&&idx<steps().length&&steps()[idx];if(!s||!s.act||g.fin||busy)return;if(!s.act(el.dataset.a)){if(!busy)paint();return}if(s.quiz)return finish();
   const my=run,kb=el==document.activeElement;busy=true;paint();const go=(ms,f)=>setTimeout(()=>{if(my==run)f()},ms),end=()=>{busy=false;finish();if(kb)$('next')?.focus()};if(s.after)s.after(go,end);else go(900,end)}
 svg.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(t)act(t)});
 svg.addEventListener('keydown',e=>{const t=e.target.closest('[data-a]');if(t&&(e.key=='Enter'||e.key==' ')){e.preventDefault();const a=t.dataset.a;act(t);const n=svg.querySelector(`[data-a="${a}"]`)||svg.querySelector('[data-a]');if(g.fin)$('next')?.focus();else n?.focus()}});
 $('row').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=b.id;
-  if(i=='skip')finish();else if(i=='next'){idx++;show()}else if(i=='back'){idx--;show()}else if(i=='again'){say(last);if(timed&&!cv.hidden&&!hold&&!quiet)hold=2}
+  if(i=='hint')hintOn();else if(i=='skip')finish();else if(i=='next'){idx++;show()}else if(i=='back'){idx--;show()}else if(i=='again'){say(last);if(timed&&!cv.hidden&&!hold&&!quiet)hold=2}
   else if(i.startsWith('lv')){save.lv=+i[2];keep();tap();show()}
   else if(i.startsWith('st')){st=+i.slice(2);idx=0;show()}else if(i=='home2'){st=bk=-1;show()}else if(i=='list'){st=-1;show()}else if(i=='zu'){bk=9;show()}else if(i=='kw'){tap();hush();kwho('');kshow(-1);$('kd').showModal();$('kb').scrollTop=0;$('kh').focus({preventScroll:true})}else if(i.startsWith('zf')){zu=+i[2];tap();show()}else if(i.startsWith('bk')){st=-1;bk=+i[2];show()}});
 $('home').onclick=()=>{st=bk=-1;show()};const KW={"n":"ニーファイが かいたのは、55しょう。","j":"ヤコブが かいたのは、7しょう。","e":"エノス、ジェロム、オムナイたち 5にんが、じゅんばんに かいた 3しょう。","M":"モルモンが かいたり、まとめたり したのは、147しょう。","R":"モロナイが かいたり、まとめたり したのは、27しょう。"},kall=q=>[...$('kd').querySelectorAll(q)];let kp='',ky=0,kn=-1;function kwho(p){kp=p;kall('.kw button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p==p));kall('.kp').forEach(b=>b.classList.toggle('off',!!p&&!b.dataset.w.includes(p)));$('km').textContent=KW[p]||'きんいろの はんか、ひとを おしてね。'}function kshow(n){const b=$('kb');if(n>=0)ky=b.scrollTop;$('kl').hidden=n>=0;$('kr').hidden=n<0;kall('.ks').forEach((s,i)=>s.hidden=i!=n);kall('.kp').forEach((s,i)=>s.classList.toggle('on',n<0&&i==kn));if(n>=0){kn=n;b.scrollTop=0;kall('.ks h2')[n].focus({preventScroll:true})}else b.scrollTop=ky}$('kz').onclick=()=>{$('kd').close();kn=-1;ky=0};$('kr').onclick=()=>{tap();kshow(-1)};$('kl').onclick=e=>{const b=e.target.closest('button');if(!b)return;tap();if(b.dataset.p)kwho(kp==b.dataset.p?'':b.dataset.p);else kshow(+b.dataset.k)};
