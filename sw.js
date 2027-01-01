@@ -1,6 +1,6 @@
 // 一度 ダウンロードした ゲームを、次からは 端末の中の データで 動かす。
 // 同じ github.io の ほかの アプリは、Cache Storage を まとめて 消す ことが あるので、IndexedDB に しまう。
-const LIST='848fb76264339c9d';
+const LIST='fbe80d077c87a089';
 const scope=new URL(registration.scope),TYPE={html:'text/html;charset=utf-8',json:'application/json',webp:'image/webp',png:'image/png',mp3:'audio/mpeg'};
 let opening=null,lst=null;
 const db=()=>opening||=new Promise((y,n)=>{const r=indexedDB.open('mormon-sho',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onsuccess=()=>{r.result.onclose=r.result.onversionchange=()=>{r.result.close();opening=null};y(r.result)};r.onerror=()=>{opening=null;n(r.error)}});
