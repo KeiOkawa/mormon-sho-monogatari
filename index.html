@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VGcxwZiKoXysIdjfmO2MtKNKYdFBXuBzaf7EY91285s='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-PKvbiQ9CnvwP7JEzw7580GIeViMrBJ9OwMTq0AuJ0K0='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>モルモン書物語</title>
 <meta name="description" content="モルモン書物語。モルモン書のニーファイ第一書からモロナイ書までの中から選んだ53の話を、切り絵の絵と音声の読み聞かせで遊ぶ子供向けブラウザゲーム。真鍮の版、命の木、リアホナ、折れた弓、船造り、約束の地への航海、神殿、キリストの道、オリーブの木、エノスの祈り、ジェロム、オムナイ、ゼラヘムラの民、モルモンの言葉、ベニヤミン王、アンモン、アビナダイ、モルモンの泉、リムハイの民、アルマの民、息子アルマ、アミュレク、ラモーナイ王、アロン、武器を埋めた民、信仰の種、ヒラマン、自由の旗、若い兵士たち、セメントの家、岩の土台、牢の中の光、庭の塔、雨の祈り、新しい星、サムエル、暗くならない夜、暗やみの中の声、イエス・キリストの訪れ、山上の説教と同じ教え、子供たちの祝福、パンとぶどう酒、書いていない言葉、分け合う人々、少年モルモン、モルモンの祈り、独りになったモロナイ、ヤレドの兄弟、光る石、海を渡る船、エテルと信仰、名前を覚える教会、良いことの見分け方、モロナイの約束。迷路、パズル、山登り、航海、神経衰弱、クイズつき。聖典学習ゲーム、絵本ゲーム。">
@@ -58,7 +58,7 @@ dialog h2{margin:0 0 8px;font-size:22px}dialog h3{margin:16px 0 4px;font-size:17
 @media(min-width:560px){.kt{--b:62px;--u:1.9px}.kc{gap:12px}.kw button{font-size:14px}#km{min-height:1.6em}}
 .kr{display:flex;gap:10px;align-items:flex-start;background:#fff;border-left:10px solid var(--c);border-radius:12px;padding:10px;margin:8px 0;box-shadow:0 1px 0 #e0cb98}.kr img{width:50px;height:62px;object-fit:contain;flex:none}.kf{width:46px;height:46px;border-radius:50%;background:var(--c);color:#fff;font-style:normal;font-weight:900;font-size:21px;display:flex;align-items:center;justify-content:center;flex:none}.kr>div{flex:1;min-width:0}.kr b{font-size:20px;margin-right:8px}.ka{display:block;font-weight:900;font-size:17px;color:#5b4a68}.kk{display:inline-block;font-size:14px;font-weight:700;background:#fde6b0;border-radius:9px;padding:0 9px;line-height:1.8}.kk.m{background:#dfe4f5}.kr ul{margin:8px 0 2px;padding-left:1.2em;font-size:15.5px;line-height:1.7}
 .kq{padding:8px;text-align:center;border-top:2px solid #f3dfb4;display:flex;gap:10px;justify-content:center}.kq button{background:#2d1b3d;color:#fff8e6;min-width:130px;min-height:48px;border-radius:24px;font-size:17px;font-weight:700}#kr{background:#ffe08a;color:#2d1b3d}#kr[hidden]{display:none}
-#od button{background:#14787f;color:#fff}#od .sub{background:#ecdcb8;color:#2d1b3d}#unof{position:absolute;left:0;right:0;bottom:0;margin:0;padding:3px 8px;background:#2d1b3dcc;color:#fff8e6;text-align:center;font-size:clamp(11px,3.3vw,14px);line-height:1.5;pointer-events:none}#title[hidden]+#unof{display:none}
+#od button{background:#14787f;color:#fff}#od .sub{background:#ecdcb8;color:#2d1b3d}#unof{flex:1 1 100%;margin:4px 0 -6px}
 #opill{position:absolute;left:6px;top:6px;margin:0;background:#fff8e6e6;color:#2d1b3d;border-radius:12px;padding:1px 9px;font-size:12px;line-height:1.6;pointer-events:none}body:not(.home) #opill{display:none}#opill[hidden]{display:none}
 #ver{margin:14px 0 0;text-align:center;font-size:14px}
 dialog::backdrop{background:#2d1b3dbb}
@@ -161,7 +161,7 @@ from{opacity:0}}
 </header>
 <div id="bar"><b></b></div>
 <main>
-<div id="stage"><svg id="scene" viewBox="0 0 600 600" role="group" aria-label="ゲームのがめん"></svg><canvas id="cv" hidden tabindex="0" aria-label="ゆびや やじるしキーで うごかす ゲーム"></canvas><div id="wt" hidden><svg viewBox="0 0 40 40" width="22" height="22" aria-hidden="true"><path d="M5 15h7l10-8v26l-10-8H5z" fill="#14787f"/><path d="M27 14q5 6 0 12M31 9q9 11 0 22" fill="none" stroke="#d9432b" stroke-width="3.5" stroke-linecap="round"/></svg><span id="wm"></span></div><p id="opill" hidden></p><h1 id="title"><img src="art/logo.webp" alt="モルモン書物語" width="880" height="450"></h1><p id="unof">このアプリは、教会の公式のアプリではありません。</p></div>
+<div id="stage"><svg id="scene" viewBox="0 0 600 600" role="group" aria-label="ゲームのがめん"></svg><canvas id="cv" hidden tabindex="0" aria-label="ゆびや やじるしキーで うごかす ゲーム"></canvas><div id="wt" hidden><svg viewBox="0 0 40 40" width="22" height="22" aria-hidden="true"><path d="M5 15h7l10-8v26l-10-8H5z" fill="#14787f"/><path d="M27 14q5 6 0 12M31 9q9 11 0 22" fill="none" stroke="#d9432b" stroke-width="3.5" stroke-linecap="round"/></svg><span id="wm"></span></div><p id="opill" hidden></p><h1 id="title"><img src="art/logo.webp" alt="モルモン書物語" width="880" height="450"></h1></div>
 <section id="panel"><p id="text" aria-live="polite"></p><div id="row"></div></section>
 </main>
 <section id="zv" hidden><div id="ym"><svg id="yv" viewBox="0 0 600 1085" role="group" aria-label="アルマと なかまたち"><g id="yr"></g><g id="yl"></g><g id="yg"></g><g id="yrt"></g><g id="yt"></g></svg></div><button id="yz" aria-expanded="false"></button><section id="yi" aria-live="polite"></section></section>
@@ -211,7 +211,7 @@ from{opacity:0}}
 <div class="rs" id="ask" role="group" aria-labelledby="askt" hidden><p id="askt">本当にリセットしますか？ 消した記録は元に戻せません。</p><button class="sub" id="keepit">やめる</button><button id="wipe">リセットする</button></div>
 <p id="wiped" role="status"></p>
 <button class="go" id="close">とじる</button>
-<p id="ver">バージョン 21（2027年1月1日）</p>
+<p id="ver">バージョン 22（2027年1月1日）</p>
 </dialog>
 <script>
 {
@@ -2565,7 +2565,7 @@ function show(){
   const gm=st>=0&&steps()[idx]?.game;cv.hidden=!gm;svg.style.display=gm?'none':'';
   hold=0;intro=0;waits();if(gm)play(gm);else paint();
   if(st<0){hush();const lv=`<div class="lv" style="width:100%">${['ちいさい こ','しょうがくせい'].map((n,i)=>`<button id="lv${i}" aria-pressed="${save.lv==i}">${n}</button>`).join('')}</div>`,ok='<b role="img" aria-label="できた！"></b>',got=b=>S.slice(b.from,b.from+b.n).filter(s=>save.done.includes(s.k)).length;
-    if(bk<0){$('text').textContent='どの ほんを ひらこうかな？';$('row').innerHTML=lv+`<div class="bk">${BOOK.map((b,i)=>`<button id="bk${i}" class="card${got(b)==b.n?' ok':''}"><img src="art/${b.icon}.webp" alt=""><span>${b.name}<small>${b.sub}</small><i>できた おはなし ${got(b)} / ${b.n}</i></span>${got(b)==b.n?ok:''}</button>`).join('')}<button id="zu" class="card zc"><img src="art/p-almb-ok.webp" alt=""><span>じんぶつの ず<small>だれと だれが つながって いるかな</small><i>8まいの ずと、なまえの いちらん</i></span></button><button id="kw" class="card zc"><img src="art/plates.webp" alt=""><span>だれが かいたの？<small>どの しょうを だれが かいたかな</small><i>モルモンしょの 15の しょ</i></span></button></div><small>こえ　VOICEVOX:No.7</small>`;return}
+    if(bk<0){$('text').textContent='どの ほんを ひらこうかな？';$('row').innerHTML=lv+`<div class="bk">${BOOK.map((b,i)=>`<button id="bk${i}" class="card${got(b)==b.n?' ok':''}"><img src="art/${b.icon}.webp" alt=""><span>${b.name}<small>${b.sub}</small><i>できた おはなし ${got(b)} / ${b.n}</i></span>${got(b)==b.n?ok:''}</button>`).join('')}<button id="zu" class="card zc"><img src="art/p-almb-ok.webp" alt=""><span>じんぶつの ず<small>だれと だれが つながって いるかな</small><i>8まいの ずと、なまえの いちらん</i></span></button><button id="kw" class="card zc"><img src="art/plates.webp" alt=""><span>だれが かいたの？<small>どの しょうを だれが かいたかな</small><i>モルモンしょの 15の しょ</i></span></button></div><small id="unof">このアプリは、教会の公式のアプリではありません。</small><small>こえ　VOICEVOX:No.7</small>`;return}
     if(bk==9){$('text').textContent='どの ずを みようかな？';$('row').innerHTML=`<div class="st">${ZF.map((f,i)=>`<button id="zf${i}" class="card"><img src="art/${f.icon}.webp" alt=""><span>${i+1}. ${f.s}</span></button>`).join('')}<button id="zf${ZF.length}" class="card"><img src="art/plates.webp" alt=""><span>${ZF.length+1}. なまえの いちらん</span></button></div>`+B('home2','ほんを えらぶ','sub');return}
     const b=BOOK[bk];$('text').textContent=b.name+'を えらんでね。';$('row').innerHTML=lv+`<div class="st${b.n%5==0?' st5':''}">${S.slice(b.from,b.from+b.n).map((s,j)=>{const i=b.from+j,d=save.done.includes(s.k);return`<button id="st${i}" class="card${d?' ok':''}"><img src="art/${s.icon}.webp" alt=""><span>${j+1}. ${s.name}</span>${d?ok:''}</button>`}).join('')}</div>`+B('home2','ほかの ほんを えらぶ','sub');return}
   if(idx>=steps().length){if(!save.done.includes(S[st].k)){save.done.push(S[st].k);keep()}yay();note(END[S[st].k][0]);buttons(false);
@@ -2629,11 +2629,15 @@ const renew=async()=>{if(navigator.serviceWorker?.controller||renewing||st>=0||z
     if(busy)return;if(full)say2('ダウンロードできています。ネットにつながなくても遊べます。','オフライン OK');else if(!mem.get()||mem.get()=='later')say2(`全部で約${mb(L.b)}MBです。Wi-Fiでのダウンロードをおすすめします。`)};
   const left=async()=>{const h=new Set(await op(s=>s.getAllKeys()));return Object.entries(L.f).filter(([p,[k]])=>!h.has(p+'@'+k))};
   async function fill(){if(busy||full)return;busy=true;mem.set('want');navigator.storage?.persist?.().catch(()=>{});draw();
-    try{let todo=await left(),got=L.b-todo.reduce((a,x)=>a+x[1][1],0),bad=0;const show=()=>{const p=Math.min(99,Math.floor(100*got/L.b));say2(`ダウンロード中です：${p}%（${mb(got)} / ${mb(L.b)}MB）。このまま遊べます。`,`ほぞんちゅう ${p}%`)};show();
-      await Promise.all(Array.from({length:6},async()=>{for(let j;bad<12&&(j=todo.shift());){let ok=false;for(let n=0;n<3&&!ok;n++)try{if(n)await new Promise(r=>setTimeout(r,800*n));const r=await fetch(j[0]);await r.arrayBuffer();ok=r.ok}catch(e){}if(ok)got+=j[1][1];else bad++;show()}}));
-      const ch=[...new Set(document.documentElement.outerHTML)].join('');await Promise.all([500,700,900].map(w=>document.fonts.load(w+' 16px "Zen Maru Gothic"',ch)));
-      if((await left()).length)throw Error('のこり');await op(s=>s.put(1,'full'));full=true;mem.set('done');busy=false;draw()}
-    catch(e){busy=false;draw();say2('途中で止まりました。ネットにつながる所で、もう一度押すと続きから始まります。','ほぞん とちゅう')}}
+    let why='';try{let got=0;const show=()=>{const p=Math.max(0,Math.min(99,Math.floor(100*got/L.b)));say2(`ダウンロード中です：${p}%（${mb(got)} / ${mb(L.b)}MB）。このまま遊べます。`,`ほぞんちゅう ${p}%`)};
+      // 1つずつ しまえたか たしかめ、足りない ものは まとめて とりなおす。進まない ことが 6回 つづいたら 止まる
+      for(let n=0,was=1e9;;){const todo=await left(),c=todo.length;got=L.b-todo.reduce((a,x)=>a+x[1][1],0);show();if(!c)break;n=c<was?0:n+1;if(n>5)throw Error('のこり'+c);was=Math.min(was,c);if(n)await new Promise(r=>setTimeout(r,1000*n));let bad=0;
+        await Promise.all(Array.from({length:6},async()=>{for(let j;bad<12&&(j=todo.shift());){try{const r=await fetch(j[0]);await r.arrayBuffer();if(!r.ok)throw Error(r.status);got+=j[1][1]}catch(e){bad++;why=e.message}show()}}))}
+      // 字の形は とれなくても 遊べるので、とりなおして だめなら そのまま すすむ
+      const ch=[...new Set(document.documentElement.outerHTML)].join('');for(const w of[500,700,900])for(let n=0;n<3;n++)try{await document.fonts.load(w+' 16px "Zen Maru Gothic"',ch);break}catch(e){why='font '+e.message;await new Promise(r=>setTimeout(r,800))}
+      await op(s=>s.put(1,'full'));full=true;mem.set('done');busy=false;draw()}
+    catch(e){busy=false;draw();say2(`途中で止まりました。ネットにつながる所で、もう一度押すと続きから始まります。（${e.message} ${why}）`,'ほぞん とちゅう')}if(why)console.info('offline',why)}
+  addEventListener('online',()=>{if(L&&mem.get()=='want')fill()});
   const ask2=()=>{if(!full&&!busy&&!mem.get()&&atHome())$('od').showModal()};
   async function begin(){await SW.ready;if(!SW.controller)await new Promise(r=>SW.addEventListener('controllerchange',r,{once:true}));
     L=await(await fetch('files.json')).json();full=!!(await op(s=>s.get('full')))&&!(await left()).length;if(full)mem.set('done');else if(mem.get()=='done')mem.set('want');
